@@ -41,6 +41,13 @@ const nextConfig: NextConfig = {
         destination: "/tour-operator",
         permanent: true,
       })),
+      // LinkedIn outreach (29/11/2026): the third message links each company to its own
+      // "Gestionale Operativo AI" PDF. The function logs the open and serves the file.
+      {
+        source: "/d/:slug",
+        destination: "https://tqssfcuzezlczfceqsmk.supabase.co/functions/v1/apri/:slug",
+        permanent: false,
+      },
       // Marketing is no longer offered (25/11/2026): its pages lead to what replaced them.
       // Temporary on purpose, the pages are still in the repo.
       { source: "/servizi/marketing", destination: "/servizi", permanent: false },
