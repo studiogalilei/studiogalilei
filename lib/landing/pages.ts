@@ -420,7 +420,7 @@ export const landings: Landing[] = [
     title: "Software house a Treviso: software su misura e agenti AI",
     metaTitle: "Software house a Treviso: gestionali su misura e AI",
     description:
-      "Studio Galilei è una software house di Treviso: gestionali su misura, automazioni e agenti AI per le aziende del Veneto e di tutta Italia. Vieni a trovarci in sede o prenota una chiamata.",
+      "Studio Galilei è una software house di Treviso: gestionali su misura, automazioni e agenti AI per le aziende del Veneto e di tutta Italia. Vieni a trovarci in sede o prenota la prima ora di analisi.",
     answer:
       "Studio Galilei è una software house di Treviso. Costruiamo gestionali su misura, automazioni e agenti AI per le piccole e medie imprese, partendo dai loro processi. Lavoriamo con aziende del Veneto, del resto d'Italia e dell'estero, e chi è in zona può passare a trovarci in sede.",
     sections: [
@@ -451,7 +451,7 @@ export const landings: Landing[] = [
       {
         title: "Dove siamo",
         body: [
-          "Siamo a Treviso, e la sede legale è a Crocetta del Montello (TV), in Via Francesco Baracca 81. Per venire a trovarci scrivici o prenota una chiamata: fissiamo un orario e ti aspettiamo con un caffè.",
+          "Siamo a Treviso, e la sede legale è a Crocetta del Montello (TV), in Via Francesco Baracca 81. Per venire a trovarci scrivici o prenota la prima ora di analisi: fissiamo un orario e ti aspettiamo con un caffè.",
         ],
       },
     ],
@@ -470,13 +470,13 @@ export const landings: Landing[] = [
           note: "Da sole o dentro il gestionale.",
         },
       ],
-      note: "Ci occupiamo anche di finanza agevolata: durante la prima chiamata verifichiamo se il tuo progetto può rientrare in un bando.",
+      note: "Ci occupiamo anche di finanza agevolata: durante la prima ora di analisi verifichiamo se il tuo progetto può rientrare in un bando.",
     },
     caseStudy: true,
     faqs: [
       {
         q: "Dove si trova Studio Galilei?",
-        a: "A Treviso, con sede legale a Crocetta del Montello (TV), in Via Francesco Baracca 81. Riceviamo su appuntamento: basta scriverci o prenotare una chiamata dal sito.",
+        a: "A Treviso, con sede legale a Crocetta del Montello (TV), in Via Francesco Baracca 81. Riceviamo su appuntamento: basta scriverci o prenotare la prima ora di analisi dal sito.",
       },
       {
         q: "Lavorate solo con aziende di Treviso?",
@@ -492,7 +492,7 @@ export const landings: Landing[] = [
       },
       {
         q: "Posso passare in sede?",
-        a: "Sì, su appuntamento: scrivici o prenota una chiamata conoscitiva dal sito e fissiamo un orario.",
+        a: "Sì, su appuntamento: scrivici o prenota la prima ora di analisi dal sito e fissiamo un orario.",
       },
     ],
     related: [
@@ -548,7 +548,7 @@ export const landings: Landing[] = [
           "Fallo entrare in uso a tappe: paghi una tappa alla volta e vedi i risultati prima di andare avanti.",
           "Chiedi un prototipo prima dello sviluppo: correggere un'idea su un prototipo costa una frazione di quanto costa dopo.",
           "Tieni i programmi che funzionano e collegali, invece di rifare tutto.",
-          "Verifica i bandi: una parte dell'investimento in software può rientrare nella finanza agevolata. Lo controlliamo insieme nella prima chiamata.",
+          "Verifica i bandi: una parte dell'investimento in software può rientrare nella finanza agevolata. Lo controlliamo insieme nella prima ora di analisi.",
         ],
       },
     ],
@@ -588,7 +588,7 @@ export const landings: Landing[] = [
       },
       {
         q: "Ci sono contributi per un gestionale su misura?",
-        a: "In alcuni casi sì: una parte degli investimenti in software e digitalizzazione può rientrare in bandi e agevolazioni, che cambiano nel tempo e per regione. Verifichiamo il tuo caso nella prima chiamata.",
+        a: "In alcuni casi sì: una parte degli investimenti in software e digitalizzazione può rientrare in bandi e agevolazioni, che cambiano nel tempo e per regione. Verifichiamo il tuo caso nella prima ora di analisi.",
       },
     ],
     related: [
@@ -742,7 +742,7 @@ export const landings: Landing[] = [
       items: [
         {
           title: "Ci conosciamo",
-          text: "Una chiamata di 45 minuti, o un caffè nella nostra sede di Treviso. Ci racconti che clienti hai e cosa ti chiedono.",
+          text: "La prima ora la offriamo noi, in videochiamata o con un caffè nella nostra sede di Treviso. Ci racconti che clienti hai e cosa ti chiedono.",
         },
         {
           title: "Scriviamo l'accordo",
@@ -885,7 +885,7 @@ export const landings: Landing[] = [
       },
       {
         q: "Da dove si parte in pratica?",
-        a: "Da una chiamata in cui guardiamo come lavori oggi. Da lì scegliamo insieme un compito solo, costruiamo un prototipo, lo misuriamo sui tuoi casi veri e decidiamo se andare avanti.",
+        a: "Dalla prima ora di analisi, in cui guardiamo come lavori oggi. Da lì scegliamo insieme un compito solo, costruiamo un prototipo, lo misuriamo sui tuoi casi veri e decidiamo se andare avanti.",
       },
     ],
     sources: [
@@ -974,7 +974,7 @@ const sectorLanding = (s: Sector, i: number): Landing => {
     guide: {
       midCta: {
         title: "Vuoi vedere quanto tempo potreste riprendervi?",
-        text: `In 45 minuti guardiamo insieme come lavorate oggi, dove l'AI vi farebbe risparmiare più ore e se il progetto può rientrare in un bando. Ti diciamo anche quanto costerebbe e in quanto tempo. Senza impegno, e se non siamo le persone giuste te lo diciamo.`,
+        text: `Nella prima ora di analisi, offerta da noi, guardiamo insieme come lavorate oggi, dove l'AI vi farebbe risparmiare più ore e se il progetto può rientrare in un bando. Ti diciamo anche quanto costerebbe e in quanto tempo. Senza impegno, e se non siamo le persone giuste te lo diciamo.`,
       },
     },
     objections: {

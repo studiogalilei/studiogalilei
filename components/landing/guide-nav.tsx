@@ -71,13 +71,13 @@ export function GuideNav({ stops }: { stops: GuideStop[] }) {
       </ol>
       <div className="mt-6 rounded-14 bg-white p-5 shadow-surface-1">
         <p className="text-15 leading-1.65 font-medium text-sg">
-          45 minuti per capire quanto tempo potete riprendervi.
+          {"Un'ora, offerta da noi, per capire quanto tempo potete riprendervi."}
         </p>
         <ButtonLink
           href="/#sg-prenota"
           className="mt-4 w-full justify-center px-4 whitespace-nowrap"
         >
-          Prenota una chiamata
+          Prenota la prima ora
         </ButtonLink>
       </div>
     </nav>

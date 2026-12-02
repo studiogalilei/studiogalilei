@@ -141,7 +141,7 @@ const prose = "text-16 leading-1.75 text-ink/75";
 const split = "grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14";
 
 const BOOK = "/#sg-prenota";
-const BOOK_LABEL = "Prenota una chiamata";
+const BOOK_LABEL = "Prenota la prima ora di analisi";
 
 /** "Hosting: il server su cui gira" -> the part before the colon in bold, when it is a short label. */
 function Bullet({ text }: { text: string }) {
@@ -255,7 +255,7 @@ export function LandingPage({ path }: { path: string }) {
               {page.guide.midCta.text}
             </p>
             <ButtonLink href={BOOK} variant="light" className="mt-7">
-              Prenota una chiamata conoscitiva
+              Prenota la prima ora di analisi
             </ButtonLink>
           </aside>
         </Box>
@@ -460,7 +460,7 @@ export function LandingPage({ path }: { path: string }) {
             {rest && <p className={`mt-4 max-w-[44rem] ${prose}`}>{rest}</p>}
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               <ButtonLink href={BOOK}>{BOOK_LABEL}</ButtonLink>
-              <span className="text-14 text-ink/55">45 minuti, senza impegno</span>
+              <span className="text-14 text-ink/55">La offriamo noi</span>
             </div>
           </div>
           {page.facts && (
@@ -603,7 +603,7 @@ export function LandingPage({ path }: { path: string }) {
       </Container>
       <CtaBand
         title="Parliamone guardando il tuo caso"
-        text="Una chiamata conoscitiva di 45 minuti, oppure un caffè nella nostra sede di Treviso. Guardiamo il problema insieme, e se non siamo le persone giuste te lo diciamo."
+        text="La prima ora di analisi la offriamo noi, in videochiamata o con un caffè nella nostra sede di Treviso. Guardiamo il problema insieme, e se non siamo le persone giuste te lo diciamo."
         href={BOOK}
         label={BOOK_LABEL}
       />

@@ -15,7 +15,7 @@ const byPath = (path: string) => landings.find((p) => p.path === path)!;
 export function GET() {
   const text = `# Studio Galilei
 
-> Studio Galilei Srl è una software house italiana della provincia di Treviso, nata nel 2024. Costruisce gestionali e software su misura, workspace e portali, automazioni e agenti AI per le piccole e medie imprese, partendo dai loro processi, e cerca i bandi che possono coprire parte dell'investimento. Il software resta di proprietà del cliente. Fasce di prezzo dei progetti, IVA esclusa: software su misura da 5.000 a 80.000 €, AI e automazioni da 3.000 a 40.000 €. Un progetto di media complessità richiede 8-10 settimane.
+> Studio Galilei Srl è una software house italiana della provincia di Treviso, nata nel 2024. Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti. Costruisce anche workspace e portali, automazioni e agenti AI per le piccole e medie imprese, partendo dai loro processi, e cerca i bandi che possono coprire parte dell'investimento. Il software resta di proprietà del cliente. Fasce di prezzo dei progetti, IVA esclusa: software su misura da 5.000 a 80.000 €, AI e automazioni da 3.000 a 40.000 €. Un progetto di media complessità richiede 8-10 settimane.
 
 ## Fatti
 
@@ -30,7 +30,7 @@ export function GET() {
 - Metodo: «prima il sistema, poi l'AI». Studio dell'azienda (la giornata di chi lavora da solo o i reparti), passaggi in ordine con l'AI nei punti in cui il lavoro si ripete, verifica dei bandi, sistema unico costruito a tappe, assistenza
 - Software in uso: l'app per i tour operator BeaVita Tours (Italia) e FunDallas Tours (Texas)
 - Contatti: ${company.email}, ${company.phone}
-- Primo passo: chiamata conoscitiva di 45 minuti, senza impegno, prenotabile da ${SITE_URL}/#sg-prenota
+- Primo passo: la prima ora di analisi operativa, offerta da Studio Galilei, prenotabile da ${SITE_URL}/#sg-prenota
 - Altre realtà hanno un nome simile: questa è Studio Galilei Srl, P.IVA ${company.vat}, che si occupa di software e intelligenza artificiale
 
 ## Cosa costruisce

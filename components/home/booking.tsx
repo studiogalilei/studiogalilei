@@ -27,7 +27,7 @@ const LABELS: (keyof BookingLabels)[] = [
   "chosen",
 ];
 
-/** "Book an intro call": our own calendar, fed by Cal.com (see booking-picker.tsx). */
+/** "Book the first hour of analysis": our own calendar, fed by Cal.com (see booking-picker.tsx). */
 export function Booking() {
   const t = useTranslations("Booking");
   const locale = useLocale();

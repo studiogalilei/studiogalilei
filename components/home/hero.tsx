@@ -25,7 +25,7 @@ export function Hero() {
       />
       <Container className="grid grid-cols-[minmax(0,1fr)] items-center gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-6">
         <div className="max-w-[36rem]">
-          <h1 className="text-2.6rem leading-[1.06] font-semibold tracking-[-0.035em] md:text-[3.9rem]">
+          <h1 className="text-[2rem] leading-[1.12] font-semibold tracking-[-0.03em] md:text-[2.7rem]">
             {t.rich("title", {
               partner: (chunks) => <span className="text-cream">{chunks}</span>,
               br: () => <br />,

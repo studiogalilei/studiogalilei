@@ -1,16 +1,16 @@
 {
   "Common": {
     "percorso": "Percorso",
-    "caffeOVideochiamata": "Caffè o videochiamata?",
-    "siamoQuiPerAscoltartiUnCaffeOUna": "Un caffè nella nostra sede di Treviso o una videochiamata: guardiamo insieme il tuo caso, e se non siamo le persone giuste te lo diciamo.",
+    "caffeOVideochiamata": "La prima ora la offriamo noi",
+    "siamoQuiPerAscoltartiUnCaffeOUna": "Un'ora per capire come lavora oggi la tua azienda e dove l'AI vi farebbe risparmiare più tempo. In videochiamata o con un caffè nella nostra sede di Treviso.",
     "scriviciAdesso": "Scrivici adesso",
     "scopriSePossiamoApplicarloAnche": "Scopri se possiamo applicarlo anche alla tua realtà",
-    "prenotaUnaChiamata": "Prenota una chiamata"
+    "prenotaUnaChiamata": "Prenota la prima ora di analisi"
   },
   "Metadata": {
     "home": {
       "title": "Studio Galilei: gestionali su misura e agenti AI, Treviso",
-      "description": "Gestionali vivi su misura: leggono le richieste, preparano preventivi e promemoria, e il tuo team approva. Software house di Treviso, con l'AI dentro il gestionale e il codice che resta tuo."
+      "description": "Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti."
     },
     "about": {
       "title": "Chi siamo: Studio Galilei Srl, software house di Treviso",
@@ -57,8 +57,8 @@
       "description": "Perché lavorare in Studio Galilei: metodo, autonomia e risultati misurati e attribuiti a chi li produce."
     },
     "contact": {
-      "title": "Contatti e chiamata conoscitiva",
-      "description": "Contatta Studio Galilei, software house di Treviso: prenota una chiamata conoscitiva di 45 minuti, scrivici o passa in sede per un caffè."
+      "title": "Contatti e prima ora di analisi",
+      "description": "Contatta Studio Galilei, software house di Treviso: prenota la prima ora di analisi, offerta da noi, scrivici o passa in sede per un caffè."
     },
     "privacy": {
       "title": "Privacy policy",
@@ -102,8 +102,8 @@
   },
   "Home": {
     "hero": {
-      "title": "<partner>Gestionali vivi,</partner><br></br>su misura per la tua azienda",
-      "intro": "Un gestionale vivo legge le richieste, compila i preventivi, aggiorna le commesse e manda i promemoria a chi deve riceverli. Il tuo team controlla e approva, e il resto del lavoro lo prepara il sistema.",
+      "title": "Sviluppiamo <partner>gestionali e app su misura</partner> che collegano i software già in uso e coordinano il lavoro tra reparti.",
+      "intro": "Il sistema legge le richieste, compila i preventivi, aggiorna le commesse e manda i promemoria a chi deve riceverli. Il tuo team controlla e approva, e il resto del lavoro si prepara da solo.",
       "method": "Prima mettiamo in ordine i passaggi della tua azienda, poi li facciamo andare avanti da soli.",
       "download": "Scarica la presentazione",
       "bookCall": "Prenota la prima ora di analisi",
@@ -314,14 +314,14 @@
     "taken": "Quell'orario è appena stato preso: scegline un altro.",
     "failed": "La prenotazione non è andata a buon fine. Riprova tra poco o scrivici.",
     "doneTitle": "Prima ora prenotata",
-    "doneText": "Ti abbiamo mandato una mail con l'invito e il link di Google Meet. A presto.",
+    "doneText": "Ti abbiamo mandato una mail con l'invito e il link di Google Meet, a presto.",
     "another": "Scrivici",
     "chosen": "La tua prima ora di analisi"
   },
   "About": {
     "kicker": "Chi siamo",
     "title": "Studio Galilei Srl, software house di Treviso",
-    "intro": "Studio Galilei è una software house italiana della provincia di Treviso, nata nel 2024. Costruisce gestionali e software su misura, automazioni e agenti AI per le piccole e medie imprese, e cerca i bandi che possono coprire parte dell'investimento.",
+    "intro": "Studio Galilei è una software house italiana della provincia di Treviso, nata nel 2024. Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti, e cerchiamo i bandi che possono coprire parte dell'investimento.",
     "facts": {
       "legalName": "Ragione sociale",
       "office": "Sede",
@@ -338,7 +338,7 @@
       "prices": "Quanto costa",
       "pricesValue": "Software su misura da 5.000 a 80.000 €, AI e automazioni da 3.000 a 40.000 €, progetto medio in 8-10 settimane"
     },
-    "book": "Prenota una chiamata",
+    "book": "Prenota la prima ora di analisi",
     "namesakes": "In Italia esistono altre realtà con un nome simile. Questa è la pagina di Studio Galilei Srl, partita IVA 05642810260, che si occupa di software e intelligenza artificiale.",
     "responsibilityTitle": "Mettiamo ordine, poi automatizziamo",
     "responsibilityText": "In molte aziende il lavoro dipende da poche persone, da programmi che non si parlano e da fogli che solo qualcuno sa leggere. Noi costruiamo il sistema che tiene tutto in un posto solo, e sopra ci mettiamo l'intelligenza artificiale dove toglie lavoro ripetitivo.",
@@ -364,7 +364,7 @@
     "quote": "«Misura ciò che è misurabile, e rendi misurabile ciò che non lo è.»",
     "quoteNote": "È la frase attribuita a Galileo Galilei da cui prendiamo il nome e la regola di lavoro: prima si misura, poi si promette.",
     "ctaTitle": "Parliamone guardando il tuo caso",
-    "ctaText": "Una chiamata conoscitiva di 45 minuti, oppure un caffè in sede. Guardiamo il problema insieme, e se non siamo le persone giuste te lo diciamo.",
+    "ctaText": "La prima ora di analisi la offriamo noi, in videochiamata o con un caffè in sede. Guardiamo come lavorate oggi, e se non siamo le persone giuste te lo diciamo.",
     "vatAndTaxCode": "P.IVA e C.F."
   },
   "Services": {
@@ -421,10 +421,10 @@
       }
     ],
     "intro": "Software su misura da 5.000 a 80.000 €, AI e automazioni da 3.000 a 40.000 €, un progetto medio in 8-10 settimane. Si parte dallo studio della tua azienda, verifichiamo i bandi prima di partire e il sistema resta tuo.",
-    "book": "Prenota una chiamata",
+    "book": "Prenota la prima ora di analisi",
     "more": "Come funziona e quanto costa",
     "ctaTitle": "Non sai da quale partire?",
-    "ctaText": "In 45 minuti guardiamo come lavori oggi e ti diciamo da dove conviene cominciare, o se non conviene affatto."
+    "ctaText": "Nella prima ora di analisi, offerta da noi, guardiamo come lavori oggi e ti diciamo da dove conviene cominciare, o se non conviene affatto."
   },
   "Service": {
     "services": "Servizi",
@@ -852,7 +852,7 @@
     },
     "cta": {
       "title": "e se anche il tuo budget pubblicitario potesse valere X2, da oggi?",
-      "button": "Prenota una videochiamata o un caffè con noi."
+      "button": "Prenota la prima ora di analisi, la offriamo noi."
     },
     "ui": {
       "srTitle": "Caso studio",
@@ -936,13 +936,13 @@
     "showPage": "Scopri come si lavora in Studio Galilei"
   },
   "Contact": {
-    "title": "Prenota una chiamata o scrivici",
-    "intro": "Un caffè nella nostra sede di Treviso o una videochiamata: guardiamo insieme il tuo caso, e se non siamo le persone giuste te lo diciamo.",
+    "title": "Prenota la prima ora di analisi o scrivici",
+    "intro": "La prima ora di analisi la offriamo noi, in videochiamata o con un caffè nella nostra sede di Treviso. Guardiamo insieme come lavorate, e se non siamo le persone giuste te lo diciamo.",
     "chooseChannel": "Scegli come preferisci contattarci",
     "phone": "Telefono",
     "orWriteHere": "oppure scrivici qui",
     "vatAndTaxCode": "P.IVA e C.F.",
-    "book": "Prenota una chiamata di 45 minuti"
+    "book": "Prenota la prima ora di analisi"
   },
   "Privacy": {
     "hero": {

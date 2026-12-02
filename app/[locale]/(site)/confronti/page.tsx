@@ -78,9 +78,9 @@ export default function ComparesPage() {
       </Container>
       <CtaBand
         title="Non sai quale strada è la tua?"
-        text="In 45 minuti guardiamo come lavori oggi e ti diciamo quale conviene, anche quando non siamo noi."
+        text="Nella prima ora di analisi, offerta da noi, guardiamo come lavori oggi e ti diciamo quale conviene, anche quando non siamo noi."
         href="/#sg-prenota"
-        label="Prenota una chiamata"
+        label="Prenota la prima ora di analisi"
       />
     </div>
   );

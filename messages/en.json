@@ -1,16 +1,16 @@
 {
   "Common": {
     "percorso": "Breadcrumb",
-    "caffeOVideochiamata": "Coffee or video call?",
-    "siamoQuiPerAscoltartiUnCaffeOUna": "A coffee at our office in Treviso or a video call: we look at your case together, and if we are not the right people we tell you.",
+    "caffeOVideochiamata": "The first hour is on us",
+    "siamoQuiPerAscoltartiUnCaffeOUna": "One hour to understand how your company works today and where AI would save you the most time. On a video call or over a coffee at our office in Treviso.",
     "scriviciAdesso": "Write to us",
     "scopriSePossiamoApplicarloAnche": "Find out if we can apply it to your business too",
-    "prenotaUnaChiamata": "Book a call"
+    "prenotaUnaChiamata": "Book your first hour of analysis"
   },
   "Metadata": {
     "home": {
       "title": "Studio Galilei: custom software and AI agents, Italy",
-      "description": "Living management software, made to measure: it reads requests, prepares quotes and reminders, and your team approves. Software house in Treviso, Italy, with AI inside the system and code that stays yours."
+      "description": "We build custom management software and apps that connect the software you already use and coordinate work across departments."
     },
     "about": {
       "title": "About Studio Galilei Srl, software house in Treviso",
@@ -57,8 +57,8 @@
       "description": "Why work at Studio Galilei: method, autonomy and results measured and credited to whoever produces them."
     },
     "contact": {
-      "title": "Contact and intro call",
-      "description": "Contact Studio Galilei, a software house in Treviso, Italy: book a 45-minute intro call, write to us or come by for a coffee."
+      "title": "Contact and first hour of analysis",
+      "description": "Contact Studio Galilei, a software house in Treviso, Italy: book your first hour of analysis, on us, write to us or come by for a coffee."
     },
     "privacy": {
       "title": "Privacy policy",
@@ -102,8 +102,8 @@
   },
   "Home": {
     "hero": {
-      "title": "<partner>Living software,</partner><br></br>made for your company",
-      "intro": "Living management software reads requests, fills in quotes, updates job orders and sends reminders to the people who need them. Your team checks and approves, and the system prepares the rest of the work.",
+      "title": "We build <partner>custom management software and apps</partner> that connect the software you already use and coordinate work across departments.",
+      "intro": "The system reads requests, fills in quotes, updates job orders and sends reminders to the people who need them. Your team checks and approves, and the rest of the work gets prepared on its own.",
       "method": "First we put your company's steps in order, then we keep them moving on their own.",
       "download": "Download the presentation",
       "bookCall": "Book your first hour of analysis",
@@ -314,14 +314,14 @@
     "taken": "That time was just taken: please pick another one.",
     "failed": "The booking didn't go through. Try again shortly or write to us.",
     "doneTitle": "First hour booked",
-    "doneText": "We've sent you an email with the invite and the Google Meet link. Talk soon.",
+    "doneText": "We've sent you an email with the invite and the Google Meet link, talk soon.",
     "another": "Write to us",
     "chosen": "Your first hour of analysis"
   },
   "About": {
     "kicker": "About us",
     "title": "Studio Galilei Srl, a software house in Treviso, Italy",
-    "intro": "Studio Galilei is an Italian software house based in the province of Treviso, founded in 2024. It builds custom management software, automation and AI agents for small and mid-sized companies, and looks for the public grants that can cover part of the investment.",
+    "intro": "Studio Galilei is an Italian software house based in the province of Treviso, founded in 2024. We build custom management software and apps that connect the software you already use and coordinate work across departments, and we look for the public grants that can cover part of the investment.",
     "facts": {
       "legalName": "Legal name",
       "office": "Registered office",
@@ -338,7 +338,7 @@
       "prices": "What it costs",
       "pricesValue": "Custom software from €5,000 to €80,000, AI and automation from €3,000 to €40,000, an average project in 8-10 weeks"
     },
-    "book": "Book a call",
+    "book": "Book your first hour of analysis",
     "namesakes": "Other organisations in Italy have a similar name. This is the page of Studio Galilei Srl, VAT number IT05642810260, which works on software and artificial intelligence.",
     "responsibilityTitle": "We bring order first, then we automate",
     "responsibilityText": "In many companies the work depends on a few people, on programs that do not talk to each other and on spreadsheets only someone can read. We build the system that keeps everything in one place, and on top of it we add artificial intelligence where it removes repetitive work.",
@@ -364,7 +364,7 @@
     "quote": "“Measure what is measurable, and make measurable what is not.”",
     "quoteNote": "It is the sentence attributed to Galileo Galilei from which we take our name and our working rule: first we measure, then we promise.",
     "ctaTitle": "Let's talk about your case",
-    "ctaText": "A 45-minute intro call, or a coffee at our office. We look at the problem together, and if we are not the right people we tell you.",
+    "ctaText": "The first hour of analysis is on us, on a video call or over a coffee at our office. We look at how you work today, and if we are not the right people we tell you.",
     "vatAndTaxCode": "VAT and tax code"
   },
   "Services": {
@@ -421,10 +421,10 @@
       }
     ],
     "intro": "Custom software from €5,000 to €80,000, AI and automation from €3,000 to €40,000, an average project in 8-10 weeks. We start by studying your company, check grants before we begin, and the system stays yours.",
-    "book": "Book a call",
+    "book": "Book your first hour of analysis",
     "more": "How it works and what it costs",
     "ctaTitle": "Not sure where to start?",
-    "ctaText": "In 45 minutes we look at how you work today and tell you where it makes sense to begin, or whether it makes sense at all."
+    "ctaText": "In the first hour of analysis, on us, we look at how you work today and tell you where it makes sense to begin, or whether it makes sense at all."
   },
   "Service": {
     "services": "Services",
@@ -852,7 +852,7 @@
     },
     "cta": {
       "title": "what if your advertising budget could be worth 2X too, starting today?",
-      "button": "Book a video call or a coffee with us."
+      "button": "Book your first hour of analysis, it is on us."
     },
     "ui": {
       "srTitle": "Case study",
@@ -936,13 +936,13 @@
     "showPage": "Discover how we work at Studio Galilei"
   },
   "Contact": {
-    "title": "Book a call or write to us",
-    "intro": "A coffee at our office in Treviso or a video call: we look at your case together, and if we are not the right people we tell you.",
+    "title": "Book your first hour of analysis or write to us",
+    "intro": "The first hour of analysis is on us, on a video call or over a coffee at our office in Treviso. We look at how you work together, and if we are not the right people we tell you.",
     "chooseChannel": "Choose how you'd like to reach us",
     "phone": "Phone",
     "orWriteHere": "or write to us here",
     "vatAndTaxCode": "VAT and tax code",
-    "book": "Book a 45-minute call"
+    "book": "Book your first hour of analysis"
   },
   "Privacy": {
     "hero": {

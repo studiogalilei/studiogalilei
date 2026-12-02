@@ -72,7 +72,7 @@ export const answers: Landing = {
         },
         {
           q: "Perché non mi dite un prezzo preciso subito?",
-          a: "Perché prima di guardare come lavori sarebbe un numero inventato. Dopo la prima chiamata diamo una fascia stretta, e il preventivo preciso arriva dopo lo studio dell'azienda, con l'elenco delle tappe e di ciò che è escluso.",
+          a: "Perché prima di guardare come lavori sarebbe un numero inventato. Dopo la prima ora di analisi diamo una fascia stretta, e il preventivo preciso arriva dopo lo studio dell'azienda, con l'elenco delle tappe e di ciò che è escluso.",
         },
         {
           q: "Cosa pago dopo la consegna?",
@@ -323,7 +323,7 @@ export const answers: Landing = {
       items: [
         {
           q: "Esistono contributi per un software su misura?",
-          a: "A novembre 2026 le strade principali sono tre: l'iperammortamento per i beni 4.0, la Nuova Sabatini per i beni strumentali e i voucher delle Camere di commercio. Hanno regole diverse e nessuna copre qualsiasi software: nella prima chiamata verifichiamo se il tuo progetto può rientrare.",
+          a: "A novembre 2026 le strade principali sono tre: l'iperammortamento per i beni 4.0, la Nuova Sabatini per i beni strumentali e i voucher delle Camere di commercio. Hanno regole diverse e nessuna copre qualsiasi software: nella prima ora di analisi verifichiamo se il tuo progetto può rientrare.",
         },
         {
           q: "Transizione 5.0 e il credito d'imposta 4.0 ci sono ancora?",
@@ -414,7 +414,7 @@ export const grants: Landing = {
   description:
     "Quali agevolazioni possono coprire parte di un software su misura o di un progetto di AI a novembre 2026, tra iperammortamento, Nuova Sabatini e voucher camerali.",
   answer:
-    "A novembre 2026 un'impresa italiana che investe in software ha tre strade principali: l'iperammortamento per i beni 4.0, la Nuova Sabatini e i voucher digitali delle Camere di commercio. Transizione 5.0 e il credito d'imposta 4.0 non sono più disponibili per i nuovi investimenti. Nessuna agevolazione copre qualsiasi software, e nessuna paga tutto il progetto: nella prima chiamata verifichiamo se il tuo può rientrare, e in quale.",
+    "A novembre 2026 un'impresa italiana che investe in software ha tre strade principali: l'iperammortamento per i beni 4.0, la Nuova Sabatini e i voucher digitali delle Camere di commercio. Transizione 5.0 e il credito d'imposta 4.0 non sono più disponibili per i nuovi investimenti. Nessuna agevolazione copre qualsiasi software, e nessuna paga tutto il progetto: nella prima ora di analisi verifichiamo se il tuo può rientrare, e in quale.",
   facts: [
     { value: "+180%", label: "iperammortamento, fino a 2,5 milioni di euro di investimenti" },
     { value: "30 settembre 2028", label: "termine per gli investimenti in iperammortamento" },
@@ -482,7 +482,7 @@ export const grants: Landing = {
     },
     {
       q: "Posso chiedere il contributo dopo aver iniziato il progetto?",
-      a: "Di solito no: molti bandi ammettono solo le spese successive alla domanda. È il motivo per cui la verifica si fa nella prima chiamata.",
+      a: "Di solito no: molti bandi ammettono solo le spese successive alla domanda. È il motivo per cui la verifica si fa nella prima ora di analisi.",
     },
     {
       q: "Queste informazioni sono aggiornate?",

@@ -90,7 +90,7 @@ export default function SectorsPage() {
         title="Il tuo settore non c'è?"
         text="Il metodo è lo stesso: partiamo dai tuoi processi, non da un elenco. Raccontaci come lavori."
         href="/#sg-prenota"
-        label="Prenota una chiamata"
+        label="Prenota la prima ora di analisi"
       />
     </div>
   );
