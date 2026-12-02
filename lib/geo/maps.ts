@@ -91,7 +91,7 @@ export function worldMapSvg() {
       .join("") + line(arc(tx, ty, -0.3), abroad.length);
 
   const pin = (x: number, y: number) =>
-    `<g transform="translate(${x.toFixed(2)},${y.toFixed(2)})"><circle class="p" r="8" fill="none" stroke="#EBDCBE" stroke-width="1.5"/><circle r="6.5" fill="#EBDCBE" stroke="#040F4D" stroke-width="2.5"/></g>`;
+    `<g transform="translate(${x.toFixed(2)},${y.toFixed(2)})"><circle class="p" r="8" fill="none" stroke="#9CCBFF" stroke-width="1.5"/><circle r="6.5" fill="#9CCBFF" stroke="#040F4D" stroke-width="2.5"/></g>`;
   const pins =
     abroad
       .map((place) => {
@@ -102,7 +102,7 @@ export function worldMapSvg() {
   const label = (x: number, y: number, text: string, size = 15) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${FONT}" font-size="${size}" font-weight="600" fill="#FFFFFF" stroke="#040F4D" stroke-width="4" paint-order="stroke">${text}</text>`;
   const home =
-    `<g transform="translate(${hx.toFixed(2)},${hy.toFixed(2)})"><circle class="p" r="10" fill="none" stroke="#FFFFFF" stroke-width="2"/><circle r="9" fill="#FFFFFF" stroke="#C9AD74" stroke-width="4"/></g>` +
+    `<g transform="translate(${hx.toFixed(2)},${hy.toFixed(2)})"><circle class="p" r="10" fill="none" stroke="#FFFFFF" stroke-width="2"/><circle r="9" fill="#FFFFFF" stroke="#5AA6F5" stroke-width="4"/></g>` +
     label(hx + 16, hy + 26, "Treviso", 16);
 
   return svg(
@@ -111,9 +111,9 @@ export function worldMapSvg() {
       `<radialGradient id="globe" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#1733B0"/><stop offset="1" stop-color="#061773"/></radialGradient>` +
       `<clipPath id="w"><circle cx="${win.x}" cy="${win.y}" r="${win.r}"/></clipPath>` +
       `<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>` +
-      `<marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#EBDCBE"/></marker>` +
-      `<style>.a{fill:none;stroke:#EBDCBE;stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 1.5s cubic-bezier(.3,.6,.3,1) forwards,f 2.2s linear infinite}` +
-      `.g{fill:none;stroke:#C9AD74;stroke-width:9;stroke-linecap:round;opacity:.35;filter:url(#b)}` +
+      `<marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#9CCBFF"/></marker>` +
+      `<style>.a{fill:none;stroke:#9CCBFF;stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 1.5s cubic-bezier(.3,.6,.3,1) forwards,f 2.2s linear infinite}` +
+      `.g{fill:none;stroke:#5AA6F5;stroke-width:9;stroke-linecap:round;opacity:.35;filter:url(#b)}` +
       `@keyframes d{to{stroke-dashoffset:0}}@keyframes f{from{stroke-dasharray:15 10;stroke-dashoffset:25}to{stroke-dasharray:15 10;stroke-dashoffset:0}}` +
       `.p{animation:r 2.4s ease-out infinite}@keyframes r{from{r:8px;opacity:.9}to{r:28px;opacity:0}}` +
       `@media (prefers-reduced-motion:reduce){.a,.p{animation:none;stroke-dashoffset:0}}</style></defs>` +
@@ -124,7 +124,7 @@ export function worldMapSvg() {
       `<circle cx="${win.x}" cy="${win.y}" r="${win.r + 10}" fill="#040F4D" fill-opacity="0.55"/>` +
       `<circle cx="${win.x}" cy="${win.y}" r="${win.r}" fill="url(#globe)"/>` +
       `<g clip-path="url(#w)"><path d="${usa(geoGraticule10()) ?? ""}" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/><g stroke="#061773" stroke-width="0.8">${americaLand}</g></g>` +
-      `<circle cx="${win.x}" cy="${win.y}" r="${win.r}" fill="none" stroke="#EBDCBE" stroke-opacity="0.7" stroke-width="2"/>` +
+      `<circle cx="${win.x}" cy="${win.y}" r="${win.r}" fill="none" stroke="#9CCBFF" stroke-opacity="0.7" stroke-width="2"/>` +
       `${arrows}${pins}${home}` +
       label(tx - 48, ty + 34, "Texas, USA", 17),
   );

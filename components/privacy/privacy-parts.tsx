@@ -42,7 +42,7 @@ export function PrivacySection({
       id={id}
       className="scroll-mt-28 border-t border-sg/10 py-12 first:border-t-0 first:pt-0 md:py-14"
     >
-      <p className="text-14 font-medium text-ai">
+      <p className="text-14 font-medium text-sand-ink">
         {n} · {label}
       </p>
       <h2 className="mt-2 text-1.6rem leading-tight font-semibold -tracking-2 text-sg md:text-[1.9rem]">

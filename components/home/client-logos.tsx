@@ -49,7 +49,7 @@ export function ClientLogos() {
         aria-label={t("label")}
         className="rounded-18 bg-white px-6 py-8 shadow-surface-3 md:px-10 md:py-10"
       >
-        <p className="text-center text-14 text-ink/55">{t("title")}</p>
+        <p className="text-center text-14 text-ink/60">{t("title")}</p>
         <div className="mt-6">
           <div
             data-no-tilt

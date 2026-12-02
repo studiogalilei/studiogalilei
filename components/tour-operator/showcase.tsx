@@ -242,7 +242,7 @@ export function Showcase() {
           </span>
           <span>
             <b className="block font-semibold text-sg">{t(`toast${toast.index % 4}Title`)}</b>
-            <small className="text-12 text-ink/55 max-tour-sm:text-10.5">
+            <small className="text-12 text-ink/60 max-tour-sm:text-10.5">
               {t(`toast${toast.index % 4}Text`)}
             </small>
           </span>

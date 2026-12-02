@@ -27,7 +27,7 @@ const STAMPS: Stamp[] = [
   {
     shape: "round",
     color: "#061773",
-    text: "STUDIO GALILEI • MARKETING • AI • SOFTWARE • ",
+    text: "STUDIO GALILEI • SOFTWARE & AI • GESTIONALI • ",
     rotate: -14,
     className: "top-[4%] left-[calc(50%-480px)] max-lg:top-[-4%] max-lg:left-0 max-sm:top-[-22%]",
   },
@@ -42,7 +42,7 @@ const STAMPS: Stamp[] = [
   {
     shape: "rect",
     color: "#0689ff",
-    lines: ["STUDIO GALILEI", "PARTNER DI CRESCITA"],
+    lines: ["STUDIO GALILEI", "SOFTWARE & AI"],
     rotate: -7,
     className: "bottom-[-16%] left-[calc(50%-330px)] w-[160px] max-lg:hidden",
   },

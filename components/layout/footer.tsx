@@ -121,7 +121,7 @@ function FooterContent({ year }: { year: number }) {
         </div>
       </Container>
       <div className="border-t border-sg/10">
-        <Container className="flex flex-col gap-3 py-7 text-12.5 leading-relaxed text-ink/50 md:flex-row md:justify-between">
+        <Container className="flex flex-col gap-3 py-7 text-12.5 leading-relaxed text-ink/60 md:flex-row md:justify-between">
           <p>
             © {year} Studio Galilei. {t("allRightsReserved")}{" "}
             <Link href="/privacy" className="ml-3 underline-offset-4 hover:text-sg hover:underline">

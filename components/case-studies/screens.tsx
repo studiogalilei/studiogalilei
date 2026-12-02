@@ -92,13 +92,13 @@ function Panel({ className, children }: { className?: string; children: React.Re
 function Select({ label, value, w = 190 }: { label: string; value: string; w?: number }) {
   return (
     <div>
-      <p className="mb-1.5 text-10 font-semibold tracking-14 text-ink/50 uppercase">{label}</p>
+      <p className="mb-1.5 text-10 font-semibold tracking-14 text-ink/60 uppercase">{label}</p>
       <div
         className="flex items-center justify-between rounded-lg border border-[#D9E0EF] bg-white px-3 py-2 text-13"
         style={{ width: w }}
       >
         {value}
-        <ChevronDown size={14} className="text-ink/40" />
+        <ChevronDown size={14} className="text-ink/60" />
       </div>
     </div>
   );
@@ -196,7 +196,7 @@ function MonthGrid({
         {WEEKDAYS.map((day) => (
           <div
             key={day}
-            className="border-r border-b border-line bg-[#F7F9FD] px-3 py-2 text-10.5 font-semibold tracking-12 text-ink/55 uppercase"
+            className="border-r border-b border-line bg-[#F7F9FD] px-3 py-2 text-10.5 font-semibold tracking-12 text-ink/60 uppercase"
           >
             {s(day)}
           </div>
@@ -281,7 +281,7 @@ function OverviewScreen() {
               <p className="mt-3 text-[24px] font-semibold -tracking-2" style={{ color: NAVY }}>
                 {/^[\d/]+$/.test(value) ? value : s(value)}
               </p>
-              <p className="mt-1 text-11.5 text-ink/55">{s(note)}</p>
+              <p className="mt-1 text-11.5 text-ink/60">{s(note)}</p>
             </Panel>
           );
         })}
@@ -300,7 +300,7 @@ function OverviewScreen() {
             </span>
             <div>
               <p className="text-13 font-semibold">{s("messaggiNonConsegnati")}</p>
-              <p className="text-11.5 text-ink/55">{s("n1MessaggioClienteFallito")}</p>
+              <p className="text-11.5 text-ink/60">{s("n1MessaggioClienteFallito")}</p>
             </div>
           </div>
         </Panel>
@@ -310,7 +310,7 @@ function OverviewScreen() {
               <p className="text-14 font-semibold" style={{ color: NAVY }}>
                 {s("listePasseggeri")}
               </p>
-              <p className="text-11.5 text-ink/55">{s("luglio2026")}</p>
+              <p className="text-11.5 text-ink/60">{s("luglio2026")}</p>
             </div>
             <span
               className="rounded-lg border border-[#D9E0EF] px-3 py-1.5 text-12 font-medium"
@@ -326,7 +326,7 @@ function OverviewScreen() {
               ["fallite", "0", "#0A0A1A"],
             ].map(([label, count, color]) => (
               <div key={label} className="rounded-lg border border-line px-3 py-2">
-                <p className="text-9.5 font-semibold tracking-12 text-ink/50 uppercase">
+                <p className="text-9.5 font-semibold tracking-12 text-ink/60 uppercase">
                   {s(label)}
                 </p>
                 <p className="text-18 font-semibold" style={{ color }}>
@@ -376,13 +376,13 @@ const CALENDAR_WEEKDAYS = ["mer", "gio", "ven", "sab", "dom", "lun", "mar", "mer
 function CalendarScreen() {
   const s = useTranslations("CaseStudies.screens");
   const header =
-    "border-r border-b border-line bg-[#F7F9FD] px-2 py-3 text-center text-11 font-semibold tracking-widest text-ink/55 uppercase";
+    "border-r border-b border-line bg-[#F7F9FD] px-2 py-3 text-center text-11 font-semibold tracking-widest text-ink/60 uppercase";
   return (
     <AppShell
       active="calendar"
       kicker="syncPrenotazioni"
       title="calendario"
-      right={<span className="text-11.5 text-ink/55">{s("aggiornato02Lug20261942")}</span>}
+      right={<span className="text-11.5 text-ink/60">{s("aggiornato02Lug20261942")}</span>}
     >
       <Panel className="overflow-hidden">
         <div className="flex items-end gap-5 border-b border-line p-4">
@@ -395,7 +395,7 @@ function CalendarScreen() {
               ["bus", "638 pax"],
             ].map(([label, total]) => (
               <div key={label}>
-                <p className="text-9.5 font-semibold tracking-12 text-ink/50 uppercase">
+                <p className="text-9.5 font-semibold tracking-12 text-ink/60 uppercase">
                   {s(label)}
                 </p>
                 <p className="text-15 font-semibold" style={{ color: NAVY }}>
@@ -423,7 +423,7 @@ function CalendarScreen() {
                 className="border-r border-b border-line px-2 py-[7px] text-center"
                 style={{ background: i === 1 || i === 4 ? "#DCEEFF" : "#fff" }}
               >
-                <p className="text-[9px] text-ink/50 uppercase">{s(CALENDAR_WEEKDAYS[i])}</p>
+                <p className="text-[9px] text-ink/60 uppercase">{s(CALENDAR_WEEKDAYS[i])}</p>
                 <p className="text-13 leading-tight font-semibold" style={{ color: NAVY }}>
                   {i + 1}
                   {s("lug")}
@@ -514,7 +514,7 @@ function ResourcesScreen() {
       active="resources"
       kicker="risorse"
       title="assegnazioni"
-      right={<span className="text-11.5 text-ink/55">{s("aggiornato02Lug20261943")}</span>}
+      right={<span className="text-11.5 text-ink/60">{s("aggiornato02Lug20261943")}</span>}
     >
       <MonthGrid
         top={
@@ -587,7 +587,7 @@ function MessagesScreen() {
           <MessageSquare size={16} style={{ color: AZURE }} />
           {s("smsManuale")}
         </p>
-        <ChevronDown size={16} className="text-ink/40" />
+        <ChevronDown size={16} className="text-ink/60" />
       </Panel>
       <MonthGrid
         top={

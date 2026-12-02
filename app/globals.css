@@ -16,12 +16,14 @@
   --color-ink: #0a0a1a;
   --color-pale: #eef1fa;
   --color-mist: #f7f8fc;
-  --color-cream: #ebdcbe;
-  /* the light and the deep ends of cream: panel backgrounds and small details on white */
-  --color-sand: #f8f3e8;
-  --color-sand-deep: #c9ad74;
-  /* sand dark enough to read as small text on white */
-  --color-sand-ink: #8a6d33;
+  /* 2/12/2026, Dre: «non mi piace quel sabbia». The old sand family is now the light blue of
+     the AI (#0689ff): the names stay so every page follows from here. */
+  --color-cream: #9ccbff;
+  /* the light and the deep ends: panel backgrounds and small details on white */
+  --color-sand: #f1f6fe;
+  --color-sand-deep: #5aa6f5;
+  /* dark enough to read as small text on white */
+  --color-sand-ink: #0a5bb8;
   --color-line: #e3e8f4;
   --color-mk: #d21205;
   --color-ai: #0689ff;

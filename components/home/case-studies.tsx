@@ -75,7 +75,7 @@ export function CaseStudies() {
                       flag: () => <ItalianFlag label={t("flag")} />,
                     })}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-14 font-semibold text-ai">
+                  <span className="mt-4 inline-flex items-center gap-1 text-14 font-semibold text-sand-ink">
                     {t("readCase")}
                     <ChevronRight size={16} aria-hidden="true" />
                   </span>

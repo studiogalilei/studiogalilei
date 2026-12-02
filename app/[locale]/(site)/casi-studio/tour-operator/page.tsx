@@ -159,7 +159,7 @@ export default function TourOperatorCasePage() {
                 <div className="flex gap-4 px-6 py-5 md:px-8">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-ink/[0.07] text-ink/45"
+                    className="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-ink/[0.07] text-ink/60"
                   >
                     <X size={14} strokeWidth={2.8} />
                   </span>

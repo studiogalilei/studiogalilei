@@ -151,7 +151,7 @@ export function LanguageSwitcher({
                   : "text-white/55 hover:text-white"
                 : active
                   ? "text-ink"
-                  : "text-ink/50 hover:text-ink",
+                  : "text-ink/60 hover:text-ink",
               active && !ready && (sky ? "bg-white" : "bg-[#E4E7ED]"),
             )}
           >

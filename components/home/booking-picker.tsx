@@ -237,7 +237,7 @@ export function BookingPicker({ locale, labels }: { locale: string; labels: Book
   if (step === "form" && time) {
     return (
       <form onSubmit={submit} className={box}>
-        <p className="text-14 font-medium text-ai">{labels.chosen}</p>
+        <p className="text-14 font-medium text-sand-ink">{labels.chosen}</p>
         <p className="mt-1 text-19 font-semibold text-sg first-letter:uppercase">
           {fmtLong.format(new Date(time))}
         </p>
@@ -327,7 +327,7 @@ export function BookingPicker({ locale, labels }: { locale: string; labels: Book
         ))}
       </div>
       {notice && <p className="mt-4 text-14 text-mk">{notice}</p>}
-      <p className="mt-5 text-13 text-ink/55">
+      <p className="mt-5 text-13 text-ink/60">
         {labels.timezone} {timeZone.replace(/_/g, " ")}
       </p>
     </div>

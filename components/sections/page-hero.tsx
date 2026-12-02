@@ -48,7 +48,7 @@ export function PageHero({
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div className="max-w-[46rem]">
             {kicker && (
-              <p className="mb-4 text-14 font-medium" style={{ color: accent ?? "#EBDCBE" }}>
+              <p className="mb-4 text-14 font-medium" style={{ color: accent ?? "#9CCBFF" }}>
                 {kicker}
               </p>
             )}

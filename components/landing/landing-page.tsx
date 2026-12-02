@@ -446,7 +446,7 @@ export function LandingPage({ path }: { path: string }) {
               className="block h-auto w-full"
             />
           </figure>
-          <p className="mt-3 text-13 text-ink/50">
+          <p className="mt-3 text-13 text-ink/60">
             Interfaccia d&apos;esempio, con dati dimostrativi.
           </p>
         </Container>
@@ -460,7 +460,7 @@ export function LandingPage({ path }: { path: string }) {
             {rest && <p className={`mt-4 max-w-[44rem] ${prose}`}>{rest}</p>}
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               <ButtonLink href={BOOK}>{BOOK_LABEL}</ButtonLink>
-              <span className="text-14 text-ink/55">La offriamo noi</span>
+              <span className="text-14 text-ink/60">La offriamo noi</span>
             </div>
           </div>
           {page.facts && (
@@ -506,7 +506,7 @@ export function LandingPage({ path }: { path: string }) {
                   {stat.value}
                 </p>
                 <p className="mt-3 text-15 leading-1.65 text-ink/75">{stat.label}</p>
-                <p className="mt-3 text-13 text-ink/50">{stat.source}</p>
+                <p className="mt-3 text-13 text-ink/60">{stat.source}</p>
               </li>
             ))}
           </ul>

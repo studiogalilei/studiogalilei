@@ -81,7 +81,7 @@ export function ContactForm() {
     }
   }
 
-  const optional = <span className="font-normal text-ink/45">{t("optional")}</span>;
+  const optional = <span className="font-normal text-ink/60">{t("optional")}</span>;
 
   return (
     <form className="grid max-w-[34rem] gap-5" onSubmit={onSubmit}>

@@ -96,7 +96,7 @@ export function AiInside() {
                 </span>
                 {t.stat}
               </p>
-              <p className="mt-3 flex flex-wrap items-center justify-between gap-3 text-13 text-ink/55">
+              <p className="mt-3 flex flex-wrap items-center justify-between gap-3 text-13 text-ink/60">
                 {t.source}
                 <Link
                   href="/metodo"
@@ -166,7 +166,7 @@ function Lane({
                 className={cn(
                   "grid size-[27px] flex-none place-items-center rounded-full",
                   muted
-                    ? "bg-white text-ink/45 ring-1 ring-line"
+                    ? "bg-white text-ink/60 ring-1 ring-line"
                     : person
                       ? "bg-cream text-sg"
                       : "bg-white/12 text-cream ring-1 ring-white/20",
@@ -189,7 +189,7 @@ function Lane({
                 <span
                   className={cn(
                     "mt-0.5 block text-12 font-medium",
-                    muted ? "text-ink/40" : person ? "text-cream" : "text-white/50",
+                    muted ? "text-ink/60" : person ? "text-cream" : "text-white/50",
                   )}
                 >
                   {who(i)}

@@ -60,7 +60,7 @@ function Shot({
 function ShotCaption({ left, right }: { left: React.ReactNode; right: React.ReactNode }) {
   const locale = useLocale();
   return (
-    <div className="mt-3 flex justify-between text-12.5 text-ink/55 max-tour-sm:text-12">
+    <div className="mt-3 flex justify-between text-12.5 text-ink/60 max-tour-sm:text-12">
       {/* On phones the original hid the right part, and with it the English left part too
           (`.shot-cap span:last-child` also matched the inner .en span): kept for parity. */}
       <span className={cn(locale === "en" && "max-tour-sm:hidden")}>{left}</span>
@@ -119,7 +119,7 @@ function CaseHead({
         <dl className="grid grid-cols-[auto_1fr] gap-x-[18px] gap-y-[9px] text-14 max-tour-sm:gap-x-3.5 max-tour-sm:gap-y-[7px] max-tour-sm:text-13.5">
           {meta.map(([term, value], i) => (
             <div key={i} className="contents">
-              <dt className="text-ink/55">{term}</dt>
+              <dt className="text-ink/60">{term}</dt>
               <dd className="font-medium text-ink">{value}</dd>
             </div>
           ))}
@@ -284,7 +284,7 @@ function FunDallas() {
           />
         </div>
       </div>
-      <p className="mt-7 text-13 text-ink/55">{t("schermateEDocumentiUsanoDati")}</p>
+      <p className="mt-7 text-13 text-ink/60">{t("schermateEDocumentiUsanoDati")}</p>
     </CasePanel>
   );
 }
@@ -387,7 +387,7 @@ function BeaVita() {
               suffix={suffix}
               className="block text-2.4rem leading-none font-semibold -tracking-3 text-sg max-tour-sm:text-[1.9rem]"
             />
-            <span className="mt-3 block text-14 leading-[1.45] text-ink/55 max-tour-sm:text-13">
+            <span className="mt-3 block text-14 leading-[1.45] text-ink/60 max-tour-sm:text-13">
               {text}
             </span>
           </div>
@@ -444,7 +444,7 @@ function BeaVita() {
             className="grid grid-cols-2 border-b border-sg/10 transition-colors duration-200 last:border-b-0 hover:bg-mist max-tour-sm:grid-cols-1"
           >
             <div className="flex gap-4 px-8 py-5 max-tour-sm:px-5 max-tour-sm:py-[18px]">
-              <span className="mt-px grid size-6 flex-none place-items-center rounded-full bg-ink/7 text-ink/45">
+              <span className="mt-px grid size-6 flex-none place-items-center rounded-full bg-ink/7 text-ink/60">
                 <CrossIcon className="size-3.5" />
               </span>
               <p className="text-15.5 leading-1.65 text-ink/60">

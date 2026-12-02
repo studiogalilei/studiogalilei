@@ -50,7 +50,7 @@ export function PartnerSection() {
                     : "border border-sg/10 bg-white",
                 )}
               >
-                <p className={cn("text-15 font-medium", dark ? "text-cream" : "text-ai")}>
+                <p className={cn("text-15 font-medium", dark ? "text-cream" : "text-sand-ink")}>
                   {group.kicker}
                 </p>
                 <ul className={cn("mt-2 divide-y", dark ? "divide-white/15" : "divide-sg/10")}>
@@ -68,7 +68,7 @@ export function PartnerSection() {
                             <span
                               className={cn(
                                 "grid size-9 flex-none place-items-center rounded-10",
-                                dark ? "bg-white/12 text-white" : "bg-ai/10 text-ai",
+                                dark ? "bg-white/12 text-white" : "bg-ai/10 text-sand-ink",
                               )}
                             >
                               <Icon size={18} strokeWidth={2} aria-hidden="true" />

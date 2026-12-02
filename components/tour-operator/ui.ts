@@ -8,7 +8,7 @@ export const h2 =
   "text-2.6rem leading-1.1 font-semibold -tracking-3 text-sg max-tour-sm:text-[1.9rem] max-tour-sm:leading-1.15";
 
 export const kicker =
-  "mb-4 inline-flex items-center gap-2.5 text-14 font-medium text-ai max-tour-sm:mb-3 max-tour-sm:text-13.5";
+  "mb-4 inline-flex items-center gap-2.5 text-14 font-medium text-sand-ink max-tour-sm:mb-3 max-tour-sm:text-13.5";
 
 export const lead =
   "max-w-[700px] text-17 leading-1.75 text-ink/70 max-tour-sm:text-16 max-tour-sm:leading-1.7";

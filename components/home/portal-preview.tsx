@@ -158,7 +158,7 @@ export function PortalPreview() {
               />
             )}
           </div>
-          <figcaption className="mt-3 text-right text-12.5 text-ink/45">{t("caption")}</figcaption>
+          <figcaption className="mt-3 text-right text-12.5 text-ink/60">{t("caption")}</figcaption>
         </div>
       </div>
     </figure>

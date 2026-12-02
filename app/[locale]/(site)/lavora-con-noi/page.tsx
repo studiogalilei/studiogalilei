@@ -20,7 +20,7 @@ export default function CareersPage() {
           <h1 className="text-2.2rem leading-[1.05] font-semibold -tracking-3 text-sg md:text-2.8rem">
             {t("title")}
           </h1>
-          <p className="mt-12 text-13 font-semibold tracking-14 text-ai uppercase md:mt-16">
+          <p className="mt-12 text-13 font-semibold tracking-14 text-sand-ink uppercase md:mt-16">
             {t("mission.title")}
           </p>
           <p className="mt-4 max-w-[60rem] text-[1.7rem] leading-[1.25] font-semibold tracking-tight text-balance text-ink md:text-2.6rem">

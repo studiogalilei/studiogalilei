@@ -24,7 +24,7 @@ export function PainChecklist({
   const count = picked.filter(Boolean).length;
   return (
     <>
-      <div className="flex items-center gap-3.5 px-4 pt-3.5 pb-4 text-13.5 text-ink/55">
+      <div className="flex items-center gap-3.5 px-4 pt-3.5 pb-4 text-13.5 text-ink/60">
         {label}
         <div className="h-1.5 flex-1 overflow-hidden rounded-md bg-pale">
           <div

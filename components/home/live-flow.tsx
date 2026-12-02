@@ -95,7 +95,7 @@ export function LiveFlow() {
           <span className="size-2.5 rounded-full bg-[#E3E6EE]" />
         </span>
         <span className="hidden text-12.5 font-semibold text-sg sm:inline">{copy.label}</span>
-        <span className="ml-auto flex items-center gap-2 text-12 text-ink/55">
+        <span className="ml-auto flex items-center gap-2 text-12 text-ink/60">
           <span className="relative flex size-2">
             {!still && current < 4 && (
               <span className="absolute inset-0 animate-live-ping rounded-full bg-ai" />
@@ -167,7 +167,7 @@ export function LiveFlow() {
                       {title}
                     </span>
                     {done && (
-                      <span className="mt-0.5 block truncate text-12.5 text-ink/55">
+                      <span className="mt-0.5 block truncate text-12.5 text-ink/60">
                         {s.summaries[i]}
                       </span>
                     )}
@@ -182,7 +182,7 @@ export function LiveFlow() {
             );
           })}
         </ol>
-        <p className="mt-1 text-right text-11 text-ink/40">{copy.demo}</p>
+        <p className="mt-1 text-right text-11 text-ink/60">{copy.demo}</p>
       </div>
     </div>
   );
@@ -207,7 +207,7 @@ function Detail({
   if (step === 0)
     return (
       <div className="relative overflow-hidden rounded-10 border border-line bg-white p-3">
-        <p className="text-11.5 font-medium text-ink/50">{story.incoming.from}</p>
+        <p className="text-11.5 font-medium text-ink/60">{story.incoming.from}</p>
         <p className="mt-1 text-13 leading-snug text-ink/85">{story.incoming.text}</p>
         {!still && (
           <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-ai/10 to-transparent" />
@@ -268,7 +268,7 @@ function Detail({
         </span>
         <span className="min-w-0 flex-1 text-12.5 leading-snug">
           <span className="block font-semibold text-sg">{story.approver}</span>
-          <span className="block text-ink/55">{story.role}</span>
+          <span className="block text-ink/60">{story.role}</span>
         </span>
         <span
           className={cn(

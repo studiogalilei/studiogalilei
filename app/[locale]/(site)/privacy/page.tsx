@@ -183,7 +183,7 @@ export default function PrivacyPage() {
               </p>
             </PrivacySection>
 
-            <p className="border-t border-sg/10 pt-8 text-13 text-ink/45">{t("hero.footer")}</p>
+            <p className="border-t border-sg/10 pt-8 text-13 text-ink/60">{t("hero.footer")}</p>
           </div>
         </div>
       </Container>

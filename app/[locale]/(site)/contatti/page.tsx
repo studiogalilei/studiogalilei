@@ -59,7 +59,7 @@ export default function ContactPage() {
                 </a>
               ))}
             </div>
-            <div className="my-9 flex items-center gap-4 text-13 text-ink/45">
+            <div className="my-9 flex items-center gap-4 text-13 text-ink/60">
               <span className="h-px flex-1 bg-sg/12" />
               {t("orWriteHere")}
               <span className="h-px flex-1 bg-sg/12" />

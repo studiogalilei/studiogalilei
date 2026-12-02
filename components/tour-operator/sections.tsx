@@ -259,7 +259,7 @@ export function Modules() {
               <span
                 className={cn(
                   "mt-3.5 inline-flex items-center gap-1.5 text-12 font-semibold before:size-1.5 before:rounded-full before:bg-current before:content-[''] max-tour-sm:mt-2.5 max-tour-sm:text-11",
-                  at ? "text-sw" : "text-ink/55",
+                  at ? "text-sw" : "text-ink/60",
                 )}
               >
                 {at ? (
@@ -438,7 +438,7 @@ export function TourFooter() {
         <div
           className={cn(
             wrap,
-            "flex flex-wrap justify-between gap-3 pt-[22px] pb-[26px] text-12.5 text-ink/55",
+            "flex flex-wrap justify-between gap-3 pt-[22px] pb-[26px] text-12.5 text-ink/60",
           )}
         >
           <span>© 2026 · {t("softwareSuMisuraPerTourOperator")}</span>
