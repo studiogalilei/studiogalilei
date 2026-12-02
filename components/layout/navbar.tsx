@@ -12,31 +12,37 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Network,
   Phone,
-  Plane,
+  Target,
+  Telescope,
   UserPlus,
   Users,
   X,
 } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { LogoTree, LogoWordmark } from "@/components/logo";
 import { Container } from "@/components/ui/container";
 import { Link, usePathname } from "@/i18n/navigation";
 import { company } from "@/lib/company";
 import { cn } from "@/lib/cn";
 
 const desktopNav = [
-  { key: "about", href: "/chi-siamo" },
   { key: "services", href: "/servizi" },
+  { key: "sectors", href: "/settori" },
+  { key: "method", href: "/metodo" },
   { key: "caseStudies", href: "/casi-studio" },
-  { key: "tourOperator", href: "/tour-operator" },
+  { key: "agencies", href: "/agenzie-partner" },
 ] as const;
 
 const mobileNav = [
   { key: "home", href: "/", icon: House },
-  { key: "about", href: "/chi-siamo", icon: Users },
   { key: "services", href: "/servizi", icon: LayoutGrid },
+  { key: "sectors", href: "/settori", icon: Network },
+  { key: "method", href: "/metodo", icon: Telescope },
   { key: "caseStudies", href: "/casi-studio", icon: Briefcase },
-  { key: "tourOperator", href: "/tour-operator", icon: Plane },
+  { key: "agencies", href: "/agenzie-partner", icon: Target },
+  { key: "about", href: "/chi-siamo", icon: Users },
   { key: "careers", href: "/lavora-con-noi", icon: UserPlus },
   { key: "privateArea", href: "/area-partner", icon: Lock },
 ] as const;
@@ -44,7 +50,7 @@ const mobileNav = [
 type NavKey = (typeof desktopNav)[number]["key"];
 
 /** The pages whose hero reaches up behind the navbar, transparent over it at the top. */
-const heroPages = new Set<string>(["/", "/chi-siamo", "/casi-studio", "/tour-operator"]);
+const heroPages = new Set<string>(["/", "/casi-studio", "/tour-operator"]);
 
 /**
  * The site's one navigation bar, rendered by the root layout on every page. On the pages with a
@@ -146,14 +152,14 @@ export function Navbar() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-[350ms] ease-[ease] [view-transition-name:site-navbar]",
-        overHero && "-mb-[73px] lg:-mb-[93px]",
+        overHero && "-mb-[73px]",
         sky ? "border-b-transparent bg-transparent" : "border-sg/10 bg-white",
         scrolled && "shadow-[0_8px_24px_-16px_rgba(6,23,115,.35)]",
       )}
     >
       {/* three groups with equal space between them: the links sit in the middle of the room
           between the logo and the language switcher */}
-      <Container className="flex h-[72px] items-center justify-between gap-3 sm:gap-6 lg:h-[92px]">
+      <Container className="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
         {/* the tree symbol, transparent, drawn in currentColor: the link carries the same colour
             as the nav links in every state (white over the hero sky, ink on the white bar). On
             mobile, where the bar has room beside it, the wordmark follows in the same colour. */}
@@ -165,9 +171,8 @@ export function Navbar() {
             sky ? "text-white/80 hover:text-white" : "text-ink/80 hover:text-sg",
           )}
         >
-          {/* 27/11/2026, Dre: «per il logo metti questo sul sito». Il marchio Software & AI al posto di
-              albero e scritta separati. */}
-          <img src="/logo-software-ai.svg" alt="Studio Galilei Software & AI" width={48} height={46} className="block h-12 w-auto md:h-16 lg:h-[78px]" />
+          <LogoTree className="block h-10 w-auto md:h-11" />
+          <LogoWordmark className="hidden h-[15px] w-auto min-[340px]:block md:h-[17px] lg:hidden" />
         </Link>
         <nav
           ref={nav}
@@ -283,9 +288,7 @@ export function Navbar() {
               <ul className="m-0 grid list-none gap-0.5 p-0">
                 {mobileNav.map(({ key, href, icon: Icon }) => {
                   const active =
-                    href !== "/area-partner" &&
-                    href !== "/tour-operator" &&
-                    (href === "/" ? pathname === "/" : isActive(href));
+                    href !== "/area-partner" && (href === "/" ? pathname === "/" : isActive(href));
                   return (
                     <li key={key}>
                       <Link

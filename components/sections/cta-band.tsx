@@ -20,7 +20,7 @@ export function CtaBand({
   className?: string;
 }) {
   return (
-    <section className={cn("pt-4 pb-24 md:pb-32", className)}>
+    <section className={cn("py-14 md:py-20", className)}>
       <Container>
         <div className="relative isolate grid gap-8 overflow-hidden rounded-22 bg-field-navy px-8 py-12 shadow-surface-dark md:grid-cols-[1fr_auto] md:items-center md:px-14 md:py-16">
           <div className="max-w-[40rem]">
@@ -47,13 +47,15 @@ export function CtaBand({
 }
 
 /** "Caffè o videochiamata?" band, closing most pages. */
-export function CoffeeCta({ className }: { className?: string }) {
+export function CoffeeCta({ className, book }: { className?: string; book?: boolean }) {
   const t = useTranslations("Common");
   return (
     <CtaBand
       title={t("caffeOVideochiamata")}
       text={t("siamoQuiPerAscoltartiUnCaffeOUna")}
-      label={t("scriviciAdesso")}
+      // `book`: straight to the calendar on the home page instead of the contact page
+      href={book ? "/#sg-prenota" : undefined}
+      label={book ? t("prenotaUnaChiamata") : t("scriviciAdesso")}
       className={className}
     />
   );

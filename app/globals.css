@@ -17,6 +17,11 @@
   --color-pale: #eef1fa;
   --color-mist: #f7f8fc;
   --color-cream: #ebdcbe;
+  /* the light and the deep ends of cream: panel backgrounds and small details on white */
+  --color-sand: #f8f3e8;
+  --color-sand-deep: #c9ad74;
+  /* sand dark enough to read as small text on white */
+  --color-sand-ink: #8a6d33;
   --color-line: #e3e8f4;
   --color-mk: #d21205;
   --color-ai: #0689ff;
@@ -155,6 +160,13 @@
   --animate-dot-glow: dot-glow 2s 2.2s ease-in-out infinite;
   --animate-bar-grow: bar-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   --animate-kpi-rise: kpi-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  /* home, "AI inside the management system": the work travelling down the line */
+  --animate-flow-line: flow-line 1.1s linear infinite;
+  @keyframes flow-line {
+    to {
+      background-position: 0 16px;
+    }
+  }
 
   /* the hover tilt as keyframes of the transform itself (not of the --tile-* variables, which
      would recompute styles on the main thread every frame) */
@@ -318,11 +330,10 @@
   }
 }
 
-/* Navy veil over the Venice night photo, used by heroes and dark bands. 27/11/2026, Dre: «riadatta il blu
-   nel sito»: il velo prende il blu del logo Software & AI (#061773) con il suo riflesso chiaro in alto a destra. */
+/* Navy veil over the Venice night photo, used by heroes and dark bands. */
 @utility bg-field-navy {
   background-color: var(--color-sg-deep);
-  background-image: radial-gradient(ellipse at 70% 15%, #2f3e8b80, transparent 55%), linear-gradient(#061773e6, #061773e6), url("/images/venezia-notte.jpg");
+  background-image: linear-gradient(#040f4daf, #040f4daf), url("/images/venezia-notte.jpg");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -351,6 +362,15 @@
 }
 
 @layer base {
+  /* anything clickable shows the hand */
+  a[href],
+  button:not(:disabled),
+  summary,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+
   /* Base typography of the original (Figma Make template), under Tailwind's utilities. */
   * {
     border-color: #06177324;

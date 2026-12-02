@@ -2,42 +2,43 @@
   "Common": {
     "percorso": "Breadcrumb",
     "caffeOVideochiamata": "Coffee or video call?",
-    "siamoQuiPerAscoltartiUnCaffeOUna": "We are here to listen. A coffee or a call to compare notes is always a pleasure!",
+    "siamoQuiPerAscoltartiUnCaffeOUna": "A coffee at our office in Treviso or a video call: we look at your case together, and if we are not the right people we tell you.",
     "scriviciAdesso": "Write to us",
-    "scopriSePossiamoApplicarloAnche": "Find out if we can apply it to your business too"
+    "scopriSePossiamoApplicarloAnche": "Find out if we can apply it to your business too",
+    "prenotaUnaChiamata": "Book a call"
   },
   "Metadata": {
     "home": {
-      "title": "Marketing, AI and software",
-      "description": "We bring Marketing, AI and Software under one roof to cut lead times, simplify management and build systems that stay yours."
+      "title": "Studio Galilei: custom software and AI agents, Italy",
+      "description": "Living management software, made to measure: it reads requests, prepares quotes and reminders, and your team approves. Software house in Treviso, Italy, with AI inside the system and code that stays yours."
     },
     "about": {
-      "title": "About us",
-      "description": "“Measure what is measurable, and make measurable what is not.” The Studio Galilei way of working."
+      "title": "About Studio Galilei Srl, software house in Treviso",
+      "description": "Studio Galilei Srl is a software house in the province of Treviso, Italy, founded in 2024: custom management software, automation and AI agents for SMEs."
     },
     "services": {
-      "title": "Services",
-      "description": "Digital advertising, social media, content production, web, software and automation, security and subsidised finance: the services of Studio Galilei."
+      "title": "Services: custom software, automation, AI agents",
+      "description": "What Studio Galilei builds: custom management software, workspaces and portals, automation, AI agents and integrations, from €3,000 to €80,000."
     },
     "marketing": {
       "title": "Marketing",
       "description": "We build and manage Google and Meta campaigns tailored to your goals. Structure, tracking and continuous optimisation, from day one."
     },
     "intelligenza-artificiale": {
-      "title": "Artificial intelligence",
-      "description": "We find where time, information or value is being lost and build automations that work for you. Without starting from the tool."
+      "title": "Artificial intelligence for businesses",
+      "description": "AI agents and automations for small and mid-sized companies: we find where time is lost and build systems that remove repetitive work, from €3,000 to €40,000."
     },
     "sviluppo-software": {
-      "title": "Software development",
-      "description": "Management systems, portals and integrations built around your real processes. Modular development, role-based permissions and progressive release."
+      "title": "Custom software development",
+      "description": "Management systems, portals and integrations that put the steps in order and prepare the work for you. Modular development, role-based permissions and progressive release."
     },
     "googleAds": {
       "title": "Google Ads",
       "description": "Studio Galilei uses the official Google Ads API to manage partners' campaigns. Directly on their accounts, with full transparency."
     },
     "caseStudies": {
-      "title": "Case studies",
-      "description": "Behind the scenes: Studio Galilei case studies."
+      "title": "Case studies: custom software in daily use",
+      "description": "The software Studio Galilei has built and clients use every day: the tour operator case, BeaVita Tours and FunDallas Tours, with the real screens."
     },
     "caseTourOperator": {
       "title": "Case study: tour operator",
@@ -56,8 +57,8 @@
       "description": "Why work at Studio Galilei: method, autonomy and results measured and credited to whoever produces them."
     },
     "contact": {
-      "title": "Contact",
-      "description": "We are here to listen. A coffee or a call to compare notes is always a pleasure!"
+      "title": "Contact and intro call",
+      "description": "Contact Studio Galilei, a software house in Treviso, Italy: book a 45-minute intro call, write to us or come by for a coffee."
     },
     "privacy": {
       "title": "Privacy policy",
@@ -81,6 +82,9 @@
     "services": "Services",
     "caseStudies": "Case studies",
     "tourOperator": "Tour operator",
+    "sectors": "Industries",
+    "method": "Method",
+    "agencies": "Partners",
     "careers": "Work with us",
     "privateArea": "Private Area",
     "contactUs": "Contact us",
@@ -91,18 +95,33 @@
     "skipToContent": "Skip to content"
   },
   "Footer": {
-    "backToHome": "StudioGalilei, back to home",
+    "backToHome": "Studio Galilei, back to home",
     "writeToUs": "Write to us",
     "allRightsReserved": "All rights reserved.",
     "vatAndTaxCode": "VAT and tax code"
   },
   "Home": {
     "hero": {
-      "title": "<partner>One partner.</partner><br></br>All you need<br></br>to grow",
-      "intro": "We bring Marketing, AI and Software under one roof to cut lead times, simplify management and build systems that stay yours.",
+      "title": "<partner>Living software,</partner><br></br>made for your company",
+      "intro": "Living management software reads requests, fills in quotes, updates job orders and sends reminders to the people who need them. Your team checks and approves, and the system prepares the rest of the work.",
+      "method": "First we put your company's steps in order, then we keep them moving on their own.",
       "download": "Download the presentation",
-      "bookCall": "Book your first hour of analysis",
-      "exploreServices": "Explore our services"
+      "bookCall": "Book an intro call",
+      "exploreServices": "Explore our services",
+      "facts": [
+        {
+          "value": "from €5,000",
+          "label": "a custom software project"
+        },
+        {
+          "value": "8-10 weeks",
+          "label": "an average project"
+        },
+        {
+          "value": "Yours",
+          "label": "code, data and accounts"
+        }
+      ]
     },
     "clients": {
       "label": "Companies that have worked with Studio Galilei",
@@ -110,10 +129,22 @@
     },
     "services": {
       "kicker": "What we do",
-      "title": "Three skills, one partner",
+      "title": "What we build",
+      "software": {
+        "name": "Custom management software",
+        "short": "Management systems, workspaces and portals that prepare the work and keep it in one place, and the code is yours."
+      },
+      "automation": {
+        "name": "Automation",
+        "short": "The system does the repetitive work: data, reminders, reports and hand-offs between tools."
+      },
+      "agents": {
+        "name": "AI agents",
+        "short": "They read requests and documents and prepare replies and actions. A person stays in control."
+      },
       "marketing": {
         "name": "Marketing",
-        "short": "Google and Meta campaigns that bring customers, not clicks. Measurable from day one."
+        "short": "Google and Meta campaigns that bring customers, not clicks, measurable from day one."
       },
       "intelligenza-artificiale": {
         "name": "Artificial Intelligence",
@@ -126,7 +157,7 @@
     },
     "partners": {
       "title": "What you get when you work with us",
-      "text": "Every partner has a private portal, a reachable team and a shared plan.",
+      "text": "Every client has a private portal, a team within reach and a shared plan.",
       "groups": [
         {
           "kicker": "In the portal",
@@ -167,11 +198,11 @@
           "items": [
             {
               "title": "Ownership of data and tools",
-              "desc": "Ad accounts, data, code and automations are registered to your company."
+              "desc": "Data, code, accounts and automations are in your company's name."
             },
             {
               "title": "Subsidised finance",
-              "desc": "We check whether grants and incentives can cover part of your investment with Studio Galilei."
+              "desc": "An investment in software weighs less when a grant covers part of it. We look for the incentives that fit your project and tell you whether you can qualify."
             }
           ]
         }
@@ -181,17 +212,20 @@
     "portal": {
       "label": "Preview of the partner portal with sample data",
       "tasks": "Tasks",
-      "caption": "Portal preview, sample data"
+      "caption": "Portal preview, sample data",
+      "progress": "Progress",
+      "modules": "Modules in use"
     },
     "cases": {
       "kicker": "Case studies",
-      "title": "Behind the scenes of our results",
+      "title": "Software of ours, in use every day",
       "danInk": "Lead generation for the No. 1 tattoo franchise in Italy <flag></flag>",
       "flag": "Italy",
       "onlySolutions": "€687,000.00 in 45 days<br></br>a Google Ads and Meta Ads ecosystem",
       "tourOperator": "A tour operator's whole day<br></br>in a single app",
       "readCase": "Read the case",
-      "all": "All case studies"
+      "all": "All case studies",
+      "text": "For two tour operators, BeaVita Tours in Italy and FunDallas Tours in Texas, we built the app that holds bookings, departures, drivers, guides and customer messages together."
     },
     "googleAds": {
       "kicker": "Technology & transparency",
@@ -225,7 +259,7 @@
           "desc": "The partner keeps full control and can revoke the authorisation at any time from their Google Account settings."
         },
         {
-          "title": "Google API · Limited Use",
+          "title": "Google API, Limited Use",
           "desc": "We use the data we access only to provide and improve the campaign management services requested by the partner, in compliance with the <policy>Google API Services User Data Policy</policy>, including the Limited Use requirements."
         }
       ],
@@ -233,10 +267,10 @@
     }
   },
   "ContactForm": {
-    "sentTitle": "Message sent!",
+    "sentTitle": "Message sent",
     "sentText": "We will get back to you as soon as possible.",
     "mailSubject": "New contact from the Studio Galilei website",
-    "sendFailed": "Could not send. You can send us the same message by email with the button below.",
+    "sendFailed": "The message could not be sent, but you can send it to us by email with the button below.",
     "name": "Name",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "your@email.com",
@@ -259,9 +293,9 @@
     "italy": "All of Italy"
   },
   "Booking": {
-    "kicker": "Operational analysis",
-    "title": "The first hour is on Studio Galilei",
-    "intro": "We start from how you work today, your own day if you work alone, your departments if there are more of you. We look at where data gets copied by hand, where approvals stall and which steps depend on a single person. By the end of the hour you have a first idea of where it pays to act and where AI would save you the most time. If it is worth going deeper, we propose a full analysis with a dedicated quote.",
+    "kicker": "Intro call",
+    "title": "Book an intro call",
+    "intro": "A 45-minute video call, no commitment: pick a day and time from our live availability and get the confirmation with the link right away. If you prefer a coffee at our office in Treviso, write to us from the Contact page.",
     "openCalendar": "Open the calendar in a new tab",
     "loading": "Loading available times",
     "error": "We can't load the available times right now.",
@@ -275,35 +309,62 @@
     "website": "Company website",
     "optional": "optional",
     "back": "Change time",
-    "confirm": "Book the first hour",
+    "confirm": "Book the call",
     "sending": "Booking",
     "taken": "That time was just taken: please pick another one.",
     "failed": "The booking didn't go through. Try again shortly or write to us.",
-    "doneTitle": "First hour booked",
-    "doneText": "We've sent you an email with the invite and the Google Meet link. Talk soon.",
+    "doneTitle": "Call booked",
+    "doneText": "We've sent you an email with the invite and the Google Meet link, talk soon.",
     "another": "Write to us",
-    "chosen": "Your first hour of analysis"
+    "chosen": "Your call"
   },
   "About": {
-    "quote": "“Measure what is measurable, and make measurable what is not.”",
-    "responsibilityTitle": "We take responsibility",
-    "responsibilityText": "In many companies, growth depends on a few people, on tools that don't talk to each other and on numbers nobody reads. Our job is to make it observable: understand which levers produce results, decide where to act and turn what works into a system the company can run even without us.",
-    "talkToUs": "Talk to us",
-    "method": "The Galilei Method",
+    "kicker": "About us",
+    "title": "Studio Galilei Srl, a software house in Treviso, Italy",
+    "intro": "Studio Galilei is an Italian software house based in the province of Treviso, founded in 2024. It builds custom management software, automation and AI agents for small and mid-sized companies, and looks for the public grants that can cover part of the investment.",
+    "facts": {
+      "legalName": "Legal name",
+      "office": "Registered office",
+      "province": "Treviso, Italy",
+      "founded": "Founded",
+      "ledBy": "Led by",
+      "ledByValue": "Dramane Yigo, co-founder",
+      "does": "What it does",
+      "doesValue": "Custom management software, workspaces and portals, automation, AI agents, integrations, grant research",
+      "forWhom": "For whom",
+      "forWhomValue": "Small and mid-sized companies, and the agencies and consultants who bring software and AI to their own clients",
+      "where": "Where it works",
+      "whereValue": "In person across Veneto, remotely in the rest of Italy and abroad: two of its products run every day in Italy and in Texas",
+      "prices": "What it costs",
+      "pricesValue": "Custom software from €5,000 to €80,000, AI and automation from €3,000 to €40,000, an average project in 8-10 weeks"
+    },
+    "book": "Book a call",
+    "namesakes": "Other organisations in Italy have a similar name. This is the page of Studio Galilei Srl, VAT number IT05642810260, which works on software and artificial intelligence.",
+    "responsibilityTitle": "We bring order first, then we automate",
+    "responsibilityText": "In many companies the work depends on a few people, on programs that do not talk to each other and on spreadsheets only someone can read. We build the system that keeps everything in one place, and on top of it we add artificial intelligence where it removes repetitive work.",
+    "story": "We are a small studio: whoever works on your project knows all of it and answers you directly. We get into the problem before proposing a tool, and if a project makes no sense we say so, even when we would be the ones building it.",
+    "linkMethod": "The Galilei method",
+    "linkCases": "Case studies",
+    "linkServices": "What we build",
+    "method": "Galilei method",
     "principles": [
       {
         "title": "Observable",
-        "desc": "Every action is tied to a number that matters to the business, such as sales, leads or hours saved, not clicks and impressions. You see what works, not just what we did."
+        "desc": "Every piece of work is tied to a number that matters to the company, such as hours saved or errors avoided, so you see what works and not only what we did."
       },
       {
         "title": "Governable",
-        "desc": "At every cycle you receive a written summary: what we saw, what we propose and how confident we are. The decision stays yours."
+        "desc": "At every cycle you receive a written summary: what we saw, what we propose and how confident we are, and the decision stays yours."
       },
       {
-        "title": "Replicable",
-        "desc": "What works becomes a process, an automation or software. Documented and owned by you, not tied to a person or a supplier."
+        "title": "Repeatable",
+        "desc": "What works becomes a process, an automation or software, documented and in your name, not tied to a person or a supplier."
       }
     ],
+    "quote": "“Measure what is measurable, and make measurable what is not.”",
+    "quoteNote": "It is the sentence attributed to Galileo Galilei from which we take our name and our working rule: first we measure, then we promise.",
+    "ctaTitle": "Let's talk about your case",
+    "ctaText": "A 45-minute intro call, or a coffee at our office. We look at the problem together, and if we are not the right people we tell you.",
     "vatAndTaxCode": "VAT and tax code"
   },
   "Services": {
@@ -311,58 +372,59 @@
     "globeLabel": "Globe showing where Studio Galilei works",
     "catalog": [
       {
-        "title": "Digital advertising and media",
+        "title": "Custom management software",
         "items": [
-          "Google Ads",
-          "Meta Ads",
-          "LinkedIn Ads",
-          "TikTok Ads",
-          "TV advertising management",
-          "Email marketing and outbound systems"
+          "Systems that put your work in order",
+          "CRM, quotes, orders, warehouse, deliveries",
+          "Web and mobile applications"
         ]
       },
       {
-        "title": "Social media",
+        "title": "Workspaces and portals",
         "items": [
-          "Social media management: Meta (Facebook and Instagram), LinkedIn, TikTok, YouTube",
-          "Community management"
+          "One space for the whole team",
+          "Private areas for customers and suppliers",
+          "Documents, tasks and role-based permissions"
         ]
       },
       {
-        "title": "Content production",
+        "title": "Automation",
         "items": [
-          "Photo shoots",
-          "AI photo and video, motion graphics",
-          "Corporate video / brand films",
-          "Commercials",
-          "TV commercials",
-          "Video editing",
-          "Photo and video post-production",
-          "Graphics for social, web and print"
+          "Data from emails and documents",
+          "Reminders, follow-ups and reports",
+          "Hand-offs between tools"
         ]
       },
       {
-        "title": "Web",
-        "items": ["Websites", "E-commerce", "Landing pages"]
-      },
-      {
-        "title": "Software and automation",
+        "title": "AI agents",
         "items": [
-          "Process automation",
-          "Custom software",
-          "CRM and management systems",
-          "Applications"
+          "Replies to customers and internal requests",
+          "Document reading",
+          "Draft quotes and summaries"
         ]
       },
       {
-        "title": "Security",
-        "items": ["Cybersecurity"]
+        "title": "Integrations",
+        "items": [
+          "Accounting and e-invoicing",
+          "E-commerce and marketplaces",
+          "Machines and sensors"
+        ]
       },
       {
         "title": "Finance",
-        "items": ["Subsidised finance"]
+        "items": [
+          "We look for grants and incentives that can cover part of the investment in software and AI",
+          "We tell you whether your project can qualify, before you start",
+          "Subsidised finance for business digitalisation"
+        ]
       }
-    ]
+    ],
+    "intro": "Custom software from €5,000 to €80,000, AI and automation from €3,000 to €40,000, an average project in 8-10 weeks. We start by studying your company, check grants before we begin, and the system stays yours.",
+    "book": "Book a call",
+    "more": "How it works and what it costs",
+    "ctaTitle": "Not sure where to start?",
+    "ctaText": "In 45 minutes we look at how you work today and tell you where it makes sense to begin, or whether it makes sense at all."
   },
   "Service": {
     "services": "Services",
@@ -370,7 +432,7 @@
     "offer": "OFFER",
     "googleAdsLink": "Our integration with Google Ads",
     "ctaTitle": "You have a goal, but don't know yet which lever you need?",
-    "ctaText": "We get into the problem before proposing a solution. We look at it together and choose the right lever.",
+    "ctaText": "We get into the problem before proposing a tool: we look at it together and choose the right lever.",
     "contactUs": "Contact us",
     "marketing": {
       "name": "Marketing",
@@ -406,11 +468,11 @@
     "intelligenza-artificiale": {
       "name": "Artificial Intelligence",
       "tagline": "AI applied to the processes that matter.",
-      "description": "We find where time, information or value is being lost and build automations that work for you. Without starting from the tool.",
+      "description": "We find where time, information or value is being lost and build automations that work for you, without starting from the tool.",
       "features": [
         {
           "title": "Process mapping",
-          "desc": "We start from what already exists and look for bottlenecks before building any solution."
+          "desc": "We start from what already exists and look for bottlenecks before building anything."
         },
         {
           "title": "Operational automations",
@@ -430,14 +492,14 @@
         },
         {
           "title": "Prototype before launch",
-          "desc": "Every solution starts from a controlled prototype. We measure before we scale."
+          "desc": "Every project starts from a controlled prototype, and we measure before we expand."
         }
       ]
     },
     "sviluppo-software": {
       "name": "Software Development",
       "tagline": "Custom tools that stay yours.",
-      "description": "Management systems, portals and integrations built around your real processes. Modular development, role-based permissions and progressive release.",
+      "description": "Management systems, portals and integrations that put the steps in order and prepare the work for you. Modular development, role-based permissions and progressive release.",
       "features": [
         {
           "title": "Operational dashboards",
@@ -453,11 +515,11 @@
         },
         {
           "title": "Role-based permissions",
-          "desc": "Every user sees only what they need. Security and operational clarity."
+          "desc": "Every user sees only what they need, for security and for clarity at work."
         },
         {
           "title": "Progressive release",
-          "desc": "Priority features first, then expansion. No big bang."
+          "desc": "Priority features first, then expansion, without changing everything in one day."
         },
         {
           "title": "Code ownership",
@@ -500,7 +562,7 @@
     ]
   },
   "CaseStudies": {
-    "heroTitle": "<muted>Behind the scenes</muted><br></br>our case studies",
+    "heroTitle": "<muted>Case studies</muted><br></br>software in daily use",
     "danInkLine": "Lead generation for the No. 1 tattoo franchise in Italy <flag></flag>",
     "italy": "Italy",
     "onlySolutionsLine": "€687,000.00 in 45 days<br></br>a Google Ads and Meta Ads ecosystem",
@@ -578,7 +640,7 @@
   },
   "CaseTourOperator": {
     "intro": "We have developed projects for partners with different needs, across different industries and continents.",
-    "below": "<highlight>Below</highlight> you can see how a custom management system brings efficiency and real time savings, area by area. Some of these solutions are already running at our partners.",
+    "below": "<highlight>Below</highlight> you can see how a custom management system brings efficiency and real time savings, area by area. Some of these features are already running at our clients.",
     "title": "A tour operator's whole day<br></br>in a single app",
     "app": {
       "title": "The five areas of the app",
@@ -606,7 +668,7 @@
           "screen": "resources",
           "tag": "Resources",
           "title": "Guide and driver assignments",
-          "desc": "Assignments by date and product, with separate views for vehicle needs, eligibility and chosen contacts. No more scattered notes."
+          "desc": "Assignments by date and product, with separate views for vehicle needs, eligibility and chosen contacts, instead of scattered notes."
         },
         {
           "screen": "messages",
@@ -616,7 +678,7 @@
         }
       ]
     },
-    "digitalise": "Digitalise your business.<br></br>Recover part of the investment.",
+    "digitalise": "Digitalise your business<br></br>and recover part of the investment",
     "taxCredits": "Custom software and automations, with support to access tax credits.",
     "recoverCta": "Find out how much you can recover",
     "results": {
@@ -858,7 +920,7 @@
     },
     "workIsSeen": {
       "title": "Here your work is seen",
-      "text": "Every result is measured and credited to whoever produced it. Whoever moves the numbers wins. Your decisions, your merit."
+      "text": "Every result is measured and credited to whoever produced it. Whoever moves the numbers wins: your decisions, your merit."
     },
     "growth": {
       "title": "Growth and autonomy",
@@ -874,26 +936,27 @@
     "showPage": "Discover how we work at Studio Galilei"
   },
   "Contact": {
-    "title": "Coffee or video call?",
-    "intro": "We are here to listen. A coffee or a call to compare notes is always a pleasure!",
+    "title": "Book a call or write to us",
+    "intro": "A coffee at our office in Treviso or a video call: we look at your case together, and if we are not the right people we tell you.",
     "chooseChannel": "Choose how you'd like to reach us",
     "phone": "Phone",
     "orWriteHere": "or write to us here",
-    "vatAndTaxCode": "VAT and tax code"
+    "vatAndTaxCode": "VAT and tax code",
+    "book": "Book a 45-minute call"
   },
   "Privacy": {
     "hero": {
       "kicker": "Notice",
       "title": "Privacy Policy.",
-      "meta": "Last updated 25 June 2026 · Version 1.0",
+      "meta": "Last updated 25 June 2026, version 1.0",
       "intro": "This notice describes how the independent professionals operating under the «Studio Galilei» brand collect, use, store and protect personal data, including the data we access through Google APIs when we manage our partners' advertising accounts.",
-      "footer": "Privacy Policy · v1.0 · studiogalilei.com"
+      "footer": "Privacy Policy, v1.0, studiogalilei.com"
     },
     "sections": {
       "titolari": "Data controllers",
       "dati": "Data processed",
       "finalita": "Purposes and legal bases",
-      "uso-limitato": "Google API · Limited Use",
+      "uso-limitato": "Google API, Limited Use",
       "conservazione": "Methods and retention",
       "destinatari": "Recipients",
       "extra-ue": "Transfers outside the EU",
@@ -981,18 +1044,18 @@
     "tabDashboard": "Dashboard",
     "tabPlanning": "Planning",
     "tabMessages": "Messages",
-    "caption1": "<b>Today's departures</b> · drivers, vehicles and capacity at a glance",
-    "caption2": "<b>Operations status</b> · messages, lists and booking sync",
-    "caption3": "<b>Monthly planning</b> · each city in its own workspace",
-    "caption4": "<b>WhatsApp + backup SMS</b> · no customer left uninformed",
+    "caption1": "<b>Today's departures</b>: drivers, vehicles and capacity at a glance",
+    "caption2": "<b>Operations status</b>: messages, lists and booking sync",
+    "caption3": "<b>Monthly planning</b>: each city in its own workspace",
+    "caption4": "<b>WhatsApp + backup SMS</b>: no customer left uninformed",
     "toast0Title": "New booking synced",
-    "toast0Text": "FareHarbor · 2 guests · 9:30 AM",
+    "toast0Text": "FareHarbor, 2 guests, 9:30 AM",
     "toast1Title": "Driver confirmed",
-    "toast1Text": "Morgan · Dallas morning tour",
+    "toast1Text": "Morgan, Dallas morning tour",
     "toast2Title": "Reminders delivered",
-    "toast2Text": "WhatsApp · 18 of 18 customers",
+    "toast2Text": "WhatsApp, 18 of 18 customers",
     "toast3Title": "Passenger list sent",
-    "toast3Text": "PDF v3 · secure 24h link",
+    "toast3Text": "PDF v3, secure 24h link",
     "painTitle1": "Bookings and capacity",
     "painTitle2": "Passenger lists",
     "painTitle3": "Drivers, guides and vehicles",
@@ -1049,7 +1112,7 @@
     "statoDeiReportPerDataEProdotto": "Report status by date and product: sent, scheduled, failed, stopped and resumed. Generated PDFs open or are shared through short, secure links.",
     "risorse": "Resources",
     "assegnazioniDiGuideEAutisti": "Guide and driver assignments",
-    "assegnazioniPerDataEProdottoCon": "Assignments by date and product, with separate views for vehicle needs, eligibility and chosen contacts. No more scattered notes.",
+    "assegnazioniPerDataEProdottoCon": "Assignments by date and product, with separate views for vehicle needs, eligibility and chosen contacts, instead of scattered notes.",
     "whatsappSmsDiRiservaEAvvisi": "WhatsApp, fallback SMS and manual alerts",
     "comunicazioneAiClientiPerDataDi": "Customer communication by service date: sent, failed, fallback and pending. Admins can send manual SMS alerts when an urgent update is needed.",
     "perOsservareUnaGiornataServiva": "To get a view of the day, the team had to open bookings, chats and spreadsheets, one by one.",
@@ -1077,10 +1140,10 @@
     "cosaECambiatoInPratica": "What changed, in practice",
     "dueProgettiUnMetodo": "Two projects, one method",
     "dueTourOperatorDueMercatiLa": "Two tour operators, two markets, the same foundation",
-    "texasDispatchAutisti": "Texas · driver dispatch",
-    "italiaDashboardOperativa": "Italy · operations dashboard",
+    "texasDispatchAutisti": "Texas, driver dispatch",
+    "italiaDashboardOperativa": "Italy, operations dashboard",
     "softwareSuMisuraPerTourOperator": "Custom software for tour operators",
-    "prenotazioniPartenzeAutistiGuide": "Bookings, departures, drivers, guides, passenger lists and customer messages. A private system built around the workflows you already run, connected to your booking platform.",
+    "prenotazioniPartenzeAutistiGuide": "Bookings, departures, drivers, guides, passenger lists and customer messages. A private system that puts the day in order and connects to your booking platform.",
     "scriviciSuWhatsapp": "Message us on WhatsApp",
     "scriviciUnaEmail": "Send us an email",
     "primaConversazioneSenzaImpegno": "First conversation, no strings attached: we look at how you work today.",
@@ -1103,10 +1166,10 @@
     "suWhatsappESmsCheDipendonoDaChi": "on WhatsApp and SMS that depend on someone remembering.",
     "cheNessunoVedeFincheNonDiventano": "nobody sees until they become a problem.",
     "alloraQuestaPaginaEPerTe": "Then this page is for you.",
-    "sonoEsattamenteIPuntiCheAbbiamo": "These are exactly the points we've solved. Send them to us as they are.",
+    "sonoEsattamenteIPuntiCheAbbiamo": "These are exactly the points we've solved: send them to us as they are.",
     "invialiSuWhatsapp": "Send on WhatsApp",
     "vuoiLaStessaVisibilitaSullaTua": "Want the same visibility over your day?",
-    "raccontaciComeLavoriOggiTi": "Tell us how you work today. We'll tell you honestly what can be systemised and what can't.",
+    "raccontaciComeLavoriOggiTi": "Tell us how you work today, and we'll tell you honestly what can be systemised and what can't.",
     "attivoPer": "Live at",
     "dashboardOperativa": "Operations dashboard",
     "statoDiPrenotazioniListeE": "Status of bookings, lists and messages, urgent alerts and recent activity.",
@@ -1132,8 +1195,8 @@
     "comeGestisciOggiPrenotazioni": "How you handle bookings, passenger lists, guides, drivers and customer messages today.",
     "troviamoIPuntiCritici": "We find the weak spots",
     "iPassaggiManualiCheCreanoPiu": "The manual steps that create the most operational risk or waste the most time.",
-    "costruiamoIlPrimoModulo": "We build the first module",
-    "ilPrimoSistemaUtileAttornoAi": "The first useful system, built around the workflows you already run every day.",
+    "costruiamoIlPrimoModulo": "We build the system, in stages",
+    "ilPrimoSistemaUtileAttornoAi": "The first useful system, starting from the steps that repeat every day.",
     "aggiungiamoSoloCioCheServe": "We add only what's needed",
     "automazioniEReportSoloDoveFanno": "Automation and reports only where they save real time or prevent real mistakes.",
     "comePartiamo": "How we start",
@@ -1144,11 +1207,11 @@
     "eUnSoftwareProntoOCostruitoSu": "Is it off-the-shelf or custom-built?",
     "suMisuraSuUnaBaseGiaCollaudataIn": "Custom, on a foundation already proven at two tour operators. You don't adapt to the software: we adapt the modules to your products, vehicles and channels.",
     "autistiEGuidePossonoUsarloDal": "Can drivers and guides use it on their phone?",
-    "siNelCasoFundallasGliAutisti": "Yes. At FunDallas, drivers see assigned tours, passengers and PDFs, and confirm the assignment from their phone.",
+    "siNelCasoFundallasGliAutisti": "Yes, at FunDallas drivers see assigned tours, passengers and PDFs, and confirm the assignment from their phone.",
     "quantoCosta": "How much does it cost?",
-    "dipendeDaiModuliCheServono": "It depends on the modules you actually need. After the first conversation and the mapping you get a written quote with modules and phases, before any commitment.",
+    "dipendeDaiModuliCheServono": "It depends on how many people use it and what it has to do. After the first conversation and the study of how you work you get a written quote with the stages, before any commitment.",
     "lavorateAncheFuoriDallItalia": "Do you work outside Italy?",
-    "siLavoriamoInItaliaENegliStati": "Yes. We work in Italy and the United States, in Italian and English: FunDallas Tours operates between Dallas and San Antonio, Texas.",
+    "siLavoriamoInItaliaENegliStati": "Yes, we work in Italy and the United States, in Italian and English: FunDallas Tours operates between Dallas and San Antonio, Texas.",
     "domandeFrequenti": "FAQ",
     "primaDiScriverci": "Before you get in touch",
     "ilPassoSuccessivo": "Next step",
