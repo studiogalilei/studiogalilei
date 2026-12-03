@@ -136,8 +136,10 @@ export function Navbar() {
   const [indicatorReady, setIndicatorReady] = useState(false);
   useIndicator(nav, indicator, shownKey, () => setIndicatorReady(true));
   const privateArea = t("privateArea");
-  // the Platform prototype is a full-screen app with its own chrome
-  if (pathname === "/platform" || pathname.startsWith("/platform/")) return null;
+  // the Platform prototype is a full-screen app with its own chrome, and the campaign landing
+  // pages under /touris stand alone (no site navigation)
+  if (["/platform", "/touris"].some((p) => pathname === p || pathname.startsWith(p + "/")))
+    return null;
 
   return (
     // On navigation the pages fade under the bar (template.tsx). The bar is its own view
@@ -167,7 +169,13 @@ export function Navbar() {
         >
           {/* 27/11/2026, Dre: «per il logo metti questo sul sito». Il marchio Software & AI al posto di
               albero e scritta separati. */}
-          <img src="/logo-software-ai.svg" alt="Studio Galilei Software & AI" width={48} height={46} className="block h-12 w-auto md:h-16 lg:h-[78px]" />
+          <img
+            src="/logo-software-ai.svg"
+            alt="Studio Galilei Software & AI"
+            width={48}
+            height={46}
+            className="block h-12 w-auto md:h-16 lg:h-[78px]"
+          />
         </Link>
         <nav
           ref={nav}
