@@ -5,7 +5,8 @@ import { PageEffects } from "./effects";
 import { ExitPopup } from "./exit-popup";
 import { Arrow, Avatar, Stars } from "./icons";
 import { LeadForm, WA_NUMBER } from "./lead-form";
-import { StudioGalileiLogo, TappeeLogo } from "./logos";
+import { TourisLockup } from "./logos";
+import { InterviewVideo } from "./interview-video";
 import { DayVideo } from "./video";
 import "./style.css";
 
@@ -137,17 +138,21 @@ export function GestionaleLanding() {
         <section className="hero">
           <div className="wrap">
             <div className="brandrow">
-              <a className="logo" href="#" aria-label="Studio Galilei">
-                <StudioGalileiLogo height={44} />
-              </a>
+              <TourisLockup tourisHeight={40} galileiHeight={30} gradientId="tg-h" />
               <span className="bdiv" aria-hidden="true"></span>
-              <span className="prod">
-                <TappeeLogo height={44} gradientId="rg-h" />
-              </span>
               <small className="ptag">
                 il gestionale per tour operator, <br />
                 adattato a come lavori tu
               </small>
+              {/* smartphones only */}
+              <span className="msole">
+                <img
+                  src={`${IMG}/partner-24-ore-bianco.webp`}
+                  alt="Partner 24 ORE"
+                  width="800"
+                  height="249"
+                />
+              </span>
             </div>
             <div className="hgrid">
               <div>
@@ -236,7 +241,8 @@ export function GestionaleLanding() {
               <div id="prenota">
                 <LeadForm
                   id="hero"
-                  sub="Ti mostriamo come Tappee organizza la tua giornata. Gratis e senza impegno."
+                  title="Ricevi il progetto del tuo gestionale in 48 ore"
+                  sub="Un'ora di call gratuita per capire come lavori. Poi ti mandiamo il progetto, con prezzo e tempi."
                 />
               </div>
             </div>
@@ -247,16 +253,25 @@ export function GestionaleLanding() {
         <section className="pstrip" aria-label="Chi ci ha scelto">
           <div className="wrap">
             <div className="ps-row">
-              <div className="ps-press">
-                <small>Ha creduto in noi</small>
-                <span className="sole">
+              <div className="ps-partner">
+                <div className="pp-txt">
+                  <span className="pp-k">Partner 24 ORE · 2026</span>
+                  <h3>
+                    Business Partner del <em className="shl">Sole 24 ORE</em>
+                  </h3>
+                  <p>
+                    Per il 2026 Studio Galilei è tra i Business Partner del network del Gruppo 24
+                    Ore, al fianco delle imprese italiane che vogliono lavorare con sistemi su
+                    misura.
+                  </p>
+                </div>
+                <span className="pp-logo">
                   <img
-                    src={`${IMG}/il-sole-24-ore.webp`}
-                    alt="Il Sole 24 Ore"
-                    width="150"
-                    height="55"
+                    src={`${IMG}/partner-24-ore.webp`}
+                    alt="Partner 24 ORE"
+                    width="800"
+                    height="249"
                   />
-                  <b>PARTNER</b>
                 </span>
               </div>
               <div className="ps-stat">Si collega al booking che usi già, senza cambiarlo</div>
@@ -296,14 +311,14 @@ export function GestionaleLanding() {
           <div className="wrap vgrid">
             <div className="rv">
               <h2>
-                La tua giornata con Tappee, <em className="shl">in 40 secondi</em>
+                La tua giornata con Touris, <em className="shl">in 40 secondi</em>
               </h2>
               <p className="lead" style={{ marginLeft: 0 }}>
                 Una giornata vera di un tour operator, dentro il software: dalla sera prima a quando
                 l&apos;autista parte.
               </p>
               <a className="btn" href="#prenota" data-cta="video" style={{ marginTop: 10 }}>
-                Prenota la tua demo
+                Ricevi il tuo progetto
                 <Arrow />
               </a>
             </div>
@@ -450,19 +465,10 @@ export function GestionaleLanding() {
             </div>
             <div className="vids">
               <figure className="vc rv">
-                {/* the video is not ready yet: its preview, not a button that does nothing */}
-                <div className="vplay" style={{ cursor: "default" }}>
-                  <img
-                    loading="lazy"
-                    src="/images/tour-operator/beavita-dashboard-it.webp"
-                    alt=""
-                    width="1310"
-                    height="812"
-                  />
-                </div>
+                <InterviewVideo />
                 <figcaption>
                   <b>Cristiano, BeaVita Tours</b>
-                  <span>Venezia | dashboard operativa e messaggi ai clienti</span>
+                  <span>Venezia | video di 4 minuti</span>
                 </figcaption>
               </figure>
             </div>
@@ -505,7 +511,11 @@ export function GestionaleLanding() {
               </p>
             </div>
             <div>
-              <LeadForm id="final" sub="Ti richiamiamo per fissare giorno e ora." />
+              <LeadForm
+                id="final"
+                title="Il tuo progetto, in 48 ore"
+                sub="Lasciaci i tuoi contatti: ti chiamiamo per fissare l'ora di call."
+              />
             </div>
           </div>
         </section>
@@ -514,9 +524,7 @@ export function GestionaleLanding() {
       <footer>
         <div className="wrap">
           <span className="fbrand">
-            <StudioGalileiLogo height={30} />
-            <span className="bdiv" aria-hidden="true" style={{ height: 26 }}></span>
-            <TappeeLogo height={30} gradientId="rg-f" />
+            <TourisLockup tourisHeight={30} galileiHeight={22} gradientId="tg-f" />
           </span>
           <span>
             Studio Galilei Srl | Via Francesco Baracca 81, 31035 Crocetta del Montello (TV) | P.IVA

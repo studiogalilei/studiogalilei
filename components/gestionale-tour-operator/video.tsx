@@ -42,7 +42,7 @@ export function DayVideo() {
         playsInline
         preload="auto"
         controls
-        aria-label="Video: come funziona Tappee"
+        aria-label="Video: come funziona Touris"
         // the native controls can unmute too: the button follows
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
       />

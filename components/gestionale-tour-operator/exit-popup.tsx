@@ -105,7 +105,10 @@ export function ExitPopup() {
         ) : (
           <div>
             <h3 id="ovt">Allora ha senso parlarne</h3>
-            <p>Lasciaci i contatti: ti chiamiamo per fissare una demo di Tappee sul tuo flusso.</p>
+            <p>
+              Lasciaci i contatti: ti chiamiamo per fissare l&apos;ora di call e in 48 ore ricevi il
+              progetto.
+            </p>
             <a
               className="btn block"
               href="#prenota"

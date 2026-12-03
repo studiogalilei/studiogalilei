@@ -61,8 +61,8 @@ const fields: {
   },
 ];
 
-/** The short demo request form (hero and final section), with its thank-you panel. */
-export function LeadForm({ id, sub }: { id: "hero" | "final"; sub: string }) {
+/** The short project request form (hero and final section), with its thank-you panel. */
+export function LeadForm({ id, title, sub }: { id: "hero" | "final"; title: string; sub: string }) {
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
   const [busy, setBusy] = useState(false);
@@ -98,7 +98,7 @@ export function LeadForm({ id, sub }: { id: "hero" | "final"; sub: string }) {
       ...readUtm(),
     };
     const summary =
-      `Ciao, sono ${d.nome} di ${d.azienda}. Vorrei prenotare una demo di Tappee, il gestionale per tour operator.\nTelefono: ${d.telefono}\nEmail: ${d.email}` +
+      `Ciao, sono ${d.nome} di ${d.azienda}. Vorrei ricevere il progetto di Touris, il gestionale per tour operator.\nTelefono: ${d.telefono}\nEmail: ${d.email}` +
       (d.partenze ? `\nPartenze in alta stagione: ${d.partenze}` : "") +
       (d.problema ? `\nCosa ci fa perdere più tempo: ${d.problema}` : "");
     let sent = false;
@@ -167,8 +167,27 @@ export function LeadForm({ id, sub }: { id: "hero" | "final"; sub: string }) {
         </div>
       ) : (
         <>
-          <h2>Prenota la tua demo</h2>
+          <h2>{title}</h2>
           <p className="fsub">{sub}</p>
+          <p className="fbandi">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z" />
+            </svg>
+            <span>
+              <b>Progetti su misura da 5.000 €.</b> Verifichiamo anche bandi e finanziamenti
+              disponibili.
+            </span>
+          </p>
           {fields.map((f) => {
             const inputId = `f-${id}-${f.name === "azienda" ? "az" : f.name === "telefono" ? "tel" : f.name}`;
             const err = !!errors[f.name];
@@ -218,7 +237,7 @@ export function LeadForm({ id, sub }: { id: "hero" | "final"; sub: string }) {
           </p>
           <button className={busy ? "btn busy block" : "btn block"} type="submit" disabled={busy}>
             <span className="spin" aria-hidden="true"></span>
-            <span>Prenota la tua demo</span>
+            <span>Ricevi il tuo progetto</span>
             <Arrow />
           </button>
         </>

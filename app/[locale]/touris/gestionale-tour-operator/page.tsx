@@ -5,7 +5,7 @@ import { GestionaleLanding } from "@/components/gestionale-tour-operator/landing
 export const metadata: Metadata = {
   title: { absolute: "Il gestionale per il tuo tour operator | Studio Galilei" },
   description:
-    "Il gestionale su misura per tour operator: liste passeggeri, autisti, posti e promemoria ai clienti in un'unica app collegata al tuo booking. Prenota la call gratuita.",
+    "Il gestionale su misura per tour operator: liste passeggeri, autisti, posti e promemoria ai clienti in un'unica app collegata al tuo booking. Ricevi il progetto in 48 ore.",
   robots: { index: false },
   icons: { icon: { url: "/images/gestionale-tour-operator/favicon.svg", type: "image/svg+xml" } },
 };
