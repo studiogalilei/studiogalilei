@@ -40,9 +40,10 @@ if n != 1:
 # mostra il calendario Cal.com per prenotare subito la call (un'ora), con WhatsApp sotto.
 # Se il lead non è partito si apre WhatsApp come senza calendario.
 PATCH = [
-    # Dre, 4/12: nel modulo in alto niente «Un'ora di call gratuita» (resta nel modulo in fondo)
-    (r"(<div class=\"fcard hcta\">\s*<h2>[^<]*</h2><p class=\"fsub\">)Un'ora di call gratuita per capire come lavori\. Poi ti mandiamo",
-     r"\1Ti mandiamo"),
+    # Dre, 4/12: nel modulo in alto niente sottotitolo, così da telefono si vede il logo del
+    # Sole 24 ORE (il sottotitolo resta nel modulo in fondo)
+    (r"(<div class=\"fcard hcta\">\s*<h2>[^<]*</h2>)<p class=\"fsub\">[^<]*</p>",
+     r"\1"),
     (r"const CALENDAR_URL\s*=\s*'[^']*';",
      "const CALENDAR_URL = 'https://cal.com/studiogalilei/chiamata-conoscitiva';"),
     (re.escape("<p>Scegli giorno e ora della call gratuita: dura un'ora.</p></div><div class=\"cal\"><iframe title=\"Calendario per prenotare la call\" loading=\"lazy\"></iframe></div>`;"),
