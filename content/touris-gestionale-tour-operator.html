@@ -546,7 +546,7 @@ const FORM_ENDPOINT = '/api/lead-touris';
 const WA_NUMBER = '393711169430';
 const VIDEOS = { fundallas:'', beavita:'https://youtu.be/mQbmB6kRgSw' };
 /* CALENDAR_URL: link della pagina di prenotazione (Calendly, Cal.com o Google Calendar). Dopo l'invio del modulo il calendario compare al posto del modulo, con nome ed email già compilati. Vuoto = messaggio di conferma + WhatsApp. */
-const CALENDAR_URL = '';
+const CALENDAR_URL = 'https://cal.com/studiogalilei/chiamata-conoscitiva';
 
 {
  const extra = {};
@@ -577,10 +577,10 @@ const CALENDAR_URL = '';
    track('lead_submit',{form:form.dataset.f,endpoint:sent});
    if(CALENDAR_URL){
     const u=new URL(CALENDAR_URL); u.searchParams.set('name',d.nome); u.searchParams.set('email',d.email); if(/calendly\.com/.test(u.host)){ u.searchParams.set('hide_gdpr_banner','1'); u.searchParams.set('embed_domain',location.host||'localhost'); u.searchParams.set('embed_type','Inline'); }
-    form.innerHTML=`<div class="calh"><h3></h3><p>Scegli giorno e ora della call gratuita: dura un'ora.</p></div><div class="cal"><iframe title="Calendario per prenotare la call" loading="lazy"></iframe></div>`;
-    form.querySelector('h3').textContent=`Grazie ${d.nome.split(' ')[0]}, ultimo passo`;
-    form.querySelector('iframe').src=u.toString(); track('calendar_view');
-    form.scrollIntoView({behavior:'smooth',block:'start'}); return;
+    form.innerHTML=`<div class="calh"><h3></h3><p>Ti chiamiamo entro un paio d'ore, negli orari d'ufficio. Se preferisci, scegli subito tu giorno e ora della call gratuita (dura un'ora).</p></div><div class="cal"></div><a class="btn wa block" target="_blank" rel="noopener" style="margin-top:14px">Preferisci scriverci? WhatsApp</a>`;
+    form.querySelector('h3').textContent=`Fatto, ${d.nome.split(' ')[0]}!`; form.querySelector('a.wa').href=wa;
+    sgCalendario(form.querySelector('.cal'), d); track('calendar_view');
+    form.scrollIntoView({behavior:'smooth',block:'start'}); if(!FORM_ENDPOINT || !sent) window.open(wa,'_blank','noopener'); return;
    }
    form.innerHTML = `<div class="done"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1DAA61" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div><h3></h3><p>Cosa succede adesso:</p><ol><li>Ti chiamiamo entro pochi minuti negli orari d'ufficio per fissare giorno e ora.</li><li>Se decidi con un socio, invitalo alla call.</li><li>Tieni a portata di mano le liste o i fogli che usate oggi.</li></ol><a class="btn wa block" target="_blank" rel="noopener">Preferisci scriverci? WhatsApp</a></div>`;
    form.querySelector('h3').textContent = `Fatto, ${d.nome.split(' ')[0]}!`;
@@ -671,6 +671,19 @@ const CALENDAR_URL = '';
  const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
+}
+</script>
+<script>
+function sgCalendario(el, lead){
+ (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+ Cal("init", "touris", {origin: "https://app.cal.com"});
+ Cal.ns.touris("inline", {elementOrSelector: el, calLink: "studiogalilei/chiamata-conoscitiva", config: {name: lead.nome, email: lead.email, layout: "month_view", theme: "light"}});
+ Cal.ns.touris("ui", {hideEventTypeDetails: true, layout: "month_view", theme: "light"});
+ Cal.ns.touris("on", {action: "bookingSuccessful", callback: function(){
+  try{ (window.dataLayer = window.dataLayer || []).push({event: "call_booked"}); }catch(e){}
+  try{ if(window.fbq) fbq("track", "Schedule"); }catch(e){}
+  try{ fetch(FORM_ENDPOINT, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify({...lead, stato: "call_prenotata", inviato: new Date().toISOString()})}); }catch(e){}
+ }});
 }
 </script>
 </body>
