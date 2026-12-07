@@ -66,10 +66,6 @@
     "tourOperator": {
       "title": "Software for tour operators",
       "description": "Custom software for tour operators: bookings, departures, drivers, guides, passenger lists and customer messages in one app. Live at FunDallas Tours (Texas) and BeaVita Tours (Italy)."
-    },
-    "privateArea": {
-      "title": "Private area",
-      "description": "Sign in to your Studio Galilei account."
     }
   },
   "Header": {
@@ -1163,9 +1159,5 @@
     "bPrenotazioniCombinateBOgni": "<b>Combination bookings</b>Each combination booking appears once, with its included tour portions listed together.",
     "bInvioEConfermaTracciatiBOgniPdf": "<b>Release and confirmation tracked</b>Each PDF has a version number; release and driver confirmation are tracked separately.",
     "tuttaLaGiornataDelTuoTour": "Your whole tour operation in <em>one app</em>"
-  },
-  "PrivateArea": {
-    "signIn": "Sign in",
-    "openWorkspace": "Open Workspace"
   }
 }

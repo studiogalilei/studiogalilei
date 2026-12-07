@@ -11,16 +11,6 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       })),
-      {
-        source: "/area-partner",
-        headers: [
-          {
-            key: "Content-Security-Policy",
-            value: "frame-ancestors 'none'; frame-src https://workspace.studiogalilei.com",
-          },
-          { key: "X-Frame-Options", value: "DENY" },
-        ],
-      },
     ];
   },
   // The Desk is the same app published on GitHub Pages: served here so the link is studiogalilei.com/desk

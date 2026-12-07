@@ -66,10 +66,6 @@
     "tourOperator": {
       "title": "Software per tour operator",
       "description": "Software su misura per tour operator: prenotazioni, partenze, autisti, guide, liste passeggeri e messaggi ai clienti in un'unica app. Attivo da FunDallas Tours (Texas) e BeaVita Tours (Italia)."
-    },
-    "privateArea": {
-      "title": "Area privata",
-      "description": "Accedi al tuo account Studio Galilei."
     }
   },
   "Header": {
@@ -1163,9 +1159,5 @@
     "bPrenotazioniCombinateBOgni": "<b>Prenotazioni combinate</b>Ogni prenotazione combinata compare una volta, con le tratte incluse elencate insieme.",
     "bInvioEConfermaTracciatiBOgniPdf": "<b>Invio e conferma tracciati</b>Ogni PDF ha un numero di versione; invio e conferma dell'autista sono registrati separatamente.",
     "tuttaLaGiornataDelTuoTour": "Tutta la giornata del tuo tour operator in <em>un'unica app</em>"
-  },
-  "PrivateArea": {
-    "signIn": "Accedi",
-    "openWorkspace": "Apri Workspace"
   }
 }
