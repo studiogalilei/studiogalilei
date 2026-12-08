@@ -99,7 +99,7 @@
   },
   "Home": {
     "hero": {
-      "title": "We bring order to how companies work <b>with custom management software and AI</b>",
+      "title": "We bring order to how small companies work, with custom management software and AI",
       "intro": "We build custom management software and apps that connect the tools you already use and coordinate the work between departments. Studio Galilei studies how you work, builds the system and keeps looking after it after delivery.",
       "method": "For marketing agencies, web agencies and consultants.",
       "download": "Download the presentation",
@@ -123,7 +123,8 @@
       "companyCta": "Book the first hour of analysis",
       "tag": "Software house in Treviso, Italy",
       "note": "The first hour is on us, with no commitment.",
-      "imageAlt": "An office manager at her laptop, with a tidy warehouse behind the glass"
+      "imageAlt": "An office manager at her laptop, with a tidy warehouse behind the glass",
+      "ticks": ["First hour of analysis on us", "The code belongs to the company"]
     },
     "clients": {
       "label": "Companies that have worked with Studio Galilei",
@@ -273,7 +274,7 @@
     },
     "how": {
       "kicker": "How it works",
-      "title": "From the first call to software in daily use, <b>in three steps</b>",
+      "title": "From the first call to software in daily use, <b>without the hassle</b>",
       "steps": [
         {
           "title": "Tell us how you work",
@@ -285,7 +286,7 @@
         },
         {
           "title": "Start with the system in use",
-          "text": "We put the steps back in order, build the software and connect it to the tools you have. We keep looking after it after delivery."
+          "text": "We build in stages, so you use the first pieces right away instead of waiting for the end of the project. We keep looking after it after delivery."
         }
       ],
       "modes": [
@@ -309,7 +310,7 @@
         "cta": "Become a partner"
       },
       "modesTitle": "<b>Two ways</b> to work together",
-      "intro": "No forms to fill in and no off-the-shelf software bought blind. We start from how you work today, and we take care of the rest.",
+      "intro": "No endless forms, no off-the-shelf software bought blind and no months of waiting before you see anything. We start from how you work today and we take care of the rest.",
       "audiencesTitle": "<b>Made for companies</b>, open to agencies",
       "audiences": [
         {
@@ -334,7 +335,9 @@
           ],
           "cta": "Become a partner"
         }
-      ]
+      ],
+      "cta": "Book the first hour of analysis",
+      "ctaNote": "The first hour is on us, with no commitment"
     },
     "products": {
       "kicker": "Our products",
@@ -345,6 +348,69 @@
       "link": "Discover Touris",
       "alt": "Touris features around a booking",
       "tag": "Tour operators"
+    },
+    "proof": {
+      "stats": [
+        {
+          "value": "50+",
+          "label": "partner agencies"
+        },
+        {
+          "value": "Sole 24 Ore",
+          "label": "among our partners"
+        },
+        {
+          "value": "from €5,000",
+          "label": "for a custom project"
+        }
+      ],
+      "logos": "Companies that have worked with us"
+    },
+    "ecosystem": {
+      "kicker": "All in one place",
+      "title": "<b>One partner</b>, from the process to the funding",
+      "intro": "You don't have to put together developers, consultants and someone for grants. We take care of it, inside the same project.",
+      "software": {
+        "name": "Custom management software",
+        "text": "The software where the company keeps requests, quotes, orders and clients, connected to the tools it already uses."
+      },
+      "automation": {
+        "name": "Automations",
+        "text": "The steps someone does by hand today, like copying an order or sending a reminder, run on their own."
+      },
+      "agents": {
+        "name": "AI agents",
+        "text": "They read incoming emails and documents and prepare the reply or the paperwork, and a person checks it before it goes out."
+      },
+      "funding": {
+        "name": "Public funding",
+        "text": "Before starting we check whether the project qualifies for Italian incentives such as the Nuova Sabatini or Chamber of Commerce grants, and we follow the paperwork with you."
+      }
+    },
+    "platformBlock": {
+      "kicker": "The Studio Galilei platform",
+      "title": "<b>Follow your projects with us</b>, with peace of mind",
+      "intro": "Clients and partners log into our platform and see the work at any moment, without having to ask where things stand.",
+      "points": [
+        {
+          "title": "Where things stand",
+          "text": "Every project has its status, its next step and the person working on it."
+        },
+        {
+          "title": "Clients and partners together",
+          "text": "The agency that introduced us follows its clients' projects, and each client sees their own."
+        },
+        {
+          "title": "Documents and payments in one place",
+          "text": "Quotes, contracts, materials and payments live inside the project, not scattered across emails."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Let's see together where time gets lost in your company",
+      "text": "In the first hour we look at how you work and tell you where it pays to step in. It's on us, with no commitment.",
+      "cta": "Book the first hour of analysis",
+      "partner": "An agency? Become a partner"
     }
   },
   "ContactForm": {

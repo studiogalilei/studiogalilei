@@ -99,7 +99,7 @@
   },
   "Home": {
     "hero": {
-      "title": "Mettiamo in ordine il lavoro delle aziende <b>con gestionali e AI su misura</b>",
+      "title": "Mettiamo in ordine il lavoro delle PMI con gestionali e AI su misura",
       "intro": "Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti. Studio Galilei studia come lavorate, costruisce il sistema e lo segue anche dopo la consegna.",
       "method": "Per agenzie di marketing, web agency e consulenti.",
       "download": "Scarica la presentazione",
@@ -123,7 +123,8 @@
       "companyCta": "Prenota la prima ora di analisi",
       "tag": "Software house a Treviso",
       "note": "La prima ora la offriamo noi, senza impegno.",
-      "imageAlt": "Una responsabile d'ufficio al computer, con il magazzino in ordine dietro la vetrata"
+      "imageAlt": "Una responsabile d'ufficio al computer, con il magazzino in ordine dietro la vetrata",
+      "ticks": ["Prima ora di analisi offerta", "Il codice resta all'azienda"]
     },
     "clients": {
       "label": "Aziende che hanno lavorato con Studio Galilei",
@@ -273,7 +274,7 @@
     },
     "how": {
       "kicker": "Come funziona",
-      "title": "Dalla prima chiamata al gestionale in uso, <b>in tre passaggi</b>",
+      "title": "Dalla prima chiamata al gestionale in uso, <b>senza complicazioni</b>",
       "steps": [
         {
           "title": "Raccontaci come lavorate",
@@ -285,7 +286,7 @@
         },
         {
           "title": "Parti con il sistema in uso",
-          "text": "Rimettiamo in ordine i passaggi, costruiamo il gestionale e lo colleghiamo ai programmi che avete. Lo seguiamo anche dopo la consegna."
+          "text": "Costruiamo a tappe, così i primi pezzi li usate subito e non aspettate la fine del progetto. Lo seguiamo anche dopo la consegna."
         }
       ],
       "modes": [
@@ -309,7 +310,7 @@
         "cta": "Diventa partner"
       },
       "modesTitle": "<b>Due modi</b> di lavorare insieme",
-      "intro": "Niente moduli da compilare e niente programmi presi a scatola chiusa. Si parte da come lavorate oggi, e il resto lo seguiamo noi.",
+      "intro": "Niente moduli infiniti, niente programmi presi a scatola chiusa e niente mesi di attesa prima di vedere qualcosa. Partiamo da come lavorate oggi e il resto lo seguiamo noi.",
       "audiencesTitle": "<b>Pensato per le aziende</b>, aperto alle agenzie",
       "audiences": [
         {
@@ -334,7 +335,9 @@
           ],
           "cta": "Diventa partner"
         }
-      ]
+      ],
+      "cta": "Prenota la prima ora di analisi",
+      "ctaNote": "La prima ora la offriamo noi, senza impegno"
     },
     "products": {
       "kicker": "I nostri prodotti",
@@ -345,6 +348,69 @@
       "link": "Scopri Touris",
       "alt": "Le funzioni di Touris intorno a una prenotazione",
       "tag": "Tour operator"
+    },
+    "proof": {
+      "stats": [
+        {
+          "value": "50+",
+          "label": "agenzie partner"
+        },
+        {
+          "value": "Sole 24 Ore",
+          "label": "tra i nostri partner"
+        },
+        {
+          "value": "da 5.000 €",
+          "label": "un progetto su misura"
+        }
+      ],
+      "logos": "Aziende che hanno lavorato con noi"
+    },
+    "ecosystem": {
+      "kicker": "Tutto in un posto",
+      "title": "<b>Un solo interlocutore</b>, dal processo al finanziamento",
+      "intro": "Non devi mettere insieme sviluppatori, consulenti e chi segue i bandi. Ce ne occupiamo noi, dentro lo stesso progetto.",
+      "software": {
+        "name": "Gestionali su misura",
+        "text": "Il programma in cui l'azienda tiene richieste, preventivi, ordini e clienti, collegato a quelli che usa già."
+      },
+      "automation": {
+        "name": "Automazioni",
+        "text": "I passaggi che oggi qualcuno fa a mano, come ricopiare un ordine o mandare un sollecito, partono da soli."
+      },
+      "agents": {
+        "name": "Agenti AI",
+        "text": "Leggono le mail e i documenti che arrivano e preparano la risposta o la pratica, e prima che parta la controlla una persona."
+      },
+      "funding": {
+        "name": "Finanza agevolata",
+        "text": "Prima di partire verifichiamo se il progetto rientra nella Nuova Sabatini o nei bandi delle Camere di Commercio, e seguiamo la pratica con te. Spesso l'investimento costa meno di quanto si pensa."
+      }
+    },
+    "platformBlock": {
+      "kicker": "Il platform di Studio Galilei",
+      "title": "<b>Segui i progetti con noi</b>, in serenità",
+      "intro": "Clienti e partner entrano nel nostro platform e vedono il lavoro in ogni momento, senza dover chiedere a che punto siamo.",
+      "points": [
+        {
+          "title": "A che punto siamo",
+          "text": "Ogni progetto ha il suo stato, il prossimo passo e chi se ne sta occupando."
+        },
+        {
+          "title": "Clienti e partner insieme",
+          "text": "L'agenzia che ci ha presentato segue i progetti dei suoi clienti, e ogni cliente vede i suoi."
+        },
+        {
+          "title": "Documenti e pagamenti in un posto",
+          "text": "Preventivi, contratti, materiali e pagamenti stanno dentro il progetto, non sparsi tra le mail."
+        }
+      ]
+    },
+    "ctaBand": {
+      "title": "Vediamo insieme dove si perde tempo nella tua azienda",
+      "text": "Nella prima ora guardiamo come lavorate e ti diciamo dove conviene intervenire. La offriamo noi, senza impegno.",
+      "cta": "Prenota la prima ora di analisi",
+      "partner": "Sei un'agenzia? Diventa partner"
     }
   },
   "ContactForm": {
