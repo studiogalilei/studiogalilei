@@ -50,6 +50,10 @@ export async function POST(request: Request) {
   if (!parsed.success) return Response.json({ ok: false }, { status: 400 });
   const fields = parsed.data;
   if (fields.website) return Response.json({ ok: true }); // honeypot: a bot
+  // «azione», «id» and «campi» are how the team Desk edits the sheet: from the public page they never pass
+  delete fields.azione;
+  delete fields.id;
+  delete fields.campi;
 
   const keys = [
     ...ORDER.filter((k) => k in fields),

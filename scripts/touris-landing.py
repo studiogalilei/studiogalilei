@@ -55,17 +55,19 @@ PATCH = [
     (re.escape("form.scrollIntoView({behavior:'smooth',block:'start'}); return;"),
      "form.scrollIntoView({behavior:'smooth',block:'start'}); if(!FORM_ENDPOINT || !sent) window.open(wa,'_blank','noopener'); return;"),
     # il calendario ufficiale di Cal.com (si adatta in altezza) e la prenotazione fatta va a GTM,
-    # a Meta (Schedule) e al foglio dei lead come «call_prenotata»
+    # a Meta (Schedule) e al foglio dei lead come «call_prenotata», con l'ora della call (call_il)
     (re.escape("</body>"), """<script>
 function sgCalendario(el, lead){
  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
  Cal("init", "touris", {origin: "https://app.cal.com"});
  Cal.ns.touris("inline", {elementOrSelector: el, calLink: "studiogalilei/chiamata-conoscitiva", config: {name: lead.nome, email: lead.email, layout: "month_view", theme: "light"}});
  Cal.ns.touris("ui", {hideEventTypeDetails: true, layout: "month_view", theme: "light"});
- Cal.ns.touris("on", {action: "bookingSuccessful", callback: function(){
+ Cal.ns.touris("on", {action: "bookingSuccessful", callback: function(e){
+  var x = (e && e.detail && e.detail.data) || {};
+  var il = x.startTime || x.date || (x.booking && x.booking.startTime) || "";
   try{ (window.dataLayer = window.dataLayer || []).push({event: "call_booked"}); }catch(e){}
   try{ if(window.fbq) fbq("track", "Schedule"); }catch(e){}
-  try{ fetch(FORM_ENDPOINT, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify({...lead, stato: "call_prenotata", inviato: new Date().toISOString()})}); }catch(e){}
+  try{ fetch(FORM_ENDPOINT, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify({...lead, stato: "call_prenotata", call_il: il, inviato: new Date().toISOString()})}); }catch(e){}
  }});
 }
 </script>
