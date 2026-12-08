@@ -17,7 +17,6 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { LiveFlow } from "./live-flow";
 import { ScrollToBooking } from "./scroll-to-booking";
 
 /*
@@ -115,11 +114,16 @@ export function HeroCard() {
               ))}
             </dl>
           </div>
-          {/* the product itself, on a navy panel like the photograph in the model's hero */}
-          <div className="flex items-center rounded-[18px] bg-field-navy px-4 py-8 md:px-10 md:py-12 lg:order-1">
-            <div className="mx-auto w-full max-w-[32rem]">
-              <LiveFlow />
-            </div>
+          {/* a photograph, like the model's hero (8/12, Dre: «un'immagine clean per la home») */}
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-pale lg:order-1 lg:aspect-auto lg:min-h-[34rem]">
+            <Image
+              src="/images/home/ufficio-in-ordine.webp"
+              alt={t("imageAlt")}
+              fill
+              priority
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="object-cover object-[50%_60%]"
+            />
           </div>
         </div>
       </Container>
