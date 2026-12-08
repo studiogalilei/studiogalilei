@@ -141,8 +141,10 @@ export function Navbar() {
   const [indicatorReady, setIndicatorReady] = useState(false);
   useIndicator(nav, indicator, shownKey, () => setIndicatorReady(true));
   const privateArea = t("privateArea");
-  // the Platform prototype is a full-screen app with its own chrome
-  if (pathname === "/platform" || pathname.startsWith("/platform/")) return null;
+  // the Platform prototype is a full-screen app with its own chrome, and the campaign landing
+  // pages under /touris stand alone (no site navigation)
+  if (["/platform", "/touris"].some((p) => pathname === p || pathname.startsWith(p + "/")))
+    return null;
 
   return (
     // On navigation the pages fade under the bar (template.tsx). The bar is its own view

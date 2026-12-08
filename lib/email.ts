@@ -1,6 +1,6 @@
 import "server-only";
 
-// Website forms (contact and Member Club applications) are emailed through Resend.
+// Website forms (contact, Member Club applications, Touris landing leads) are emailed through Resend.
 // The recipient is fixed here: callers of the API cannot choose who receives the email.
 const RECIPIENT = "dramane@studiogalilei.com";
 const DEFAULT_SENDER = "Sito Studio Galilei <sito@members.studiogalilei.com>";
@@ -8,6 +8,7 @@ const DEFAULT_SENDER = "Sito Studio Galilei <sito@members.studiogalilei.com>";
 export const SUBJECTS = {
   contatto: "Nuovo contatto dal sito Studio Galilei",
   candidatura: "Nuova candidatura Member Club",
+  touris: "Nuovo lead Touris (tour operator)",
 } as const;
 
 export type FormType = keyof typeof SUBJECTS;

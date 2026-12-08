@@ -15,15 +15,22 @@ const isLocale = (value: string | null | undefined): value is Locale =>
 export default function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
 
-  // ?lang=it|en forces the language: remember it and drop it from the address.
   const lang = url.searchParams.get("lang");
+  const { name, maxAge } = routing.localeCookie as {
+    name: string;
+    maxAge: number;
+  };
+  if (url.pathname === "/area-partner") {
+    const saved = request.cookies.get(name)?.value;
+    const locale = isLocale(lang) ? lang : isLocale(saved) ? saved : routing.defaultLocale;
+    const signIn = new URL("https://workspace.studiogalilei.com/sign-in");
+    signIn.searchParams.set("lang", locale);
+    return NextResponse.redirect(signIn);
+  }
+  // ?lang=it|en forces the language: remember it and drop it from the address.
   if (isLocale(lang)) {
     url.searchParams.delete("lang");
     const response = NextResponse.redirect(url);
-    const { name, maxAge } = routing.localeCookie as {
-      name: string;
-      maxAge: number;
-    };
     response.cookies.set(name, lang, { maxAge, path: "/", sameSite: "lax" });
     return response;
   }
