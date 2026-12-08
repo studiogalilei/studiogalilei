@@ -88,7 +88,8 @@
     "closeMenu": "Close menu",
     "call": "Call",
     "language": "Language",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "products": "Products"
   },
   "Footer": {
     "backToHome": "Studio Galilei, back to home",
@@ -98,34 +99,36 @@
   },
   "Home": {
     "hero": {
-      "title": "We build <partner>custom management software and apps</partner> that connect the software you already use and coordinate work across departments.",
-      "intro": "The system reads requests, fills in quotes, updates job orders and sends reminders to the people who need them. Your team checks and approves, and the rest of the work gets prepared on its own.",
-      "method": "First we put your company's steps in order, then we keep them moving on their own.",
+      "title": "Your clients are asking for software and AI? <partner>We build it for you.</partner>",
+      "intro": "We build custom management software and apps that connect the software you already use and coordinate work across departments. You bring the client, by referral or under your brand, and the client stays yours.",
+      "method": "For marketing agencies, web agencies and consultants.",
       "download": "Download the presentation",
       "bookCall": "Book your first hour of analysis",
       "exploreServices": "Explore our services",
       "facts": [
         {
-          "value": "from €5,000",
-          "label": "a custom software project"
-        },
-        {
-          "value": "8-10 weeks",
-          "label": "an average project"
+          "value": "2 ways",
+          "label": "by referral or under your brand"
         },
         {
           "value": "Yours",
-          "label": "code, data and accounts"
+          "label": "the client, under a written agreement"
+        },
+        {
+          "value": "from €5,000",
+          "label": "a custom project"
         }
-      ]
+      ],
+      "partnerCta": "Become a partner",
+      "companyCta": "Are you a company?"
     },
     "clients": {
       "label": "Companies that have worked with Studio Galilei",
       "title": "Some of the companies we have worked with"
     },
     "services": {
-      "kicker": "What we do",
-      "title": "What we build",
+      "kicker": "What you can offer",
+      "title": "What we build for your clients",
       "software": {
         "name": "Custom management software",
         "short": "Management systems, workspaces and portals that prepare the work and keep it in one place, and the code is yours."
@@ -214,7 +217,7 @@
     },
     "cases": {
       "kicker": "Case studies",
-      "title": "Software of ours, in use every day",
+      "title": "Custom projects, in use every day",
       "danInk": "Lead generation for the No. 1 tattoo franchise in Italy <flag></flag>",
       "flag": "Italy",
       "onlySolutions": "€687,000.00 in 45 days<br></br>a Google Ads and Meta Ads ecosystem",
@@ -260,6 +263,44 @@
         }
       ],
       "note": "To learn in detail how we process, store and protect data, read our <privacy>Privacy Policy</privacy>."
+    },
+    "how": {
+      "kicker": "How it works",
+      "title": "You bring the client, we build",
+      "steps": [
+        {
+          "title": "You bring us the client",
+          "text": "A client asks you for management software, an automation or something with AI. You only need to spot the need."
+        },
+        {
+          "title": "First hour of analysis and a quote",
+          "text": "We study how the company works, with you if you like, and write a quote before any commitment."
+        },
+        {
+          "title": "We build, the client stays yours",
+          "text": "We run the project through delivery, and your private area always shows where it stands."
+        }
+      ],
+      "modes": [
+        {
+          "title": "By referral",
+          "text": "You introduce the client and we run the project. You earn a fee on the work sold, agreed in advance."
+        },
+        {
+          "title": "Under your brand",
+          "text": "The client talks to you and we build behind the scenes. You resell the work at your price, and the margin is yours."
+        }
+      ],
+      "more": "All about the partner programme"
+    },
+    "products": {
+      "kicker": "Our products",
+      "title": "Our own software, ready for an industry",
+      "intro": "Custom projects grow into products that serve a whole industry. The first one is for tour operators, and more will follow.",
+      "name": "Touris by Studio Galilei",
+      "desc": "Management software for tour operators: bookings from the booking platforms, departures, drivers, guides, passenger lists and WhatsApp reminders in one app.",
+      "link": "Discover Touris",
+      "alt": "Touris features around a booking"
     }
   },
   "ContactForm": {
@@ -289,7 +330,7 @@
     "italy": "All of Italy"
   },
   "Booking": {
-    "kicker": "Operational analysis",
+    "kicker": "For companies",
     "title": "The first hour is on Studio Galilei",
     "intro": "We start from how you work today, your own day if you work alone, your departments if there are more of you. We look at where data gets copied by hand, where approvals stall and which steps depend on a single person. By the end of the hour you have a first idea of where it pays to act and where AI would save you the most time. If it is worth going deeper, we propose a full analysis with a dedicated quote.",
     "openCalendar": "Open the calendar in a new tab",

@@ -88,7 +88,8 @@
     "closeMenu": "Chiudi menu",
     "call": "Chiama",
     "language": "Lingua",
-    "skipToContent": "Vai al contenuto"
+    "skipToContent": "Vai al contenuto",
+    "products": "Prodotti"
   },
   "Footer": {
     "backToHome": "Studio Galilei, torna alla home",
@@ -98,34 +99,36 @@
   },
   "Home": {
     "hero": {
-      "title": "Sviluppiamo <partner>gestionali e app su misura</partner> che collegano i software già in uso e coordinano il lavoro tra reparti.",
-      "intro": "Il sistema legge le richieste, compila i preventivi, aggiorna le commesse e manda i promemoria a chi deve riceverli. Il tuo team controlla e approva, e il resto del lavoro si prepara da solo.",
-      "method": "Prima mettiamo in ordine i passaggi della tua azienda, poi li facciamo andare avanti da soli.",
+      "title": "I tuoi clienti ti chiedono software e AI? <partner>Li costruiamo noi, per te.</partner>",
+      "intro": "Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti. Tu ci porti il cliente, in segnalazione o con il tuo marchio, e il cliente resta tuo.",
+      "method": "Per agenzie di marketing, web agency e consulenti.",
       "download": "Scarica la presentazione",
       "bookCall": "Prenota la prima ora di analisi",
       "exploreServices": "Scopri i servizi",
       "facts": [
         {
-          "value": "da 5.000 €",
-          "label": "un software su misura"
-        },
-        {
-          "value": "8-10 settimane",
-          "label": "un progetto medio"
+          "value": "2 modi",
+          "label": "in segnalazione o con il tuo marchio"
         },
         {
           "value": "Tuo",
-          "label": "il codice, i dati e gli account"
+          "label": "il cliente, con un accordo scritto"
+        },
+        {
+          "value": "da 5.000 €",
+          "label": "un progetto su misura"
         }
-      ]
+      ],
+      "partnerCta": "Diventa partner",
+      "companyCta": "Sei un'azienda?"
     },
     "clients": {
       "label": "Aziende che hanno lavorato con Studio Galilei",
       "title": "Alcune aziende con cui abbiamo lavorato"
     },
     "services": {
-      "kicker": "Cosa facciamo",
-      "title": "Cosa costruiamo",
+      "kicker": "Cosa puoi offrire",
+      "title": "Cosa costruiamo per i tuoi clienti",
       "software": {
         "name": "Gestionali e software su misura",
         "short": "Gestionali, workspace e portali che preparano il lavoro e lo tengono in un posto solo, e il codice resta tuo."
@@ -214,7 +217,7 @@
     },
     "cases": {
       "kicker": "Casi studio",
-      "title": "Un software nostro, in uso ogni giorno",
+      "title": "Progetti su misura, in uso ogni giorno",
       "danInk": "Lead Generation per il Franchising di Tatuaggi N1 in Italia <flag></flag>",
       "flag": "Italia",
       "onlySolutions": "687.000,00 € in 45 giorni<br></br>ecosistema di Google Ads e Meta Ads",
@@ -260,6 +263,44 @@
         }
       ],
       "note": "Per sapere nel dettaglio come trattiamo, conserviamo e proteggiamo i dati, consulta la nostra <privacy>Privacy Policy</privacy>."
+    },
+    "how": {
+      "kicker": "Come funziona",
+      "title": "Tu porti il cliente, noi costruiamo",
+      "steps": [
+        {
+          "title": "Ci porti il cliente",
+          "text": "Un cliente ti chiede un gestionale, un'automazione o qualcosa con l'AI. A te basta riconoscere il bisogno."
+        },
+        {
+          "title": "Prima ora di analisi e preventivo",
+          "text": "Studiamo come lavora l'azienda, anche insieme a te, e prepariamo un preventivo scritto prima di qualsiasi impegno."
+        },
+        {
+          "title": "Costruiamo noi, il cliente resta tuo",
+          "text": "Seguiamo il progetto fino alla consegna, e nella tua area riservata vedi sempre a che punto è."
+        }
+      ],
+      "modes": [
+        {
+          "title": "In segnalazione",
+          "text": "Ci presenti il cliente e seguiamo noi il progetto. A te va un compenso sul lavoro venduto, concordato prima."
+        },
+        {
+          "title": "Con il tuo marchio",
+          "text": "Il cliente parla con te e noi costruiamo dietro le quinte. Rivendi il lavoro al tuo prezzo, e il margine è tuo."
+        }
+      ],
+      "more": "Tutto sul programma partner"
+    },
+    "products": {
+      "kicker": "I nostri prodotti",
+      "title": "Software nostri, pronti per un settore",
+      "intro": "Dai progetti su misura nascono prodotti che servono a un settore intero. Il primo è per i tour operator, e altri arriveranno.",
+      "name": "Touris by Studio Galilei",
+      "desc": "Il gestionale per i tour operator: prenotazioni dal booking, partenze, autisti, guide, liste passeggeri e promemoria WhatsApp in un'app sola.",
+      "link": "Scopri Touris",
+      "alt": "Le funzioni di Touris intorno a una prenotazione"
     }
   },
   "ContactForm": {
@@ -289,7 +330,7 @@
     "italy": "Tutta Italia"
   },
   "Booking": {
-    "kicker": "Analisi operativa",
+    "kicker": "Per le aziende",
     "title": "La prima ora la offre Studio Galilei",
     "intro": "Partiamo da come lavorate oggi, la tua giornata se lavori da solo, i reparti se siete in più. Vediamo dove si ricopiano i dati, dove si fermano le approvazioni e quali passaggi dipendono da una persona sola. Alla fine dell'ora hai una prima indicazione su dove conviene intervenire e dove l'AI vi farebbe risparmiare più tempo. Se serve approfondire, ti proponiamo l'analisi completa con un preventivo dedicato.",
     "openCalendar": "Apri il calendario in una nuova scheda",

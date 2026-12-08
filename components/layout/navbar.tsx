@@ -14,6 +14,7 @@ import {
   MessageSquare,
   Network,
   Phone,
+  Plane,
   Target,
   Telescope,
   UserPlus,
@@ -26,21 +27,23 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { company } from "@/lib/company";
 import { cn } from "@/lib/cn";
 
+// 8/12/2026, Dre: the site speaks to partner agencies first, then our products.
 const desktopNav = [
+  { key: "agencies", href: "/agenzie-partner" },
+  { key: "products", href: "/#prodotti" },
   { key: "services", href: "/servizi" },
   { key: "sectors", href: "/settori" },
-  { key: "method", href: "/metodo" },
   { key: "caseStudies", href: "/casi-studio" },
-  { key: "agencies", href: "/agenzie-partner" },
 ] as const;
 
 const mobileNav = [
   { key: "home", href: "/", icon: House },
+  { key: "agencies", href: "/agenzie-partner", icon: Target },
+  { key: "products", href: "/#prodotti", icon: Plane },
   { key: "services", href: "/servizi", icon: LayoutGrid },
   { key: "sectors", href: "/settori", icon: Network },
   { key: "method", href: "/metodo", icon: Telescope },
   { key: "caseStudies", href: "/casi-studio", icon: Briefcase },
-  { key: "agencies", href: "/agenzie-partner", icon: Target },
   { key: "about", href: "/chi-siamo", icon: Users },
   { key: "careers", href: "/lavora-con-noi", icon: UserPlus },
   { key: "privateArea", href: "/area-partner", icon: Lock },

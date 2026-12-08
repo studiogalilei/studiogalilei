@@ -1,8 +1,6 @@
 import { useTranslations } from "next-intl";
-import { Download } from "@/components/icons";
-import { ButtonLink, DownloadLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { presentationPdf } from "@/lib/company";
 import { LiveFlow } from "./live-flow";
 import { ScrollToBooking } from "./scroll-to-booking";
 
@@ -34,22 +32,16 @@ export function Hero() {
           <p className="mt-7 text-18 leading-1.7 text-white/78">{t("intro")}</p>
           <p className="mt-4 text-16 leading-1.7 text-white/60">{t("method")}</p>
           <div className="mt-10 flex flex-wrap gap-3 max-sm:grid">
+            <ButtonLink href="/agenzie-partner" variant="light" className="max-sm:w-full">
+              {t("partnerCta")}
+            </ButtonLink>
             <ScrollToBooking>
-              <ButtonLink href="/contatti" variant="light" className="max-sm:w-full">
-                {t("bookCall")}
+              <ButtonLink href="/contatti" variant="ghost-light" className="max-sm:w-full">
+                {t("companyCta")}
               </ButtonLink>
             </ScrollToBooking>
-            <DownloadLink
-              href={presentationPdf.href}
-              filename={presentationPdf.filename}
-              variant="ghost-light"
-              className="max-sm:w-full"
-            >
-              <Download size={17} strokeWidth={2.2} aria-hidden="true" />
-              {t("download")}
-            </DownloadLink>
           </div>
-          {/* what a buyer looks for first: price, time, ownership */}
+          {/* what a partner looks for first: how we work together, who keeps the client, the size */}
           <dl className="mt-10 grid max-w-[34rem] grid-cols-3 gap-x-5 border-t border-white/15 pt-6">
             {(t.raw("facts") as { value: string; label: string }[]).map((fact) => (
               <div key={fact.label} className="flex flex-col-reverse justify-end">
