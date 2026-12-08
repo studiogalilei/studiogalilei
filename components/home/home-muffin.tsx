@@ -287,7 +287,7 @@ export function ProofBlock() {
 
 /* ---------- how simple: three steps and the invitation ---------- */
 
-const STEP_ICONS = [MessageSquare, FileText, Code];
+const STEP_ICONS = [MessageSquare, FileText, Scale, Code];
 
 export function StepsBlock() {
   const t = useTranslations("Home.how");
@@ -299,7 +299,7 @@ export function StepsBlock() {
           <Heading>{t.rich("title", bold)}</Heading>
           <p className="mt-4 text-16 leading-1.7 text-ink/70">{t("intro")}</p>
         </div>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
+        <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => {
             const Icon = STEP_ICONS[i];
             return (

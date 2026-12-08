@@ -282,11 +282,15 @@
         },
         {
           "title": "Get the analysis and the quote",
-          "text": "We send you the full analysis: where data gets copied by hand, where work gets stuck and what to do first, with a written quote before any commitment."
+          "text": "We send you the full analysis, where data gets copied by hand and where work gets stuck, with a written quote before any commitment."
         },
         {
-          "title": "Start with the system in use",
-          "text": "We build in stages, so you use the first pieces right away instead of waiting for the end of the project. We keep looking after it after delivery."
+          "title": "We look for funding for you",
+          "text": "We check whether the project qualifies for grants and incentives, such as the Nuova Sabatini or Chamber of Commerce vouchers, so you know how much you can recover before starting."
+        },
+        {
+          "title": "We build, deliver and look after it",
+          "text": "We work in stages, so you use the first pieces right away. After delivery we keep an eye on the system and fix whatever is needed."
         }
       ],
       "modes": [

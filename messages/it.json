@@ -282,11 +282,15 @@
         },
         {
           "title": "Ricevi l'analisi e il preventivo",
-          "text": "Ti mandiamo l'analisi completa: dove si ricopiano i dati, dove si ferma il lavoro e cosa conviene fare prima, con un preventivo scritto prima di qualsiasi impegno."
+          "text": "Ti mandiamo l'analisi completa, dove si ricopiano i dati e dove si ferma il lavoro, con un preventivo scritto prima di qualsiasi impegno."
         },
         {
-          "title": "Parti con il sistema in uso",
-          "text": "Costruiamo a tappe, così i primi pezzi li usate subito e non aspettate la fine del progetto. Lo seguiamo anche dopo la consegna."
+          "title": "Cerchiamo i bandi per te",
+          "text": "Controlliamo se il progetto rientra in bandi e agevolazioni, come la Nuova Sabatini o i voucher delle Camere di Commercio, così sai quanto puoi recuperare prima di partire."
+        },
+        {
+          "title": "Costruiamo, consegniamo e seguiamo",
+          "text": "Lavoriamo a tappe, così i primi pezzi li usate subito. Dopo la consegna teniamo d'occhio il sistema e sistemiamo quello che serve."
         }
       ],
       "modes": [
