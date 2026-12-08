@@ -99,7 +99,7 @@
   },
   "Home": {
     "hero": {
-      "title": "Your clients are asking for software and AI? <partner>We build it for you.</partner>",
+      "title": "Your clients are asking for software and AI? <b>We build it for you.</b>",
       "intro": "We build custom management software and apps that connect the software you already use and coordinate work across departments. You bring the client, by referral or under your brand, and the client stays yours.",
       "method": "For marketing agencies, web agencies and consultants.",
       "download": "Download the presentation",
@@ -120,15 +120,17 @@
         }
       ],
       "partnerCta": "Become a partner",
-      "companyCta": "Are you a company?"
+      "companyCta": "Are you a company?",
+      "tag": "For agencies and consultants"
     },
     "clients": {
       "label": "Companies that have worked with Studio Galilei",
-      "title": "Some of the companies we have worked with"
+      "title": "Some of the companies we have worked with",
+      "heading": "<b>Companies</b> we have worked with"
     },
     "services": {
       "kicker": "What you can offer",
-      "title": "What we build for your clients",
+      "title": "<b>What we build</b> for your clients",
       "software": {
         "name": "Custom management software",
         "short": "Management systems, workspaces and portals that prepare the work and keep it in one place, and the code is yours."
@@ -224,7 +226,10 @@
       "tourOperator": "A tour operator's whole day<br></br>in a single app",
       "readCase": "Read the case",
       "all": "All case studies",
-      "text": "For two tour operators, BeaVita Tours in Italy and FunDallas Tours in Texas, we built the app that holds bookings, departures, drivers, guides and customer messages together."
+      "text": "For two tour operators, BeaVita Tours in Italy and FunDallas Tours in Texas, we built the app that holds bookings, departures, drivers, guides and customer messages together.",
+      "heading": "<b>Custom projects</b>, in use every day",
+      "tag": "Case study",
+      "short": "A tour operator's whole day in a single app"
     },
     "googleAds": {
       "kicker": "Technology & transparency",
@@ -266,7 +271,7 @@
     },
     "how": {
       "kicker": "How it works",
-      "title": "You bring the client, we build",
+      "title": "<b>You bring the client</b>, we build",
       "steps": [
         {
           "title": "You bring us the client",
@@ -291,16 +296,27 @@
           "text": "The client talks to you and we build behind the scenes. You resell the work at your price, and the margin is yours."
         }
       ],
-      "more": "All about the partner programme"
+      "more": "All about the partner programme",
+      "join": {
+        "title": "Become a Studio Galilei partner",
+        "checks": [
+          "The client stays yours, under a written agreement",
+          "A fee on the work sold, or your own margin",
+          "A private area with your clients' projects"
+        ],
+        "cta": "Become a partner"
+      },
+      "modesTitle": "<b>Two ways</b> to work together"
     },
     "products": {
       "kicker": "Our products",
-      "title": "Our own software, ready for an industry",
+      "title": "<b>Our products</b>, ready for an industry",
       "intro": "Custom projects grow into products that serve a whole industry. The first one is for tour operators, and more will follow.",
       "name": "Touris by Studio Galilei",
       "desc": "Management software for tour operators: bookings from the booking platforms, departures, drivers, guides, passenger lists and WhatsApp reminders in one app.",
       "link": "Discover Touris",
-      "alt": "Touris features around a booking"
+      "alt": "Touris features around a booking",
+      "tag": "Tour operators"
     }
   },
   "ContactForm": {

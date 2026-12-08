@@ -99,7 +99,7 @@
   },
   "Home": {
     "hero": {
-      "title": "I tuoi clienti ti chiedono software e AI? <partner>Li costruiamo noi, per te.</partner>",
+      "title": "I tuoi clienti ti chiedono software e AI? <b>Li costruiamo noi, per te.</b>",
       "intro": "Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti. Tu ci porti il cliente, in segnalazione o con il tuo marchio, e il cliente resta tuo.",
       "method": "Per agenzie di marketing, web agency e consulenti.",
       "download": "Scarica la presentazione",
@@ -120,15 +120,17 @@
         }
       ],
       "partnerCta": "Diventa partner",
-      "companyCta": "Sei un'azienda?"
+      "companyCta": "Sei un'azienda?",
+      "tag": "Per agenzie e consulenti"
     },
     "clients": {
       "label": "Aziende che hanno lavorato con Studio Galilei",
-      "title": "Alcune aziende con cui abbiamo lavorato"
+      "title": "Alcune aziende con cui abbiamo lavorato",
+      "heading": "<b>Aziende</b> con cui abbiamo lavorato"
     },
     "services": {
       "kicker": "Cosa puoi offrire",
-      "title": "Cosa costruiamo per i tuoi clienti",
+      "title": "<b>Cosa costruiamo</b> per i tuoi clienti",
       "software": {
         "name": "Gestionali e software su misura",
         "short": "Gestionali, workspace e portali che preparano il lavoro e lo tengono in un posto solo, e il codice resta tuo."
@@ -224,7 +226,10 @@
       "tourOperator": "Tutta la giornata di un tour operator<br></br>in un'unica app",
       "readCase": "Leggi il caso",
       "all": "Tutti i casi studio",
-      "text": "Per due tour operator, BeaVita Tours in Italia e FunDallas Tours in Texas, abbiamo costruito l'app che tiene insieme prenotazioni, partenze, autisti, guide e messaggi ai clienti."
+      "text": "Per due tour operator, BeaVita Tours in Italia e FunDallas Tours in Texas, abbiamo costruito l'app che tiene insieme prenotazioni, partenze, autisti, guide e messaggi ai clienti.",
+      "heading": "<b>Progetti su misura</b>, in uso ogni giorno",
+      "tag": "Caso studio",
+      "short": "Tutta la giornata di un tour operator in un'unica app"
     },
     "googleAds": {
       "kicker": "Tecnologia & trasparenza",
@@ -266,7 +271,7 @@
     },
     "how": {
       "kicker": "Come funziona",
-      "title": "Tu porti il cliente, noi costruiamo",
+      "title": "<b>Tu porti il cliente</b>, noi costruiamo",
       "steps": [
         {
           "title": "Ci porti il cliente",
@@ -291,16 +296,27 @@
           "text": "Il cliente parla con te e noi costruiamo dietro le quinte. Rivendi il lavoro al tuo prezzo, e il margine è tuo."
         }
       ],
-      "more": "Tutto sul programma partner"
+      "more": "Tutto sul programma partner",
+      "join": {
+        "title": "Diventa partner di Studio Galilei",
+        "checks": [
+          "Il cliente resta tuo, con un accordo scritto",
+          "Un compenso sul lavoro venduto, oppure il tuo margine",
+          "Un'area riservata con i progetti dei tuoi clienti"
+        ],
+        "cta": "Diventa partner"
+      },
+      "modesTitle": "<b>Due modi</b> di lavorare insieme"
     },
     "products": {
       "kicker": "I nostri prodotti",
-      "title": "Software nostri, pronti per un settore",
+      "title": "<b>I nostri prodotti</b>, pronti per un settore",
       "intro": "Dai progetti su misura nascono prodotti che servono a un settore intero. Il primo è per i tour operator, e altri arriveranno.",
       "name": "Touris by Studio Galilei",
       "desc": "Il gestionale per i tour operator: prenotazioni dal booking, partenze, autisti, guide, liste passeggeri e promemoria WhatsApp in un'app sola.",
       "link": "Scopri Touris",
-      "alt": "Le funzioni di Touris intorno a una prenotazione"
+      "alt": "Le funzioni di Touris intorno a una prenotazione",
+      "tag": "Tour operator"
     }
   },
   "ContactForm": {

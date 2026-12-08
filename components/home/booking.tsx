@@ -37,23 +37,25 @@ export function Booking() {
       id="sg-prenota"
       data-no-tilt
       aria-label={t("title")}
-      className="bg-white pt-4 pb-20 md:pb-28"
+      className="scroll-mt-28 pt-16 pb-20 md:pt-24 md:pb-28"
     >
       <Container>
-        <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-center lg:gap-12">
-          <SectionHeading kicker={t("kicker")} title={t("title")} intro={t("intro")} />
-          {/* hand-drawn scene (Open Peeps, CC0): consultant and owner in front of the flow */}
-          <Image
-            src="/images/disegni/prima-ora.svg"
-            alt=""
-            width={1200}
-            height={700}
-            unoptimized
-            className="w-full max-w-[22rem] lg:max-w-[26rem] lg:flex-1"
-          />
-        </div>
-        <div className="mt-10 max-w-[52rem]">
-          <BookingPicker locale={locale} labels={labels} />
+        <div className="rounded-[24px] bg-white p-7 shadow-[0_12px_24px_rgba(6,23,115,0.05)] md:p-10">
+          <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-center lg:gap-12">
+            <SectionHeading kicker={t("kicker")} title={t("title")} intro={t("intro")} />
+            {/* hand-drawn scene (Open Peeps, CC0): consultant and owner in front of the flow */}
+            <Image
+              src="/images/disegni/prima-ora.svg"
+              alt=""
+              width={1200}
+              height={700}
+              unoptimized
+              className="w-full max-w-[22rem] lg:max-w-[26rem] lg:flex-1"
+            />
+          </div>
+          <div className="mt-10 max-w-[52rem]">
+            <BookingPicker locale={locale} labels={labels} />
+          </div>
         </div>
       </Container>
     </section>
