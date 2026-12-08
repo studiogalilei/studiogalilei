@@ -10,7 +10,7 @@ import {
   Cog,
   FileText,
   Sparkles,
-  UserPlus,
+  MessageSquare,
   Users,
 } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
@@ -94,15 +94,16 @@ export function HeroCard() {
             </h1>
             <p className="mt-5 text-17 leading-1.7 text-ink/70">{t("intro")}</p>
             <div className="mt-8 flex flex-wrap gap-3 max-sm:grid">
-              <ButtonLink href="/agenzie-partner" className="max-sm:w-full">
-                {t("partnerCta")}
-              </ButtonLink>
               <ScrollToBooking>
-                <ButtonLink href="/contatti" variant="outline" className="max-sm:w-full">
+                <ButtonLink href="/contatti" className="max-sm:w-full">
                   {t("companyCta")}
                 </ButtonLink>
               </ScrollToBooking>
+              <ButtonLink href="/agenzie-partner" variant="outline" className="max-sm:w-full">
+                {t("partnerCta")}
+              </ButtonLink>
             </div>
+            <p className="mt-3 text-13 text-ink/55">{t("note")}</p>
             <dl className="mt-9 grid grid-cols-3 gap-x-5 border-t border-sg/10 pt-6">
               {facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col-reverse justify-end">
@@ -126,84 +127,79 @@ export function HeroCard() {
   );
 }
 
-const STEP_ICONS = [UserPlus, FileText, Code];
+const STEP_ICONS = [MessageSquare, FileText, Code];
+
+type Audience = { tag: string; title: string; text: string; checks: string[]; cta: string };
 
 export function PartnerBlock() {
   const t = useTranslations("Home.how");
   const steps = t.raw("steps") as { title: string; text: string }[];
-  const modes = t.raw("modes") as { title: string; text: string }[];
-  const checks = t.raw("join.checks") as string[];
+  const audiences = t.raw("audiences") as Audience[];
   return (
-    <Block id="come-funziona">
-      <Heading>{t.rich("title", bold)}</Heading>
-      <ol className="mt-8 grid gap-4 md:grid-cols-3">
-        {steps.map((step, i) => {
-          const Icon = STEP_ICONS[i];
-          return (
-            <li key={step.title} className={cn(card, "p-7")}>
-              <Icon size={36} strokeWidth={1.5} className="text-sg" aria-hidden="true" />
-              <h3 className="mt-5 text-19 leading-[1.3] font-semibold text-sg">
-                <span className="mr-1.5 text-ink/40">{i + 1}.</span>
-                {step.title}
-              </h3>
-              <p className="mt-2.5 text-15 leading-1.7 text-ink/70">{step.text}</p>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className={cn(card, "flex flex-col p-7 md:p-9")}>
-          <h3 className="text-22 leading-[1.25] font-semibold text-sg">{t("join.title")}</h3>
-          <ul className="mt-6 space-y-3.5">
-            {checks.map((check) => (
-              <li key={check} className="flex gap-3 text-15 leading-[1.6] text-ink/75">
-                <Check
-                  size={19}
-                  strokeWidth={2}
-                  className="mt-0.5 flex-none text-sg"
-                  aria-hidden="true"
-                />
-                {check}
+    <>
+      <Block id="come-funziona">
+        <Heading>{t.rich("title", bold)}</Heading>
+        <p className="mt-3 max-w-[40rem] text-16 leading-1.7 text-ink/70">{t("intro")}</p>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {steps.map((step, i) => {
+            const Icon = STEP_ICONS[i];
+            return (
+              <li key={step.title} className={cn(card, "p-7")}>
+                <Icon size={36} strokeWidth={1.5} className="text-sg" aria-hidden="true" />
+                <h3 className="mt-5 text-19 leading-[1.3] font-semibold text-sg">
+                  <span className="mr-1.5 text-ink/40">{i + 1}.</span>
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 text-15 leading-1.7 text-ink/70">{step.text}</p>
               </li>
-            ))}
-          </ul>
-          <ButtonLink href="/agenzie-partner" className="mt-8 w-full justify-center md:mt-auto">
-            {t("join.cta")}
-          </ButtonLink>
+            );
+          })}
+        </ol>
+      </Block>
+      <Block>
+        <Heading>{t.rich("audiencesTitle", bold)}</Heading>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {audiences.map((a, i) => {
+            const Icon = i === 0 ? Briefcase : Users;
+            const button = (
+              <ButtonLink
+                href={i === 0 ? "/contatti" : "/agenzie-partner"}
+                variant={i === 0 ? undefined : "outline"}
+                className="w-full justify-center"
+              >
+                {a.cta}
+              </ButtonLink>
+            );
+            return (
+              <div key={a.title} className={cn(card, "flex flex-col p-7 md:p-9")}>
+                <div className="flex items-center gap-3">
+                  <Icon size={22} strokeWidth={1.6} className="text-sg" aria-hidden="true" />
+                  <Tag>{a.tag}</Tag>
+                </div>
+                <h3 className="mt-5 text-22 leading-[1.25] font-semibold text-sg">{a.title}</h3>
+                <p className="mt-3 text-15 leading-1.7 text-ink/70">{a.text}</p>
+                <ul className="mt-6 space-y-3.5">
+                  {a.checks.map((check) => (
+                    <li key={check} className="flex gap-3 text-15 leading-[1.6] text-ink/75">
+                      <Check
+                        size={19}
+                        strokeWidth={2}
+                        className="mt-0.5 flex-none text-sg"
+                        aria-hidden="true"
+                      />
+                      {check}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 md:mt-auto md:pt-8">
+                  {i === 0 ? <ScrollToBooking>{button}</ScrollToBooking> : button}
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <div className={cn(card, "p-7 md:p-9")}>
-          <h3 className="text-22 leading-[1.25] font-normal text-sg">
-            {t.rich("modesTitle", bold)}
-          </h3>
-          <ul className="mt-6 space-y-6">
-            {modes.map((mode, i) => {
-              const Icon = i === 0 ? Users : Briefcase;
-              return (
-                <li key={mode.title} className="flex gap-4">
-                  <Icon
-                    size={24}
-                    strokeWidth={1.6}
-                    className="mt-0.5 flex-none text-sg"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-16 font-semibold text-sg">{mode.title}</p>
-                    <p className="mt-1 text-15 leading-1.65 text-ink/70">{mode.text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <Link
-            href="/agenzie-partner"
-            className="mt-7 inline-flex items-center gap-1 text-15 font-semibold text-sg underline-offset-4 hover:underline"
-          >
-            {t("more")}
-            <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </Block>
+      </Block>
+    </>
   );
 }
 

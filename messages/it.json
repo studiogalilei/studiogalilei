@@ -99,49 +99,50 @@
   },
   "Home": {
     "hero": {
-      "title": "I tuoi clienti ti chiedono software e AI? <b>Li costruiamo noi, per te.</b>",
-      "intro": "Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti. Tu ci porti il cliente, in segnalazione o con il tuo marchio, e il cliente resta tuo.",
+      "title": "Mettiamo in ordine il lavoro delle aziende <b>con gestionali e AI su misura</b>",
+      "intro": "Sviluppiamo gestionali e app su misura che collegano i software già in uso e coordinano il lavoro tra reparti. Studio Galilei studia come lavorate, costruisce il sistema e lo segue anche dopo la consegna.",
       "method": "Per agenzie di marketing, web agency e consulenti.",
       "download": "Scarica la presentazione",
       "bookCall": "Prenota la prima ora di analisi",
       "exploreServices": "Scopri i servizi",
       "facts": [
         {
-          "value": "2 modi",
-          "label": "in segnalazione o con il tuo marchio"
+          "value": "Prima ora",
+          "label": "di analisi offerta da noi"
         },
         {
-          "value": "Tuo",
-          "label": "il cliente, con un accordo scritto"
+          "value": "Il codice",
+          "label": "resta all'azienda"
         },
         {
           "value": "da 5.000 €",
           "label": "un progetto su misura"
         }
       ],
-      "partnerCta": "Diventa partner",
-      "companyCta": "Sei un'azienda?",
-      "tag": "Per agenzie e consulenti"
+      "partnerCta": "Sei un'agenzia?",
+      "companyCta": "Prenota la prima ora di analisi",
+      "tag": "Software house a Treviso",
+      "note": "La prima ora la offriamo noi, senza impegno."
     },
     "clients": {
       "label": "Aziende che hanno lavorato con Studio Galilei",
       "title": "Alcune aziende con cui abbiamo lavorato",
-      "heading": "<b>Aziende</b> con cui abbiamo lavorato"
+      "heading": "<b>Aziende</b> che hanno lavorato con noi"
     },
     "services": {
       "kicker": "Cosa puoi offrire",
-      "title": "<b>Cosa costruiamo</b> per i tuoi clienti",
+      "title": "<b>Cosa costruiamo</b>, in un sistema solo",
       "software": {
-        "name": "Gestionali e software su misura",
-        "short": "Gestionali, workspace e portali che preparano il lavoro e lo tengono in un posto solo, e il codice resta tuo."
+        "name": "Gestionali su misura",
+        "short": "Il programma in cui l'azienda tiene richieste, preventivi, ordini e clienti, collegato a quelli che usa già."
       },
       "automation": {
         "name": "Automazioni",
-        "short": "Il lavoro ripetitivo lo fa il sistema: dati, solleciti, report e passaggi tra programmi."
+        "short": "I passaggi che oggi qualcuno fa a mano, come ricopiare un ordine o mandare un sollecito, partono da soli."
       },
       "agents": {
         "name": "Agenti AI",
-        "short": "Leggono richieste e documenti, preparano risposte e azioni. Una persona resta al controllo."
+        "short": "Leggono le mail e i documenti che arrivano e preparano la risposta o la pratica, e prima che parta la controlla una persona."
       },
       "marketing": {
         "name": "Marketing",
@@ -227,9 +228,9 @@
       "readCase": "Leggi il caso",
       "all": "Tutti i casi studio",
       "text": "Per due tour operator, BeaVita Tours in Italia e FunDallas Tours in Texas, abbiamo costruito l'app che tiene insieme prenotazioni, partenze, autisti, guide e messaggi ai clienti.",
-      "heading": "<b>Progetti su misura</b>, in uso ogni giorno",
+      "heading": "<b>Un caso vero</b>, in uso ogni giorno",
       "tag": "Caso studio",
-      "short": "Tutta la giornata di un tour operator in un'unica app"
+      "short": "Tutta la giornata di un tour operator in un'app sola"
     },
     "googleAds": {
       "kicker": "Tecnologia & trasparenza",
@@ -271,19 +272,19 @@
     },
     "how": {
       "kicker": "Come funziona",
-      "title": "<b>Tu porti il cliente</b>, noi costruiamo",
+      "title": "Dalla prima chiamata al gestionale in uso, <b>in tre passaggi</b>",
       "steps": [
         {
-          "title": "Ci porti il cliente",
-          "text": "Un cliente ti chiede un gestionale, un'automazione o qualcosa con l'AI. A te basta riconoscere il bisogno."
+          "title": "Raccontaci come lavorate",
+          "text": "Nella prima ora guardiamo insieme richieste, ordini, documenti e i programmi che usate già. Basta una videochiamata con le persone giuste."
         },
         {
-          "title": "Prima ora di analisi e preventivo",
-          "text": "Studiamo come lavora l'azienda, anche insieme a te, e prepariamo un preventivo scritto prima di qualsiasi impegno."
+          "title": "Ricevi l'analisi e il preventivo",
+          "text": "Ti mandiamo l'analisi completa: dove si ricopiano i dati, dove si ferma il lavoro e cosa conviene fare prima, con un preventivo scritto prima di qualsiasi impegno."
         },
         {
-          "title": "Costruiamo noi, il cliente resta tuo",
-          "text": "Seguiamo il progetto fino alla consegna, e nella tua area riservata vedi sempre a che punto è."
+          "title": "Parti con il sistema in uso",
+          "text": "Rimettiamo in ordine i passaggi, costruiamo il gestionale e lo colleghiamo ai programmi che avete. Lo seguiamo anche dopo la consegna."
         }
       ],
       "modes": [
@@ -306,14 +307,40 @@
         ],
         "cta": "Diventa partner"
       },
-      "modesTitle": "<b>Due modi</b> di lavorare insieme"
+      "modesTitle": "<b>Due modi</b> di lavorare insieme",
+      "intro": "Niente moduli da compilare e niente programmi presi a scatola chiusa. Si parte da come lavorate oggi, e il resto lo seguiamo noi.",
+      "audiencesTitle": "<b>Pensato per le aziende</b>, aperto alle agenzie",
+      "audiences": [
+        {
+          "tag": "Per le aziende",
+          "title": "Più ordine in azienda e più tempo per te",
+          "text": "Richieste, preventivi, ordini e promemoria passano da un sistema solo, e il lavoro che si ripete lo prepara il sistema.",
+          "checks": [
+            "Un'analisi di come lavorate oggi, con la prima ora offerta da noi",
+            "Un gestionale collegato ai programmi che usate già",
+            "L'AI nei punti in cui il lavoro si ripete, con una persona che approva"
+          ],
+          "cta": "Prenota la prima ora di analisi"
+        },
+        {
+          "tag": "Per agenzie e consulenti",
+          "title": "Porta software e AI ai tuoi clienti",
+          "text": "I tuoi clienti ti chiedono un gestionale o l'AI e tu non hai un reparto di sviluppo. Lo costruiamo noi, in segnalazione o con il tuo marchio.",
+          "checks": [
+            "Il cliente resta tuo, con un accordo scritto",
+            "Una parte del venduto, oppure il tuo margine se rivendi",
+            "Un'area riservata per seguire i progetti dei tuoi clienti"
+          ],
+          "cta": "Diventa partner"
+        }
+      ]
     },
     "products": {
       "kicker": "I nostri prodotti",
-      "title": "<b>I nostri prodotti</b>, pronti per un settore",
-      "intro": "Dai progetti su misura nascono prodotti che servono a un settore intero. Il primo è per i tour operator, e altri arriveranno.",
+      "title": "<b>Touris</b>, il nostro primo prodotto",
+      "intro": "Quando lo stesso problema torna in più aziende dello stesso settore, ne facciamo un prodotto. Il primo è Touris, nato lavorando con due tour operator.",
       "name": "Touris by Studio Galilei",
-      "desc": "Il gestionale per i tour operator: prenotazioni dal booking, partenze, autisti, guide, liste passeggeri e promemoria WhatsApp in un'app sola.",
+      "desc": "Prenotazioni dal booking, partenze, autisti, guide, liste passeggeri e promemoria WhatsApp, tutto in un'app sola.",
       "link": "Scopri Touris",
       "alt": "Le funzioni di Touris intorno a una prenotazione",
       "tag": "Tour operator"

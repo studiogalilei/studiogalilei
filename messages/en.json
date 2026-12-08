@@ -99,49 +99,50 @@
   },
   "Home": {
     "hero": {
-      "title": "Your clients are asking for software and AI? <b>We build it for you.</b>",
-      "intro": "We build custom management software and apps that connect the software you already use and coordinate work across departments. You bring the client, by referral or under your brand, and the client stays yours.",
+      "title": "We bring order to how companies work <b>with custom management software and AI</b>",
+      "intro": "We build custom management software and apps that connect the tools you already use and coordinate the work between departments. Studio Galilei studies how you work, builds the system and keeps looking after it after delivery.",
       "method": "For marketing agencies, web agencies and consultants.",
       "download": "Download the presentation",
       "bookCall": "Book your first hour of analysis",
       "exploreServices": "Explore our services",
       "facts": [
         {
-          "value": "2 ways",
-          "label": "by referral or under your brand"
+          "value": "First hour",
+          "label": "of analysis on us"
         },
         {
-          "value": "Yours",
-          "label": "the client, under a written agreement"
+          "value": "The code",
+          "label": "belongs to the company"
         },
         {
           "value": "from €5,000",
-          "label": "a custom project"
+          "label": "for a custom project"
         }
       ],
-      "partnerCta": "Become a partner",
-      "companyCta": "Are you a company?",
-      "tag": "For agencies and consultants"
+      "partnerCta": "Are you an agency?",
+      "companyCta": "Book the first hour of analysis",
+      "tag": "Software house in Treviso, Italy",
+      "note": "The first hour is on us, with no commitment."
     },
     "clients": {
       "label": "Companies that have worked with Studio Galilei",
       "title": "Some of the companies we have worked with",
-      "heading": "<b>Companies</b> we have worked with"
+      "heading": "<b>Companies</b> that have worked with us"
     },
     "services": {
       "kicker": "What you can offer",
-      "title": "<b>What we build</b> for your clients",
+      "title": "<b>What we build</b>, in one system",
       "software": {
         "name": "Custom management software",
-        "short": "Management systems, workspaces and portals that prepare the work and keep it in one place, and the code is yours."
+        "short": "The software where the company keeps requests, quotes, orders and clients, connected to the tools it already uses."
       },
       "automation": {
         "name": "Automation",
-        "short": "The system does the repetitive work: data, reminders, reports and hand-offs between tools."
+        "short": "The steps someone does by hand today, like copying an order or sending a reminder, run on their own."
       },
       "agents": {
         "name": "AI agents",
-        "short": "They read requests and documents and prepare replies and actions. A person stays in control."
+        "short": "They read incoming emails and documents and prepare the reply or the paperwork, and a person checks it before it goes out."
       },
       "marketing": {
         "name": "Marketing",
@@ -227,9 +228,9 @@
       "readCase": "Read the case",
       "all": "All case studies",
       "text": "For two tour operators, BeaVita Tours in Italy and FunDallas Tours in Texas, we built the app that holds bookings, departures, drivers, guides and customer messages together.",
-      "heading": "<b>Custom projects</b>, in use every day",
+      "heading": "<b>A real case</b>, in use every day",
       "tag": "Case study",
-      "short": "A tour operator's whole day in a single app"
+      "short": "A tour operator's whole day in one app"
     },
     "googleAds": {
       "kicker": "Technology & transparency",
@@ -271,19 +272,19 @@
     },
     "how": {
       "kicker": "How it works",
-      "title": "<b>You bring the client</b>, we build",
+      "title": "From the first call to software in daily use, <b>in three steps</b>",
       "steps": [
         {
-          "title": "You bring us the client",
-          "text": "A client asks you for management software, an automation or something with AI. You only need to spot the need."
+          "title": "Tell us how you work",
+          "text": "In the first hour we look together at requests, orders, documents and the tools you already use. A video call with the right people is enough."
         },
         {
-          "title": "First hour of analysis and a quote",
-          "text": "We study how the company works, with you if you like, and write a quote before any commitment."
+          "title": "Get the analysis and the quote",
+          "text": "We send you the full analysis: where data gets copied by hand, where work gets stuck and what to do first, with a written quote before any commitment."
         },
         {
-          "title": "We build, the client stays yours",
-          "text": "We run the project through delivery, and your private area always shows where it stands."
+          "title": "Start with the system in use",
+          "text": "We put the steps back in order, build the software and connect it to the tools you have. We keep looking after it after delivery."
         }
       ],
       "modes": [
@@ -306,14 +307,40 @@
         ],
         "cta": "Become a partner"
       },
-      "modesTitle": "<b>Two ways</b> to work together"
+      "modesTitle": "<b>Two ways</b> to work together",
+      "intro": "No forms to fill in and no off-the-shelf software bought blind. We start from how you work today, and we take care of the rest.",
+      "audiencesTitle": "<b>Made for companies</b>, open to agencies",
+      "audiences": [
+        {
+          "tag": "For companies",
+          "title": "More order in the company and more time for you",
+          "text": "Requests, quotes, orders and reminders go through one system, and the repetitive work is prepared by the system.",
+          "checks": [
+            "An analysis of how you work today, with the first hour on us",
+            "Management software connected to the tools you already use",
+            "AI where the work repeats itself, with a person who approves"
+          ],
+          "cta": "Book the first hour of analysis"
+        },
+        {
+          "tag": "For agencies and consultants",
+          "title": "Bring software and AI to your clients",
+          "text": "Your clients ask you for management software or AI and you have no development team. We build it, as a referral or under your brand.",
+          "checks": [
+            "The client stays yours, with a written agreement",
+            "A share of what is sold, or your own margin if you resell",
+            "A private area to follow your clients' projects"
+          ],
+          "cta": "Become a partner"
+        }
+      ]
     },
     "products": {
       "kicker": "Our products",
-      "title": "<b>Our products</b>, ready for an industry",
-      "intro": "Custom projects grow into products that serve a whole industry. The first one is for tour operators, and more will follow.",
+      "title": "<b>Touris</b>, our first product",
+      "intro": "When the same problem comes back in several companies of the same sector, we turn it into a product. The first is Touris, born working with two tour operators.",
       "name": "Touris by Studio Galilei",
-      "desc": "Management software for tour operators: bookings from the booking platforms, departures, drivers, guides, passenger lists and WhatsApp reminders in one app.",
+      "desc": "Bookings from the booking engines, departures, drivers, guides, passenger lists and WhatsApp reminders, all in one app.",
       "link": "Discover Touris",
       "alt": "Touris features around a booking",
       "tag": "Tour operators"
