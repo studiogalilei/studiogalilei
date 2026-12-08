@@ -340,7 +340,9 @@
    nel sito»: il velo prende il blu del logo Software & AI (#061773) con il suo riflesso chiaro in alto a destra. */
 @utility bg-field-navy {
   background-color: var(--color-sg-deep);
-  background-image: radial-gradient(ellipse at 70% 15%, #2f3e8b80, transparent 55%), linear-gradient(#061773e6, #061773e6), url("/images/venezia-notte.jpg");
+  background-image:
+    radial-gradient(ellipse at 70% 15%, #2f3e8b80, transparent 55%),
+    linear-gradient(#061773e6, #061773e6), url("/images/venezia-notte.jpg");
   background-position: 50%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -508,5 +510,47 @@ h3 {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* The rays on the home page (components/home/burst.tsx): each ray breathes from its root,
+   a few white dots run out along them. */
+.burst-ray {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: burst-breathe 6s ease-in-out infinite alternate;
+}
+.burst-packet {
+  animation: burst-run 5s linear infinite;
+}
+@keyframes burst-breathe {
+  from {
+    transform: scaleX(0.82);
+  }
+  to {
+    transform: scaleX(1.06);
+  }
+}
+@keyframes burst-run {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(var(--burst-l));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst-ray,
+  .burst-packet {
+    animation: none;
+  }
+  .burst-packet {
+    display: none;
   }
 }

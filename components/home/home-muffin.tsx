@@ -16,6 +16,7 @@ import { Container } from "@/components/ui/container";
 import { Mark } from "@/components/platform/mark";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { Burst } from "./burst";
 import { Block, card, Heading } from "./home-cards";
 import { ScrollToBooking } from "./scroll-to-booking";
 
@@ -258,16 +259,20 @@ export function ProofBlock() {
   return (
     <section className="pt-6">
       <Container>
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {stats.map((s) => (
-            <li key={s.label} className={cn(card, "px-6 py-5 text-center md:py-7")}>
-              <p className="text-[2rem] leading-1.1 font-semibold tracking-tight text-sg md:text-[2.4rem]">
-                {s.value}
-              </p>
-              <p className="mt-2 text-14 text-ink/60">{s.label}</p>
-            </li>
-          ))}
-        </ul>
+        {/* the numbers over the rays, as on stripe.com */}
+        <div className={cn(card, "overflow-hidden")}>
+          <ul className="grid divide-line max-sm:divide-y sm:grid-cols-3 sm:divide-x">
+            {stats.map((s) => (
+              <li key={s.label} className="px-6 py-6 text-center md:py-8">
+                <p className="text-[2rem] leading-1.1 font-semibold tracking-tight text-sg md:text-[2.4rem]">
+                  {s.value}
+                </p>
+                <p className="mt-2 text-14 text-ink/60">{s.label}</p>
+              </li>
+            ))}
+          </ul>
+          <Burst className="h-[220px] border-t border-line md:h-[360px]" />
+        </div>
         <p className="mt-14 text-center text-14 text-ink/55">{t("logos")}</p>
         <div className="group mt-6 overflow-hidden [mask-image:linear-gradient(90deg,#0000,#000_8%,#000_92%,#0000)] motion-reduce:[mask-image:none]">
           <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-auto">
