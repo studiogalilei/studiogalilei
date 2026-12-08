@@ -9,6 +9,7 @@ export const SUBJECTS = {
   contatto: "Nuovo contatto dal sito Studio Galilei",
   candidatura: "Nuova candidatura Member Club",
   touris: "Nuovo lead Touris (tour operator)",
+  settore: "Nuovo contatto dal sito",
 } as const;
 
 export type FormType = keyof typeof SUBJECTS;
@@ -20,6 +21,8 @@ export type FormEmail = {
   rows: [label: string, value: string][];
   replyTo?: string;
   name: string;
+  /** Replaces the subject of the type, e.g. «Tour operator, nuovo contatto dal sito». */
+  title?: string;
 };
 
 const escapeHtml = (s: string) =>
@@ -39,8 +42,8 @@ export const isEmail = (value: unknown): value is string =>
   value.length <= 254 &&
   /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
 
-function compose({ type, rows, replyTo, name }: FormEmail) {
-  const subject = SUBJECTS[type] + (name ? ": " + name : "");
+function compose({ type, rows, replyTo, name, title }: FormEmail) {
+  const subject = (title || SUBJECTS[type]) + (name ? ": " + name : "");
   const html =
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#0a0a1a">' +
     '<h2 style="margin:0 0 16px;color:#061773;font-size:18px">' +
