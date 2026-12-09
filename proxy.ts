@@ -18,7 +18,7 @@ export default function proxy(request: NextRequest) {
   if (url.pathname === "/area-partner") {
     const saved = request.cookies.get(name)?.value;
     const locale = isLocale(lang) ? lang : isLocale(saved) ? saved : routing.defaultLocale;
-    const signIn = new URL("https://workspace.studiogalilei.com/sign-in");
+    const signIn = new URL("https://platform.studiogalilei.com/sign-in");
     signIn.searchParams.set("lang", locale);
     return NextResponse.redirect(signIn);
   }
