@@ -1,14 +1,16 @@
 import "server-only";
 
 // Website forms (contact, Member Club applications, Touris landing leads) are emailed through Resend.
-// The recipient is fixed here: callers of the API cannot choose who receives the email.
-const RECIPIENT = "dramane@studiogalilei.com";
+// The recipients are fixed here: callers of the API cannot choose who receives the email.
+// Dre fa il setter, Matteo le chiamate (14/12/2026): i lead arrivano a entrambi.
+const RECIPIENTS = ["dramane@studiogalilei.com", "matteo@studiogalilei.com"];
 const DEFAULT_SENDER = "Sito Studio Galilei <sito@members.studiogalilei.com>";
 
 export const SUBJECTS = {
   contatto: "Nuovo contatto dal sito Studio Galilei",
   candidatura: "Nuova candidatura Member Club",
   touris: "Nuovo lead Touris (tour operator)",
+  settore: "Nuovo contatto dal sito",
 } as const;
 
 export type FormType = keyof typeof SUBJECTS;
@@ -20,6 +22,8 @@ export type FormEmail = {
   rows: [label: string, value: string][];
   replyTo?: string;
   name: string;
+  /** Replaces the subject of the type, e.g. «Tour operator, nuovo contatto dal sito». */
+  title?: string;
 };
 
 const escapeHtml = (s: string) =>
@@ -39,8 +43,8 @@ export const isEmail = (value: unknown): value is string =>
   value.length <= 254 &&
   /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
 
-function compose({ type, rows, replyTo, name }: FormEmail) {
-  const subject = SUBJECTS[type] + (name ? ": " + name : "");
+function compose({ type, rows, replyTo, name, title }: FormEmail) {
+  const subject = (title || SUBJECTS[type]) + (name ? ": " + name : "");
   const html =
     '<div style="font-family:Arial,Helvetica,sans-serif;color:#0a0a1a">' +
     '<h2 style="margin:0 0 16px;color:#061773;font-size:18px">' +
@@ -80,7 +84,7 @@ export async function sendFormEmail(apiKey: string, email: FormEmail): Promise<b
       },
       body: JSON.stringify({
         from: process.env.RESEND_FROM || DEFAULT_SENDER,
-        to: [RECIPIENT],
+        to: RECIPIENTS,
         subject,
         html,
         text,
