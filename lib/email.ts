@@ -1,8 +1,9 @@
 import "server-only";
 
 // Website forms (contact, Member Club applications, Touris landing leads) are emailed through Resend.
-// The recipient is fixed here: callers of the API cannot choose who receives the email.
-const RECIPIENT = "dramane@studiogalilei.com";
+// The recipients are fixed here: callers of the API cannot choose who receives the email.
+// Dre fa il setter, Matteo le chiamate (14/12/2026): i lead arrivano a entrambi.
+const RECIPIENTS = ["dramane@studiogalilei.com", "matteo@studiogalilei.com"];
 const DEFAULT_SENDER = "Sito Studio Galilei <sito@members.studiogalilei.com>";
 
 export const SUBJECTS = {
@@ -83,7 +84,7 @@ export async function sendFormEmail(apiKey: string, email: FormEmail): Promise<b
       },
       body: JSON.stringify({
         from: process.env.RESEND_FROM || DEFAULT_SENDER,
-        to: [RECIPIENT],
+        to: RECIPIENTS,
         subject,
         html,
         text,
