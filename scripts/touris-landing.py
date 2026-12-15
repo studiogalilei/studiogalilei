@@ -37,7 +37,7 @@ if n != 1:
     sys.exit("FORM_ENDPOINT non trovato nel file: il modulo non saprebbe dove mandare il lead")
 
 # Dopo l'invio: il lead è già partito, la pagina dice che lo chiamiamo entro un paio d'ore e
-# mostra il calendario Cal.com per prenotare subito la call (un'ora), con WhatsApp sotto.
+# mostra il Calendly di Matteo per prenotare subito la call (mezz'ora), con WhatsApp sotto.
 # Se il lead non è partito si apre WhatsApp come senza calendario.
 PATCH = [
     # Dre, 4/12: nel modulo in alto niente sottotitolo, così da telefono si vede il logo del
@@ -45,30 +45,29 @@ PATCH = [
     (r"(<div class=\"fcard hcta\">\s*<h2>[^<]*</h2>)<p class=\"fsub\">[^<]*</p>",
      r"\1"),
     (r"const CALENDAR_URL\s*=\s*'[^']*';",
-     "const CALENDAR_URL = 'https://cal.com/studiogalilei/chiamata-conoscitiva';"),
+     "const CALENDAR_URL = 'https://calendly.com/matteo-studiogalilei/30min';"),
     (re.escape("<p>Scegli giorno e ora della call gratuita: dura un'ora.</p></div><div class=\"cal\"><iframe title=\"Calendario per prenotare la call\" loading=\"lazy\"></iframe></div>`;"),
-     "<p>Ti chiamiamo entro un paio d'ore, negli orari d'ufficio. Se preferisci, scegli subito tu giorno e ora della call gratuita (dura un'ora).</p></div><div class=\"cal\"></div><a class=\"btn wa block\" target=\"_blank\" rel=\"noopener\" style=\"margin-top:14px\">Preferisci scriverci? WhatsApp</a>`;"),
+     "<p>Ti chiamiamo entro un paio d'ore, negli orari d'ufficio. Se preferisci, scegli subito tu giorno e ora della call gratuita (dura mezz'ora).</p></div><div class=\"cal\"></div><a class=\"btn wa block\" target=\"_blank\" rel=\"noopener\" style=\"margin-top:14px\">Preferisci scriverci? WhatsApp</a>`;"),
     (re.escape("textContent=`Grazie ${d.nome.split(' ')[0]}, ultimo passo`;"),
      "textContent=`Fatto, ${d.nome.split(' ')[0]}!`; form.querySelector('a.wa').href=wa;"),
     (re.escape("form.querySelector('iframe').src=u.toString(); track('calendar_view');"),
      "sgCalendario(form.querySelector('.cal'), d); track('calendar_view');"),
     (re.escape("form.scrollIntoView({behavior:'smooth',block:'start'}); return;"),
      "form.scrollIntoView({behavior:'smooth',block:'start'}); if(!FORM_ENDPOINT || !sent) window.open(wa,'_blank','noopener'); return;"),
-    # il calendario ufficiale di Cal.com (si adatta in altezza) e la prenotazione fatta va a GTM,
+    # il Calendly di Matteo e la prenotazione fatta va a GTM,
     # a Meta (Schedule) e al foglio dei lead come «call_prenotata», con l'ora della call (call_il)
     (re.escape("</body>"), """<script>
 function sgCalendario(el, lead){
- (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
- Cal("init", "touris", {origin: "https://app.cal.com"});
- Cal.ns.touris("inline", {elementOrSelector: el, calLink: "studiogalilei/chiamata-conoscitiva", config: {name: lead.nome, email: lead.email, layout: "month_view", theme: "light"}});
- Cal.ns.touris("ui", {hideEventTypeDetails: true, layout: "month_view", theme: "light"});
- Cal.ns.touris("on", {action: "bookingSuccessful", callback: function(e){
-  var x = (e && e.detail && e.detail.data) || {};
-  var il = x.startTime || x.date || (x.booking && x.booking.startTime) || "";
+ // Dre, 15/12: le call delle ads vanno sul Calendly di Matteo (30 minuti)
+ var url = CALENDAR_URL;
+ function go(){ Calendly.initInlineWidget({url: url + "?hide_gdpr_banner=1&hide_event_type_details=1", parentElement: el, prefill: {name: lead.nome, email: lead.email}}); }
+ if (window.Calendly) go(); else { var s = document.createElement("script"); s.src = "https://assets.calendly.com/assets/external/widget.js"; s.async = true; s.onload = go; document.head.appendChild(s); }
+ window.addEventListener("message", function(e){
+  if (e.origin !== "https://calendly.com" || !e.data || e.data.event !== "calendly.event_scheduled") return;
   try{ (window.dataLayer = window.dataLayer || []).push({event: "call_booked"}); }catch(e){}
   try{ if(window.fbq) fbq("track", "Schedule"); }catch(e){}
-  try{ fetch(FORM_ENDPOINT, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify({...lead, stato: "call_prenotata", call_il: il, inviato: new Date().toISOString()})}); }catch(e){}
- }});
+  try{ fetch(FORM_ENDPOINT, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"}, body: JSON.stringify({...lead, stato: "call_prenotata", call_il: "", inviato: new Date().toISOString()})}); }catch(e){}
+ });
 }
 </script>
 </body>"""),
