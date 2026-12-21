@@ -1,0 +1,9 @@
+# Studio Galilei: il sito e' aperto a motori di ricerca e assistenti AI.
+User-agent: *
+Allow: /
+Disallow: /desk
+Disallow: /clara/
+Disallow: /api/
+Disallow: /sito-pagine/
+
+Sitemap: https://www.studiogalilei.com/sitemap.xml

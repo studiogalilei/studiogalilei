@@ -5,6 +5,8 @@ import { isEmail, LIMITS, sendFormEmail } from "@/lib/email";
 // e.g. «Tour operator»). The page can be served from another address (it is a single HTML file),
 // so the route answers CORS. Flat JSON: { settore, pagina, nome, azienda, email, telefono, ...answers }.
 // The email to the team carries the sector in the subject, so a lead never arrives without context.
+// Since 21/12/2026 (Dre: «che i lead arrivino in modo clean») the lead is also a row of the Google Sheet of the
+// leads, the one the Desk «Lead» zone reads, through the same Apps Script as the Touris landing (TOURIS_SHEET_URL).
 
 // The sectors that have a landing page: anything else is refused, so the subject can't be made up.
 const SECTORS = [
@@ -22,6 +24,9 @@ const SECTORS = [
   "Cantine",
 ] as const;
 
+// The size question of each landing page, written in the sheet next to the sector.
+const SIZE = ["tecnici", "mezzi", "cantieri", "commesse", "macchine", "impianti", "pose", "parco", "bottiglie", "clienti", "tipo"];
+
 const lead = z.record(z.string(), z.unknown());
 
 // Order of the rows in the email; anything else the page sends follows.
@@ -33,6 +38,38 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Max-Age": "86400",
 };
+
+/** Appends the lead to the sheet of the leads; false (and logged) if the sheet is not set up or refuses it. */
+async function toSheet(fields: Record<string, string>): Promise<boolean> {
+  const url = process.env.TOURIS_SHEET_URL;
+  if (!url) {
+    console.error("TOURIS_SHEET_URL non impostata");
+    return false;
+  }
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(fields),
+      signal: AbortSignal.timeout(15000),
+    });
+    const ok = res.ok && ((await res.json()) as { ok?: boolean }).ok === true;
+    if (!ok) console.error("Il foglio dei lead ha rifiutato la riga", res.status);
+    return ok;
+  } catch (error) {
+    console.error("Foglio dei lead non raggiungibile", error);
+    return false;
+  }
+}
+
+/** The page the lead comes from, without the query (the ad parameters go in their own columns). */
+function pageOf(request: Request): string {
+  try {
+    const ref = new URL(request.headers.get("referer") ?? "");
+    if (/(^|\.)studiogalilei\.com$/.test(ref.hostname)) return ref.origin + ref.pathname;
+  } catch {}
+  return "https://www.studiogalilei.com/";
+}
 
 const answer = (body: Record<string, unknown>, status = 200) =>
   Response.json(body, { status, headers: CORS });
@@ -78,19 +115,45 @@ export async function POST(request: Request) {
 
   const name = [fields.nome, fields.azienda].map(clean).filter(Boolean).join(", ").slice(0, 140);
 
+  // the row of the sheet: the same names as the Touris landing; the sector goes in front of the problem
+  const row: Record<string, string> = {
+    nome: clean(fields.nome),
+    azienda: clean(fields.azienda),
+    email: clean(fields.email),
+    telefono: clean(fields.telefono),
+    partenze: clean(fields.partenze),
+    // sector, the size question of each landing (tecnici, mezzi, cantieri...) and what makes them lose time
+    problema: [
+      sector,
+      ...SIZE.filter((k) => clean(fields[k])).map((k) => k + ": " + clean(fields[k])),
+      clean(fields.problema),
+    ]
+      .filter(Boolean)
+      .join(". ")
+      .slice(0, LIMITS.value),
+    modulo: "settore",
+    pagina: pageOf(request),
+    inviato: new Date().toISOString(),
+  };
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"])
+    if (clean(fields[k])) row[k] = clean(fields[k]).slice(0, LIMITS.value);
+
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("RESEND_API_KEY non impostata");
-    return answer({ ok: false }, 500);
-  }
-  const sent = await sendFormEmail(apiKey, {
-    type: "settore",
-    title: sector + ", nuovo contatto dal sito",
-    rows,
-    replyTo: isEmail(fields.email) ? fields.email : undefined,
-    name,
-  });
-  return answer({ ok: sent }, sent ? 200 : 502);
+  if (!apiKey) console.error("RESEND_API_KEY non impostata");
+  const [sent, saved] = await Promise.all([
+    apiKey
+      ? sendFormEmail(apiKey, {
+          type: "settore",
+          title: sector + ", nuovo contatto dal sito",
+          rows,
+          replyTo: isEmail(fields.email) ? fields.email : undefined,
+          name,
+        })
+      : false,
+    toSheet(row),
+  ]);
+  const ok = sent || saved;
+  return answer({ ok, mailed: sent, saved }, ok ? 200 : 502);
 }
 
 export function OPTIONS() {

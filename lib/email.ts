@@ -11,6 +11,7 @@ export const SUBJECTS = {
   candidatura: "Nuova candidatura Member Club",
   touris: "Nuovo lead Touris (tour operator)",
   settore: "Nuovo contatto dal sito",
+  partner: "Nuova agenzia partner dal sito",
 } as const;
 
 export type FormType = keyof typeof SUBJECTS;
