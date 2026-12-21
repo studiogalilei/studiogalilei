@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isEmail, LIMITS, sendFormEmail } from "@/lib/email";
+import { phone } from "@/lib/telefono";
 
 // POST /api/lead-settore: the form of the sector landing pages of the new site (one page per sector,
 // e.g. «Tour operator»). The page can be served from another address (it is a single HTML file),
@@ -120,7 +121,7 @@ export async function POST(request: Request) {
     nome: clean(fields.nome),
     azienda: clean(fields.azienda),
     email: clean(fields.email),
-    telefono: clean(fields.telefono),
+    telefono: phone(fields.telefono),
     partenze: clean(fields.partenze),
     // sector, the size question of each landing (tecnici, mezzi, cantieri...) and what makes them lose time
     problema: [
