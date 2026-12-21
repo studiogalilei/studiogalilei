@@ -40,7 +40,8 @@ PUBLIC = os.path.join(RADICE, "public")
 ASSET = os.path.join(PUBLIC, "sito", "a")
 PAGINE_DIR = os.path.join(PUBLIC, "sito-pagine")
 EXT = {"image/png": "png", "image/webp": "webp", "image/jpeg": "jpg", "image/svg+xml": "svg",
-       "font/woff2": "woff2", "font/woff": "woff", "application/pdf": "pdf", "text/css": "css"}
+       "font/woff2": "woff2", "font/woff": "woff", "application/pdf": "pdf", "text/css": "css",
+       "text/javascript": "js"}
 
 # descrizioni per le pagine che non ce l'hanno nel file
 DESCRIZIONI = {
@@ -150,6 +151,8 @@ def main(sorgente):
         else:
             I[k] = ("css", salva(v.encode("utf-8"), "text/css"))
     pdf = I.get("guida-platform.pdf", ("", ""))[1]
+    # la finestra «Prenota» (scelta, dati, calendario) su ogni pagina: il file sta in scripts/prenota.js
+    prenota = salva(open(os.path.join(RADICE, "scripts", "prenota.js"), "rb").read(), "text/javascript")
 
     mappa = {k: indirizzo(k) for k in P}
     mappa_js = json.dumps(mappa, separators=(",", ":"))
@@ -259,6 +262,9 @@ def main(sorgente):
             '<meta name="robots" content="index, follow, max-image-preview:large">',
         ] + ['<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
              for x in schede])
+        sm = re.search(r'"settore": "([^"]+)"', p)
+        pagina = {"en": en, **({"settore": sm.group(1)} if sm else {})}
+        seo += '\n<script>window.SG_PAGE=%s</script><script src="%s" defer></script>' % (json.dumps(pagina, ensure_ascii=False), prenota)
         p = p.replace("<head>", "<head>" + testa, 1)
         p = p.replace("</head>", seo + "\n</head>", 1)
         with open(os.path.join(PAGINE_DIR, k), "w", encoding="utf-8") as f:

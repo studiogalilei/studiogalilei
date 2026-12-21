@@ -23,10 +23,12 @@ const SECTORS = [
   "Trasporti e logistica",
   "Meccanica contoterzi",
   "Cantine",
+  // the «Prenota» window of the other pages (home, guides, partner): no sector of its own
+  "Sito",
 ] as const;
 
 // The size question of each landing page, written in the sheet next to the sector.
-const SIZE = ["tecnici", "mezzi", "cantieri", "commesse", "macchine", "impianti", "pose", "parco", "bottiglie", "clienti", "tipo"];
+const SIZE = ["tecnici", "mezzi", "cantieri", "commesse", "macchine", "impianti", "pose", "parco", "bottiglie", "clienti", "tipo", "persone"];
 
 const lead = z.record(z.string(), z.unknown());
 
@@ -145,7 +147,7 @@ export async function POST(request: Request) {
     apiKey
       ? sendFormEmail(apiKey, {
           type: "settore",
-          title: sector + ", nuovo contatto dal sito",
+          title: sector === "Sito" ? "Nuovo contatto dal sito" : sector + ", nuovo contatto dal sito",
           rows,
           replyTo: isEmail(fields.email) ? fields.email : undefined,
           name,
