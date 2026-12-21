@@ -215,6 +215,22 @@ def main(sorgente):
             p, n = re.subn(r"msg\.textContent = ok \? '(?:[^'\\]|\\.)*' : ('(?:[^'\\]|\\.)*');",
                            lambda x: INVIA_PARTNER % (x.group(1), json.dumps(T)), p)
             assert n == 1, ("modulo partner non riconosciuto", k)
+        # la lingua nel menu laterale, in fondo all'elenco delle voci (Dre, 21/12: «lascialo nel coso laterale, insieme all'elenco»)
+        it_k, en_k = (gemella, k) if en else (k, gemella)
+        lingua = ('<div class="nv-lingua"><span>%s</span><span class="nv-lsw">'
+                  '<a href="%s" data-lang="it" hreflang="it" lang="it"%s>Italiano</a>'
+                  '<a href="%s" data-lang="en" hreflang="en" lang="en"%s>English</a></span></div>') % (
+            "Language" if en else "Lingua", it_k, "" if en else ' aria-current="true"', en_k, ' aria-current="true"' if en else "")
+        i = p.find('id="nvpanel"')
+        j = p.find('<div class="nv-cta">', i)
+        assert i > 0 and j > 0, ("menu laterale non trovato", k)
+        p = p[:j] + lingua + p[j:]
+        p = p.replace("</head>", "<style>.nv-lingua{display:flex;align-items:center;justify-content:space-between;min-height:56px;"
+                      "border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}"
+                      ".nv-lsw{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:#F1F3FA}"
+                      ".nv-lsw a{padding:7px 13px;border-radius:99px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}"
+                      ".nv-lsw a[aria-current]{background:#fff;color:#0521AC;box-shadow:0 1px 4px rgba(10,10,26,.12);pointer-events:none}"
+                      ".nv-lsw a:hover{color:#0521AC}</style>\n</head>", 1)
         # link interni con l'indirizzo vero (li leggono anche i motori di ricerca)
         p = re.sub(r'href="([a-z0-9-]+\.html)(#[^"]*)?"',
                    lambda x: 'href="%s%s"' % (mappa[x.group(1)], x.group(2) or "") if x.group(1) in mappa else x.group(0), p)

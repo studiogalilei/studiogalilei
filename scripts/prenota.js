@@ -20,7 +20,9 @@
     check: 'Check the fields in red.',
     thanks: 'Thank you', pick: ', pick the time that suits you.',
     done: 'Done, the meeting is booked. You will get an email confirmation with the call link.',
-    open: 'Calendar not loading? Open it here', close: 'Close'
+    open: 'Calendar not loading? Open it here', close: 'Close',
+    atitle: 'Get a free analysis and a tailor-made project',
+    asub: "Tell us who you are in two steps. We look at how your company works and propose a project built around it."
   } : {
     title: 'Prenota la tua ora di analisi gratuita',
     sub: 'Online, con il nostro team. Guardiamo come lavori oggi e dove si recupera tempo.',
@@ -32,7 +34,9 @@
     check: 'Controlla i campi in rosso.',
     thanks: 'Grazie', pick: ", scegli l'orario che ti va meglio.",
     done: "Fatto, l'appuntamento è fissato. Ti arriva la conferma per mail con il link della call.",
-    open: 'Il calendario non si apre? Aprilo qui', close: 'Chiudi'
+    open: 'Il calendario non si apre? Aprilo qui', close: 'Chiudi',
+    atitle: "Ricevi un'analisi gratuita e un progetto su misura",
+    asub: 'Raccontaci chi sei in due passaggi. Guardiamo come lavora la tua azienda e ti proponiamo un progetto costruito su di lei.'
   };
 
   var css = '.sgp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,12,30,.48);opacity:0;transition:opacity .2s ease;font-family:inherit}' +
@@ -69,12 +73,17 @@
     '.sgp-msg{color:#B4302A;font-weight:600}' +
     '.sgp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
     '.sgp iframe{display:block;width:100%;height:660px;border:0;border-radius:14px;margin-top:4px}' +
+    '.sgp-box.vd{max-width:920px;padding:48px 14px 14px}' +
+    '.sgp-vd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}' +
+    '.sgp .sgp-vd iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;min-height:0}' +
     '.sgp-op{display:block;text-align:center;font-size:13px;color:#55597A;margin-top:10px}' +
     '@media (max-width:600px){.sgp{padding:0;align-items:flex-end}.sgp-box,.sgp-box.cal{max-width:none;max-height:94vh;border-radius:22px 22px 0 0;padding:26px 20px 22px;transform:translateY(40px)}' +
     '.sgp h2{font-size:21px}.sgp iframe{height:calc(94vh - 150px);min-height:520px}}' +
+    '@media (max-width:600px){.sgp-box.vd{padding:60px 12px 18px;max-height:none}}' +
     '@media (prefers-reduced-motion:reduce){.sgp,.sgp-box,.sgp-bar i:after{transition:none}.sgp-bar i.o:before{animation:none}}';
 
-  var el, box, prima, scelta = '', dati = {};
+  var el, box, prima, scelta = '', dati = {}, modo = '';
+  function titolo() { return modo === 'altro' ? T.atitle : T.title }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';' }) }
 
   function monta() {
@@ -104,12 +113,12 @@
     var da = ora; ora = n;
     setTimeout(function () { var b = box.querySelectorAll('.sgp-bar i'); for (var k = 0; k < b.length; k++) b[k].className = k < n - 1 ? 'p' : k === n - 1 ? 'p o' : '' }, 30);
     return '<div class="sgp-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="' + n + '">' +
-      [0, 1, 2].map(function (k) { return '<i class="' + (k < da ? 'p' : '') + '"></i>' }).join('') + '</div><h2>' + T.title + '</h2>';
+      [0, 1, 2].map(function (k) { return '<i class="' + (k < da ? 'p' : '') + '"></i>' }).join('') + '</div><h2>' + titolo() + '</h2>';
   }
 
   function passo1() {
-    box.classList.remove('cal');
-    box.querySelector('.sgp-in').innerHTML = testa(1) + '<p class="sgp-sub">' + T.sub + '</p><h3>' + T.q + '</h3><div class="sgp-ch">' +
+    box.classList.remove('cal', 'vd');
+    box.querySelector('.sgp-in').innerHTML = testa(1) + '<p class="sgp-sub">' + (modo === 'altro' ? T.asub : T.sub) + '</p><h3>' + T.q + '</h3><div class="sgp-ch">' +
       T.size.map(function (s) { return '<button type="button" aria-pressed="' + (s === scelta) + '">' + s + '</button>' }).join('') + '</div>';
     box.querySelectorAll('.sgp-ch button').forEach(function (b) {
       b.addEventListener('click', function () { scelta = b.textContent; passo2() });
@@ -141,7 +150,7 @@
         dati[i.name] = v;
       });
       if (bad) { msg.textContent = T.check; bad.focus(); return }
-      var d = { settore: PG.settore || 'Sito', pagina: document.title, lingua: EN ? 'en' : 'it', persone: scelta, modulo: 'finestra',
+      var d = { settore: PG.settore || 'Sito', pagina: document.title, lingua: EN ? 'en' : 'it', persone: scelta, modulo: 'finestra', problema: modo === 'altro' ? 'Settore non in elenco (Altro)' : '',
         nome: dati.nome, azienda: dati.azienda, telefono: dati.telefono, email: dati.email, website: f.website.value };
       try { var q = new URLSearchParams(location.search); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k) }) } catch (_) {}
       btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
@@ -160,7 +169,7 @@
     var nome = (dati.nome || '').split(' ')[0];
     var src = (window.SG_CAL || CAL) + '?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=0521ac&embed_type=Inline&embed_domain=' +
       location.hostname + '&name=' + encodeURIComponent(dati.nome || '') + '&email=' + encodeURIComponent(dati.email || '');
-    box.querySelector('.sgp-in').innerHTML = testa(3).replace('<h2>' + T.title + '</h2>', '<h2 id="sgp-t">' + T.thanks + (nome ? ' ' + esc(nome) : '') + T.pick + '</h2>') +
+    box.querySelector('.sgp-in').innerHTML = testa(3).replace('<h2>' + titolo() + '</h2>', '<h2 id="sgp-t">' + T.thanks + (nome ? ' ' + esc(nome) : '') + T.pick + '</h2>') +
       '<iframe title="Calendly" src="' + esc(src) + '"></iframe><a class="sgp-op" href="' + esc(src) + '" target="_blank" rel="noopener">' + T.open + '</a>';
     box.scrollTop = 0;
   }
@@ -171,7 +180,8 @@
     try { window.dataLayer && window.dataLayer.push({ event: 'call_prenotata', settore: PG.settore || 'Sito' }) } catch (_) {}
   });
 
-  function apri() {
+  function apri(m) {
+    modo = m === 'altro' ? 'altro' : '';
     monta();
     prima = document.activeElement;
     document.documentElement.style.overflow = 'hidden';
@@ -181,15 +191,36 @@
   function chiudi() {
     el.classList.remove('on');
     document.documentElement.style.overflow = '';
-    setTimeout(function () { if (!el.classList.contains('on')) box.querySelector('.sgp-in').innerHTML = '' }, 250);
+    setTimeout(function () { if (!el.classList.contains('on')) { box.querySelector('.sgp-in').innerHTML = ''; box.classList.remove('vd') } }, 250);
     if (prima && prima.focus) prima.focus();
   }
   window.sgPrenota = apri;
+
+  // il video di un cliente sopra la pagina (link piccolo sotto i loghi)
+  function video(id) {
+    monta();
+    prima = document.activeElement;
+    document.documentElement.style.overflow = 'hidden';
+    box.classList.add('cal', 'vd');
+    box.querySelector('.sgp-in').innerHTML = '<div class="sgp-vd"><iframe title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1"></iframe></div>';
+    requestAnimationFrame(function () { el.classList.add('on') });
+  }
 
   // i bottoni: tutto quello che porta al modulo o al calendario apre la finestra (prima degli altri gestori)
   window.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '';
+    if (a.dataset.sgvideo) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); e.stopPropagation(); video(a.dataset.sgvideo); return;
+    }
+    if (a.dataset.sgp) { // «Altro» nel menu dei settori della home
+      e.preventDefault(); e.stopPropagation();
+      var sb = document.getElementById('sbtn'), sl = document.getElementById('slist');
+      if (sb && sl && !sl.hidden) sb.click();
+      apri(a.dataset.sgp); return;
+    }
     if (/#contatti$/.test(h) || (/calendly\.com\//.test(h) && !/calendly\.com\/legal/.test(h) && !a.classList.contains('sgp-op') && !a.closest('.lp-fcard'))) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault(); e.stopPropagation(); apri();
