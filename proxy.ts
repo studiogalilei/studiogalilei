@@ -22,6 +22,10 @@ export default function proxy(request: NextRequest) {
     signIn.searchParams.set("lang", locale);
     return NextResponse.redirect(signIn);
   }
+  // La home è il sito nuovo (Dre 21/12/2026): un file unico in public/sito.html, italiano e inglese al suo interno.
+  if (url.pathname === "/" && !lang) {
+    return NextResponse.rewrite(new URL("/sito.html", request.url));
+  }
   // ?lang=it|en forces the language: remember it and drop it from the address.
   if (isLocale(lang)) {
     url.searchParams.delete("lang");
