@@ -1161,12 +1161,33 @@ section.sgplat-sec{padding-top:0!important;padding-bottom:clamp(40px,5vw,72px)!i
 @media (max-width:900px){.lp-cal{height:1050px}}
 @media (max-width:900px){.lp-proc{grid-template-columns:1fr 1fr}.lp-pf{grid-template-columns:1fr;gap:28px}}
 @media (max-width:560px){.lp-proc{grid-template-columns:1fr}.lp-perc{padding:20px}.lp-passo .l{font-size:11.5px}.lp-perc .nm{font-size:16px}.lp-tel{width:282px}.lp-filo span{font-size:13px;padding:7px 11px}.lp-filo i{display:none}}
+
+/* telefono: il percorso come una linea verticale, niente schede (Dre 21/12) */
+@media (max-width:700px){
+html body .lp-proc{display:block!important;position:relative;margin:6px 0 0;padding-left:46px}
+html body .lp-proc:before{content:"";position:absolute;left:15px;top:16px;bottom:30px;width:2px;background:linear-gradient(#002BFF,#D9DFF5)}
+html body .lp-fase{position:relative;background:none!important;border:0!important;border-radius:0;padding:0 0 26px}
+html body .lp-fase:last-child{padding-bottom:0}
+html body .lp-fase .n{position:absolute;left:-46px;top:-2px;width:32px;height:32px;font-size:14px;background:#fff;color:#002BFF;box-shadow:inset 0 0 0 2px #C9D3FF}
+html body .lp-fase.g .n{background:#002BFF;color:#fff;box-shadow:0 0 0 5px #E6EBFF}
+html body .lp-fase h3{font-size:17px;margin:2px 0 0;color:#0A0A1A!important}
+html body .lp-fase .d{display:inline-block;font-size:12px;font-weight:600;color:#55597A!important;margin-top:4px}
+html body .lp-fase.g .d{background:#E6EBFF;color:#0521AC!important;padding:3px 9px;border-radius:999px}
+html body .lp-fase p{font-size:14.5px;line-height:1.5;margin-top:6px;color:#55597A!important}
+html body .lp-go{margin-top:30px;background:#F3F5FF;border-radius:20px;padding:24px 20px 20px;text-align:left}
+html body .band.alt .lp-go{background:#fff;box-shadow:0 1px 0 #E3E7F2}
+html body .lp-go b{font-size:19px;line-height:1.3}
+html body .lp-go p{font-size:14.5px;margin:8px 0 18px}
+html body .lp-go .btn{display:flex;width:100%;justify-content:center;align-items:center;height:50px;padding:0 18px;font-size:15.5px}
+}
 </style><style id="lp2-home">
 section#metodo.lp-met{display:block!important}
 .who button{font-size:13px;padding:7px 14px}
 .who{padding:3px}
+.hero-after .ctas{align-items:center}
+html body .hero-after .ctas a.btn-sg{font-size:15.5px;padding:0 26px;min-height:52px;height:52px;display:inline-flex;align-items:center;justify-content:center}
+html body .hero-after .ctas a.ghost{height:48px;min-height:48px}
 .slist a.s-altro{border-top:1px solid var(--line);margin-top:4px;padding-top:12px;font-weight:600;color:var(--blu)}
-@media (max-width:820px){#tsec.tsec{height:200vh!important}}
 @media (max-width:700px){.who button{font-size:12.5px;padding:6px 12px} #top .head{margin-bottom:18px!important} #top .h1az-lead{margin-top:2px!important} #settori .slab{gap:6px!important;padding-top:2px!important;padding-bottom:2px!important} #settori .sname{padding-top:6px!important;padding-bottom:6px!important} #settori .ringwrap{margin-top:6px!important;padding-top:4px!important;padding-bottom:8px!important} #settori .dots{margin-top:4px!important} #settori .dots .dot{height:28px!important;min-height:28px!important} .hero-after{margin-top:10px!important} .hero-after .ctas{margin-top:0!important}}
 </style>
 <style>.nv-lingua{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}.nv-lsw{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:#F1F3FA}.nv-lsw a{padding:7px 13px;border-radius:99px;font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}.nv-lsw a[aria-current]{background:#fff;color:#0521AC;box-shadow:0 1px 4px rgba(10,10,26,.12);pointer-events:none}.nv-lsw a:hover{color:#0521AC}</style>
@@ -1747,7 +1768,7 @@ fit(); sizeRing(); render(); setTimeout(() => setLive(2), 400);
  const pin = document.createElement('div'); pin.className = 'hero-pin';
  hero.parentNode.insertBefore(track, hero); track.appendChild(pin); pin.appendChild(hero);
  const addLg = () => { const l = document.querySelector('section.logos'); if (l && l.parentNode !== pin) { pin.appendChild(l); size(); onScroll(); } };
- const STEPS = 2; let topv = 0, run = 1, a0 = null, inside = false;
+ const STEPS = innerWidth <= 700 ? 1 : 2; let topv = 0, run = 1, a0 = null, inside = false;
  const size = () => { const vh = innerHeight; run = Math.round(vh * .32) * STEPS; const nv = document.querySelector('nav'), sd = hero.querySelector('.sdrop'); const sdOff = sd ? sd.getBoundingClientRect().top - hero.getBoundingClientRect().top : 0; topv = Math.min(0, Math.max(vh - pin.offsetHeight, (nv ? nv.offsetHeight : 70) + 6 - sdOff)); pin.style.top = topv + 'px'; track.style.height = (pin.offsetHeight + run) + 'px'; };
  const near = () => ((Math.round(angle / STEP) % N) + N) % N;
  const onScroll = () => {
