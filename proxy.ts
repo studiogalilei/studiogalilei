@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing, type Locale } from "@/i18n/routing";
+import { SITO_PAGINE } from "@/lib/sito-pagine";
 
 const i18n = createMiddleware(routing);
 
@@ -22,9 +23,24 @@ export default function proxy(request: NextRequest) {
     signIn.searchParams.set("lang", locale);
     return NextResponse.redirect(signIn);
   }
-  // La home è il sito nuovo (Dre 21/12/2026): un file unico in public/sito.html, italiano e inglese al suo interno.
-  if (url.pathname === "/" && !lang) {
-    return NextResponse.rewrite(new URL("/sito.html", request.url));
+  // Il sito nuovo (Dre 21/12/2026): una pagina per indirizzo, /impianti e /en/impianti.
+  // Le pagine sono generate da scripts/sito-web.py in public/sito-pagine.
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
+  const pagina = SITO_PAGINE[path];
+  if (pagina) {
+    return NextResponse.rewrite(new URL(`/sito-pagine/${pagina}`, request.url));
+  }
+  // Le pagine del sito di prima che il sito nuovo sostituisce.
+  const vecchie: Record<string, string> = {
+    "/servizi": "/",
+    "/chi-siamo": "/",
+    "/contatti": "/#contatti",
+    "/en/servizi": "/en",
+    "/en/chi-siamo": "/en",
+    "/en/contatti": "/en#contatti",
+  };
+  if (vecchie[path]) {
+    return NextResponse.redirect(new URL(vecchie[path], request.url), 308);
   }
   // ?lang=it|en forces the language: remember it and drop it from the address.
   if (isLocale(lang)) {

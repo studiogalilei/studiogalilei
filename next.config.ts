@@ -7,7 +7,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       // the team Desk (LinkedIn Desk and the rest) lives on the domain but stays out of search engines
-      ...["/desk", "/clara/:path*"].map((source) => ({
+      // sito nuovo (scripts/sito-web.py): i file in /sito hanno l'impronta nel nome, non cambiano mai
+      {
+        source: "/sito/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      ...["/desk", "/desk/:path*", "/clara/:path*"].map((source) => ({
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       })),
@@ -18,6 +23,11 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/desk", destination: "https://studiogalilei.github.io/clara/" },
+        // indirizzi puliti del Desk (21/12): /desk/lead, /desk/chat... sono la stessa app, che legge l'indirizzo
+        {
+          source: "/desk/:voce(lead|chat|sa|chiusi|linkedin|post)",
+          destination: "https://studiogalilei.github.io/clara/",
+        },
         { source: "/clara/:path*", destination: "https://studiogalilei.github.io/clara/:path*" },
       ],
     };
@@ -25,6 +35,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/index.html", destination: "/", permanent: true },
+      { source: "/sito.html", destination: "/", permanent: true },
       // the tour operator landing page used to be a standalone HTML file
       ...["/tour-operator-v2.html", "/tour-operator-v2", "/tour-operator.html"].map((source) => ({
         source,
