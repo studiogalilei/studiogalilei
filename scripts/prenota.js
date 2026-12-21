@@ -20,7 +20,7 @@
     check: 'Check the fields in red.',
     thanks: 'Thank you', pick: ', pick the time that suits you.',
     done: 'Done, the meeting is booked. You will get an email confirmation with the call link.',
-    open: 'Calendar not loading? Open it here', close: 'Close', step: 'Step ', of: ' of 3'
+    open: 'Calendar not loading? Open it here', close: 'Close'
   } : {
     title: 'Prenota la tua ora di analisi gratuita',
     sub: 'Online, con il nostro team. Guardiamo come lavori oggi e dove si recupera tempo.',
@@ -32,7 +32,7 @@
     check: 'Controlla i campi in rosso.',
     thanks: 'Grazie', pick: ", scegli l'orario che ti va meglio.",
     done: "Fatto, l'appuntamento è fissato. Ti arriva la conferma per mail con il link della call.",
-    open: 'Il calendario non si apre? Aprilo qui', close: 'Chiudi', step: 'Passo ', of: ' di 3'
+    open: 'Il calendario non si apre? Aprilo qui', close: 'Chiudi'
   };
 
   var css = '.sgp{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,12,30,.48);opacity:0;transition:opacity .2s ease;font-family:inherit}' +
@@ -43,8 +43,13 @@
     '.sgp-box.cal{max-width:760px}' +
     '.sgp-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#F1F3FA;color:#0A0A1A;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}' +
     '.sgp-x:hover{background:#E4E8F5}' +
-    '.sgp-st{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#002BFF}' +
-    '.sgp h2{font-family:Sora,inherit;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:8px 40px 8px 0;color:#0A0A1A}' +
+    '.sgp-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 56px 20px 0}' +
+    '.sgp-bar i{position:relative;display:block;height:5px;border-radius:99px;background:#E6E9F5;overflow:hidden}' +
+    '.sgp-bar i:after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#2F5BFF,#0521AC);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.8,.2,1)}' +
+    '.sgp-bar i.p:after{transform:scaleX(1)}' +
+    '.sgp-bar i.o:before{content:"";position:absolute;top:0;bottom:0;width:40%;z-index:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:sgpLuce 1.6s ease-in-out .5s infinite}' +
+    '@keyframes sgpLuce{from{left:-40%}to{left:100%}}' +
+    '.sgp h2{font-family:Sora,inherit;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 40px 8px 0;color:#0A0A1A}' +
     '.sgp p.sgp-sub{font-size:15px;line-height:1.55;color:#55597A;margin:0 0 22px}' +
     '.sgp h3{font-size:16px;font-weight:700;margin:0 0 12px;color:#0A0A1A}' +
     '.sgp-ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
@@ -67,7 +72,7 @@
     '.sgp-op{display:block;text-align:center;font-size:13px;color:#55597A;margin-top:10px}' +
     '@media (max-width:600px){.sgp{padding:0;align-items:flex-end}.sgp-box,.sgp-box.cal{max-width:none;max-height:94vh;border-radius:22px 22px 0 0;padding:26px 20px 22px;transform:translateY(40px)}' +
     '.sgp h2{font-size:21px}.sgp iframe{height:calc(94vh - 150px);min-height:520px}}' +
-    '@media (prefers-reduced-motion:reduce){.sgp,.sgp-box{transition:none}}';
+    '@media (prefers-reduced-motion:reduce){.sgp,.sgp-box,.sgp-bar i:after{transition:none}.sgp-bar i.o:before{animation:none}}';
 
   var el, box, prima, scelta = '', dati = {};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';' }) }
@@ -93,7 +98,14 @@
     document.body.appendChild(el);
   }
 
-  function testa(n) { return '<div class="sgp-st">' + T.step + n + T.of + '</div><h2>' + T.title + '</h2>' }
+  // in cima una barra in tre tratti che si riempie a ogni passo (Dre: niente «Passo 1 di 3», una roba che carica)
+  var ora = 0;
+  function testa(n) {
+    var da = ora; ora = n;
+    setTimeout(function () { var b = box.querySelectorAll('.sgp-bar i'); for (var k = 0; k < b.length; k++) b[k].className = k < n - 1 ? 'p' : k === n - 1 ? 'p o' : '' }, 30);
+    return '<div class="sgp-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="' + n + '">' +
+      [0, 1, 2].map(function (k) { return '<i class="' + (k < da ? 'p' : '') + '"></i>' }).join('') + '</div><h2>' + T.title + '</h2>';
+  }
 
   function passo1() {
     box.classList.remove('cal');
@@ -163,7 +175,7 @@
     monta();
     prima = document.activeElement;
     document.documentElement.style.overflow = 'hidden';
-    passo1();
+    ora = 0; passo1();
     requestAnimationFrame(function () { el.classList.add('on') });
   }
   function chiudi() {
