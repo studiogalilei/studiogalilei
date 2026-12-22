@@ -2,7 +2,7 @@ import "server-only";
 
 // Website forms (contact, Member Club applications, Touris landing leads) are emailed through Resend.
 // The recipients are fixed here: callers of the API cannot choose who receives the email.
-// Dre fa il setter, Matteo le chiamate (14/12/2026): i lead arrivano a entrambi.
+// Le chiamate le fa Dre (22/12/2026): i lead arrivano a lui.
 const RECIPIENTS = ["dramane@studiogalilei.com"];
 const DEFAULT_SENDER = "Sito Studio Galilei <sito@members.studiogalilei.com>";
 

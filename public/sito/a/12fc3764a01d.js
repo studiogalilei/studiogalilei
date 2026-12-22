@@ -3,10 +3,9 @@
    Ogni bottone che porta al modulo (#contatti) o al calendario apre questa finestra sopra la pagina:
    1. un tocco su quante persone lavorano in azienda, 2. nome, azienda, telefono, mail, 3. il calendario.
    Il lead va nel foglio Lead e nella mail come quelli delle landing (/api/lead-settore).
-   L'indirizzo del calendario sta solo qui: SG_CAL. */
+   Il calendario e' quello di Dre su Cal.com: l'indirizzo sta qui (CAL) e in scripts/calendario.py. */
 (function () {
-  var CAL = 'https://calendly.com/matteo-studiogalilei/30min';
-  window.SG_CAL = CAL;
+  var CAL = 'https://cal.com/studiogalilei/chiamata-conoscitiva';
   var PG = window.SG_PAGE || {};
   var EN = PG.en || location.pathname === '/en' || location.pathname.indexOf('/en/') === 0;
   var T = EN ? {
@@ -72,13 +71,13 @@
     '.sgp-pv,.sgp-msg{font-size:12.5px;color:#8A8EA8;margin:0}' +
     '.sgp-msg{color:#B4302A;font-weight:600}' +
     '.sgp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
-    '.sgp iframe{display:block;width:100%;height:660px;border:0;border-radius:14px;margin-top:4px}' +
+    '.sgp iframe{display:block;width:100%;border:0}.sgp-cal{min-height:420px;margin-top:4px}' +
     '.sgp-box.vd{max-width:920px;padding:48px 14px 14px}' +
     '.sgp-vd{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}' +
     '.sgp .sgp-vd iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;min-height:0}' +
     '.sgp-op{display:block;text-align:center;font-size:13px;color:#55597A;margin-top:10px}' +
     '@media (max-width:600px){.sgp{padding:0;align-items:flex-end}.sgp-box,.sgp-box.cal{max-width:none;max-height:94vh;border-radius:22px 22px 0 0;padding:26px 20px 22px;transform:translateY(40px)}' +
-    '.sgp h2{font-size:21px}.sgp iframe{height:calc(94vh - 150px);min-height:520px}}' +
+    '.sgp h2{font-size:21px}}' +
     '@media (max-width:600px){.sgp-box.vd{padding:60px 12px 18px;max-height:none}}' +
     '@media (prefers-reduced-motion:reduce){.sgp,.sgp-box,.sgp-bar i:after{transition:none}.sgp-bar i.o:before{animation:none}}';
 
@@ -167,18 +166,42 @@
   function passo3() {
     box.classList.add('cal');
     var nome = (dati.nome || '').split(' ')[0];
-    var src = (window.SG_CAL || CAL) + '?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=0521ac&embed_type=Inline&embed_domain=' +
-      location.hostname + '&name=' + encodeURIComponent(dati.nome || '') + '&email=' + encodeURIComponent(dati.email || '');
     box.querySelector('.sgp-in').innerHTML = testa(3).replace('<h2>' + titolo() + '</h2>', '<h2 id="sgp-t">' + T.thanks + (nome ? ' ' + esc(nome) : '') + T.pick + '</h2>') +
-      '<iframe title="Calendly" src="' + esc(src) + '"></iframe><a class="sgp-op" href="' + esc(src) + '" target="_blank" rel="noopener">' + T.open + '</a>';
+      '<div class="sgp-cal"></div><a class="sgp-op" href="' + esc(link(dati)) + '" target="_blank" rel="noopener">' + T.open + '</a>';
+    calendario(box.querySelector('.sgp-cal'), dati, function () {
+      var h = document.getElementById('sgp-t'); if (h) h.textContent = T.done;
+      try { window.dataLayer && window.dataLayer.push({ event: 'call_prenotata', settore: PG.settore || 'Sito' }) } catch (_) {}
+    });
     box.scrollTop = 0;
   }
 
-  window.addEventListener('message', function (ev) {
-    if (ev.origin !== 'https://calendly.com' || !ev.data || ev.data.event !== 'calendly.event_scheduled' || !el) return;
-    var h = document.getElementById('sgp-t'); if (h) h.textContent = T.done;
-    try { window.dataLayer && window.dataLayer.push({ event: 'call_prenotata', settore: PG.settore || 'Sito' }) } catch (_) {}
-  });
+  function link(d) { return CAL + '?name=' + encodeURIComponent(d.nome || '') + '&email=' + encodeURIComponent(d.email || '') }
+
+  // il calendario ufficiale di Cal.com dentro la pagina, con nome e mail gia' scritti; fatto() a prenotazione avvenuta.
+  // Lo usa anche il modulo in fondo alle landing (scripts/calendario.py). Un nome nuovo a ogni apertura: Cal.com non ne riusa uno.
+  var giro = 0;
+  function calendario(dove, d, fatto) {
+    if (!window.Cal) {
+      var C = window.Cal = function () {
+        var a = arguments;
+        if (!C.loaded) {
+          C.ns = {}; C.q = C.q || []; C.loaded = true;
+          var s = document.createElement('script'); s.src = 'https://app.cal.com/embed/embed.js'; document.head.appendChild(s);
+        }
+        if (a[0] === 'init' && typeof a[1] === 'string') {
+          var api = C.ns[a[1]] = C.ns[a[1]] || function () { api.q.push(arguments) };
+          api.q = api.q || []; api.q.push(a); C.q.push(['initNamespace', a[1]]); return;
+        }
+        C.q.push(a);
+      };
+    }
+    var n = 'sg' + (++giro);
+    window.Cal('init', n, { origin: 'https://app.cal.com' });
+    window.Cal.ns[n]('inline', { elementOrSelector: dove, calLink: CAL.replace('https://cal.com/', ''), config: { name: d.nome || '', email: d.email || '', layout: 'month_view', theme: 'light' } });
+    window.Cal.ns[n]('ui', { hideEventTypeDetails: true, layout: 'month_view', theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#0521AC' } } });
+    window.Cal.ns[n]('on', { action: 'bookingSuccessful', callback: function () { fatto() } });
+  }
+  window.sgCalendario = calendario;
 
   function apri(m) {
     modo = m === 'altro' ? 'altro' : '';
@@ -221,7 +244,7 @@
       if (sb && sl && !sl.hidden) sb.click();
       apri(a.dataset.sgp); return;
     }
-    if (/#contatti$/.test(h) || (/calendly\.com\//.test(h) && !/calendly\.com\/legal/.test(h) && !a.classList.contains('sgp-op') && !a.closest('.lp-fcard'))) {
+    if (/#contatti$/.test(h) || (h.indexOf(CAL) === 0 && !a.classList.contains('sgp-op') && !a.closest('.lp-fcard'))) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault(); e.stopPropagation(); apri();
     }

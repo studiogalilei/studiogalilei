@@ -32,6 +32,8 @@ import shutil
 import sys
 import urllib.parse
 
+import calendario
+
 SITO = "https://www.studiogalilei.com"
 SOGLIA = 3000  # i data: piu' corti restano dentro la pagina (icone piccole)
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -283,6 +285,7 @@ def main(sorgente):
         seo += '\n<script>window.SG_PAGE=%s</script><script src="%s" defer></script>' % (json.dumps(pagina, ensure_ascii=False), prenota)
         p = p.replace("<head>", "<head>" + testa, 1)
         p = p.replace("</head>", seo + "\n</head>", 1)
+        p = calendario.sistema(p, k)
         with open(os.path.join(PAGINE_DIR, k), "w", encoding="utf-8") as f:
             f.write(p)
         stat[k] = len(p.encode())
