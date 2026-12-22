@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
         { source: "/desk", destination: "https://studiogalilei.github.io/clara/" },
         // indirizzi puliti del Desk (21/12): /desk/lead, /desk/chat... sono la stessa app, che legge l'indirizzo
         {
-          source: "/desk/:voce(lead|chat|sa|chiusi|linkedin|post)",
+          source: "/desk/:voce(lead|chat|sa|chiusi|linkedin|post|progetti)",
           destination: "https://studiogalilei.github.io/clara/",
         },
         { source: "/clara/:path*", destination: "https://studiogalilei.github.io/clara/:path*" },
