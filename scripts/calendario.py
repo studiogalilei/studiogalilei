@@ -36,6 +36,8 @@ def sistema(p, nome):
         p = p.replace(QUADRO, """<div id="lpcal"></div><a class="lp-calno" href="'+cu+'\"""")
         p, c = FINE.subn(lambda m: "window.sgCalendario(document.getElementById('lpcal'),{nome:nm,email:d.email},function(){%s});" % m.group(1), p)
         assert (a, b, c) == (1, 1, 1), ("modulo col calendario non riconosciuto", nome, a, b, c)
+    # le domande veloci (public/domande.js) sanno cosa ha gia' scritto nel modulo: si passa tutto, non solo nome e mail
+    p = p.replace("(document.getElementById('lpcal'),{nome:nm,email:d.email},", "(document.getElementById('lpcal'),Object.assign({},d,{nome:nm}),")
     p = p.replace(VECCHIO, CAL)
     if nome in ("privacy.html", "en-privacy.html"):
         for x, y in PRIVACY:

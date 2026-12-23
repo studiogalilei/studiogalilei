@@ -168,7 +168,7 @@
     var nome = (dati.nome || '').split(' ')[0];
     box.querySelector('.sgp-in').innerHTML = testa(3).replace('<h2>' + titolo() + '</h2>', '<h2 id="sgp-t">' + T.thanks + (nome ? ' ' + esc(nome) : '') + T.pick + '</h2>') +
       '<div class="sgp-cal"></div><a class="sgp-op" href="' + esc(link(dati)) + '" target="_blank" rel="noopener">' + T.open + '</a>';
-    calendario(box.querySelector('.sgp-cal'), dati, function () {
+    calendario(box.querySelector('.sgp-cal'), Object.assign({ persone: scelta }, dati), function () {
       var h = document.getElementById('sgp-t'); if (h) h.textContent = T.done;
       try { window.dataLayer && window.dataLayer.push({ event: 'call_prenotata', settore: PG.settore || 'Sito' }) } catch (_) {}
     });
@@ -179,8 +179,12 @@
 
   // il calendario ufficiale di Cal.com dentro la pagina, con nome e mail gia' scritti; fatto() a prenotazione avvenuta.
   // Lo usa anche il modulo in fondo alle landing (scripts/calendario.py). Un nome nuovo a ogni apertura: Cal.com non ne riusa uno.
-  var giro = 0;
+  // Dopo la conferma partono da sole le domande veloci (public/domande.js), saltando quello che il modulo ha gia' chiesto.
+  var giro = 0, MISURA = ['persone', 'tecnici', 'mezzi', 'cantieri', 'commesse', 'macchine', 'impianti', 'pose', 'parco', 'bottiglie', 'clienti', 'partenze'];
   function calendario(dove, d, fatto) {
+    if (!window.sgDomande && !document.getElementById('sgd-js')) { // pronte prima che finisca di scegliere l'orario
+      var sd = document.createElement('script'); sd.id = 'sgd-js'; sd.src = '/domande.js'; document.head.appendChild(sd);
+    }
     if (!window.Cal) {
       var C = window.Cal = function () {
         var a = arguments;
@@ -195,11 +199,21 @@
         C.q.push(a);
       };
     }
-    var n = 'sg' + (++giro);
+    var n = 'sg' + (++giro), gia = false;
+    function prenotato(e) { // Cal.com manda il segnale vecchio, il nuovo o tutti e due: conta il primo
+      if (gia) return; gia = true;
+      var x = (e && e.detail && e.detail.data) || {}, sa = [];
+      try { fatto() } catch (_) {}
+      if (MISURA.some(function (k) { return d[k] })) sa.push('persone', 'partenze');
+      if (d.problema) sa.push('tempo');
+      if (window.sgDomande) window.sgDomande({ nome: d.nome, azienda: d.azienda, telefono: d.telefono, email: d.email, en: EN, sa: sa,
+        tour: PG.settore === 'Tour operator', call_il: x.startTime || x.date || (x.booking && x.booking.startTime) || '' });
+    }
     window.Cal('init', n, { origin: 'https://app.cal.com' });
     window.Cal.ns[n]('inline', { elementOrSelector: dove, calLink: CAL.replace('https://cal.com/', ''), config: { name: d.nome || '', email: d.email || '', layout: 'month_view', theme: 'light' } });
     window.Cal.ns[n]('ui', { hideEventTypeDetails: true, layout: 'month_view', theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#0521AC' } } });
-    window.Cal.ns[n]('on', { action: 'bookingSuccessful', callback: function () { fatto() } });
+    window.Cal.ns[n]('on', { action: 'bookingSuccessful', callback: function (e) { prenotato(e) } });
+    window.Cal.ns[n]('on', { action: 'bookingSuccessfulV2', callback: function (e) { prenotato(e) } });
   }
   window.sgCalendario = calendario;
 
