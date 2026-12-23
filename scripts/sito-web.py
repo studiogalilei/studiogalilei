@@ -52,9 +52,9 @@ DESCRIZIONI = {
                   "analisi gratuita.",
     "en-index.html": "Custom management software and AI for Italian companies. A dedicated team designs, builds and "
                      "looks after the system over time, with grants and subsidised finance. Free first hour of analysis.",
-    "partner.html": "Per le agenzie di comunicazione: offri gestionali e AI ai tuoi clienti senza un "
+    "partner.html": "Per le agenzie di marketing e comunicazione: offri gestionali e AI ai tuoi clienti senza un "
                     "reparto tecnico, in segnalazione o con il tuo marchio. La Platform per l'agenzia è gratuita.",
-    "en-partner.html": "For communication agencies: offer custom software and AI to your clients without "
+    "en-partner.html": "For marketing and communication agencies: offer custom software and AI to your clients without "
                        "an in-house tech team, as a referral or under your brand. The agency Platform is free.",
     "privacy.html": "Informativa privacy e cookie di Studio Galilei Srl, con l'uso dei dati delle API di Google.",
     "en-privacy.html": "Privacy and cookie policy of Studio Galilei Srl, including the use of Google API data.",
