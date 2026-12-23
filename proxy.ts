@@ -38,6 +38,17 @@ export default function proxy(request: NextRequest) {
     "/en/servizi": "/en",
     "/en/chi-siamo": "/en",
     "/en/contatti": "/en#contatti",
+    // 23/12: niente nuovi member e niente casi di marketing (Dre)
+    "/lavora-con-noi": "/",
+    "/en/lavora-con-noi": "/en",
+    "/casi-studio": "/tour-operator",
+    "/casi-studio/dan-ink": "/",
+    "/casi-studio/onlysolutions": "/",
+    "/casi-studio/tour-operator": "/tour-operator",
+    "/en/casi-studio": "/en/tour-operator",
+    "/en/casi-studio/dan-ink": "/en",
+    "/en/casi-studio/onlysolutions": "/en",
+    "/en/casi-studio/tour-operator": "/en/tour-operator",
   };
   if (vecchie[path]) {
     return NextResponse.redirect(new URL(vecchie[path], request.url), 308);
